@@ -1,0 +1,20 @@
+# Vibration data (large binaries)
+data/
+
+# Generated reports
+reports/
+
+# Agent investigation cases
+case_store/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# IDE
+.idea/
+.vscode/

@@ -20,6 +20,7 @@ def case_to_dict(case: CaseState) -> dict[str, Any]:
         "focus_sensors": case.focus_sensors,
         "open_questions": case.open_questions,
         "notes": case.notes,
+        "knowledge_version": case.knowledge_version,
         "trend_summary": case.trend_summary,
         "screening_summary": _screening_summary(case),
         "hypotheses": [asdict(h) for h in case.hypotheses],

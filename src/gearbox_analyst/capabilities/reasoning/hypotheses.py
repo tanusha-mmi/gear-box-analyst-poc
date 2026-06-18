@@ -58,6 +58,8 @@ def evaluate_hypotheses(
 
     hypotheses: list[Hypothesis] = []
     for evaluation in evaluations:
+        rule = knowledge.get_hypothesis_rule(evaluation.rule_id) or {}
+        source_ids = list(rule.get("source_ids", []))
         for failure_mode in evaluation.failure_modes:
             hypothesis = Hypothesis(
                 failure_mode_id=failure_mode,
@@ -66,6 +68,9 @@ def evaluate_hypotheses(
                 confidence=evaluation.confidence,
                 score=evaluation.score,
                 evidence_ids=list(evaluation.evidence_ids),
+                rule_id=evaluation.rule_id,
+                matched_conditions=list(evaluation.matched_conditions),
+                source_ids=source_ids,
             )
             enrich_hypothesis(hypothesis, knowledge, rule_id=evaluation.rule_id)
             hypotheses.append(hypothesis)
@@ -87,6 +92,17 @@ def _evaluate_rule(
     failure_modes = rule.get("failure_mode", [])
     if isinstance(failure_modes, str):
         failure_modes = [failure_modes]
+
+    if conditions and not all(isinstance(c, dict) for c in conditions):
+        return RuleEvaluation(
+            rule_id=rule["id"],
+            matched=False,
+            failure_modes=failure_modes,
+            component=rule.get("component", ""),
+            confidence=rule.get("confidence_if_matched", "low"),
+            score=0.0,
+            notes="Malformed evidence_pattern.conditions (expected metric objects)",
+        )
 
     matched_conditions: list[str] = []
     evidence_ids: list[str] = []

@@ -83,6 +83,7 @@ class CaseState:
     hypotheses: list[Hypothesis] = field(default_factory=list)
     trend_summary: dict[str, Any] | None = None
     report_path: Path | None = None
+    knowledge_version: str | None = None
     actions: list[AgentAction] = field(default_factory=list)
 
     @property

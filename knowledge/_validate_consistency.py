@@ -1,8 +1,17 @@
 import json
+import sys
 from pathlib import Path
 
 root = Path(__file__).parent
-files = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in root.glob("*.json") if p.name != "_validate_consistency.py"}
+active = root / "active"
+search_dir = active if active.is_dir() and any(active.glob("*.json")) else root
+if len(sys.argv) > 1:
+    search_dir = Path(sys.argv[1])
+files = {
+    p.stem: json.loads(p.read_text(encoding="utf-8"))
+    for p in search_dir.glob("*.json")
+    if p.name not in ("manifest.json",)
+}
 
 issues, warnings, missing = [], [], []
 SENSORS = [f"AN{i}" for i in range(3, 11)]
@@ -19,8 +28,11 @@ for s in SENSORS:
 
 gt = files["gearbox_kinematics"]["gear_train"]
 r = gt["planetary_stage"]["ratio"] * gt["intermediate_stage"]["ratio"] * gt["high_speed_stage"]["ratio"]
-if abs(r - 81.49) > 0.02:
-    issues.append(f"Overall ratio product {r:.4f} != 81.49")
+expected_ratio = float(files["gearbox_kinematics"].get("overall_ratio", 81.49))
+# Stage ratios are rounded (5.71 x 3.57 x 4.0 = 81.5388); allow small drift vs catalog overall_ratio
+ratio_tol = max(0.06, expected_ratio * 0.001)
+if abs(r - expected_ratio) > ratio_tol:
+    issues.append(f"Overall ratio product {r:.4f} != {expected_ratio}")
 
 dk = files["gearbox_kinematics"]["derived_kinematics"]
 fr = files["frequency_reference"]["gear_mesh_frequencies"]
@@ -107,3 +119,5 @@ print("=== MISSING ===")
 for m in missing:
     print(m)
 print(f"\nTotals: {len(issues)} errors, {len(warnings)} warnings")
+if issues:
+    sys.exit(1)

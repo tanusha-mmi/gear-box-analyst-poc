@@ -8,22 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from src.gearbox_analyst.domain.constants import KNOWLEDGE_DIR
-
-# JSON files loaded by default (skips validation script and metadata-only helpers).
-KNOWLEDGE_FILES = (
-    "component_registry.json",
-    "frequency_reference.json",
-    "gear_failures.json",
-    "gearbox_damage_history.json",
-    "gearbox_kinematics.json",
-    "gearbox_structure.json",
-    "sensor_locations.json",
-    "bearing_catalog.json",
-    "analysis_tool_catalog.json",
-    "hypothesis_rules.json",
-    "sources_bibliography.json",
-    "baselines.json",
-    "data_loader_metadata.json",
+from src.gearbox_analyst.capabilities.knowledge_compile.manifest import (
+    KNOWLEDGE_FILES,
+    active_knowledge_dir,
+    ensure_versioned_layout,
 )
 
 STAGE_GMF_KEYS = {
@@ -42,10 +30,18 @@ class KnowledgeStore:
     """
 
     def __init__(self, knowledge_dir: Path | None = None) -> None:
-        self.knowledge_dir = knowledge_dir or KNOWLEDGE_DIR
+        if knowledge_dir is None:
+            ensure_versioned_layout()
+            knowledge_dir = active_knowledge_dir()
+        self.knowledge_dir = knowledge_dir
+        self._manifest = ensure_versioned_layout()
         self._data: dict[str, Any] = {}
         self._load_all()
         self._resolve_bearing_inherits()
+
+    @property
+    def knowledge_version(self) -> str:
+        return self._manifest.active_version
 
     def _load_all(self) -> None:
         for filename in KNOWLEDGE_FILES:

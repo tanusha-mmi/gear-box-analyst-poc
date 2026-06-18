@@ -53,7 +53,7 @@ def run_planner_gate(
     """
     Run heuristic + LLM benchmark evals and decide if LLM planner is approved.
 
-    Requires OPENAI_API_KEY for the LLM leg; without it status is ``skipped``.
+    Requires OLLAMA_API_KEY or local Ollama for the LLM leg; without it status is ``skipped``.
     """
     thresholds = thresholds or PlannerGateThresholds()
     output_path = output_path or PLANNER_GATE_PATH
@@ -65,7 +65,9 @@ def run_planner_gate(
     )
     heuristic_metrics = _extract_metrics(heuristic_card.summary)
 
-    if not os.environ.get("OPENAI_API_KEY"):
+    from src.gearbox_analyst.infrastructure.llm.config import llm_configured, missing_llm_key_message
+
+    if not llm_configured():
         result = PlannerGateResult(
             generated_at=datetime.now(timezone.utc).isoformat(),
             passed=False,
@@ -73,7 +75,7 @@ def run_planner_gate(
             heuristic_summary=heuristic_metrics,
             llm_summary=None,
             thresholds=asdict(thresholds),
-            notes=["OPENAI_API_KEY not set — LLM planner gate skipped"],
+            notes=[f"{missing_llm_key_message()} — LLM planner gate skipped"],
         )
         _write_gate(result, output_path)
         return result

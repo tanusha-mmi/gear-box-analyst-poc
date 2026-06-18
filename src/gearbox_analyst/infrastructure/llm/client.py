@@ -1,41 +1,53 @@
-"""OpenAI-compatible LLM client for tool-calling planner."""
+"""OpenAI-compatible LLM client (Ollama by default) for planner and narration."""
 
 from __future__ import annotations
 
 import json
-import os
 from typing import Any
 
 from src.gearbox_analyst.domain.case import ToolCall
+from src.gearbox_analyst.infrastructure.llm.config import LLMConfig, resolve_llm_config
 from src.gearbox_analyst.tools.schemas import TOOL_DEFINITIONS
 
 
 class LLMClient:
     def __init__(self, model: str | None = None) -> None:
-        self.model = model or os.environ.get("ANALYST_LLM_MODEL", "gpt-4o-mini")
-        self._api_key = os.environ.get("OPENAI_API_KEY", "")
-        self.available = bool(self._api_key)
+        self._config: LLMConfig = resolve_llm_config(model)
+        self.model = self._config.model
+        self.provider = self._config.provider
+        self.available = self._config.available
+
+    def _openai_client(self) -> Any:
+        from openai import OpenAI
+
+        from src.gearbox_analyst.infrastructure.llm.config import OLLAMA_LOCAL_API_KEY
+
+        api_key = self._config.api_key or OLLAMA_LOCAL_API_KEY
+        if self._config.base_url:
+            return OpenAI(api_key=api_key, base_url=self._config.base_url)
+        return OpenAI(api_key=api_key)
 
     def propose_tool_call(self, system: str, case_summary: str) -> ToolCall | None:
         if not self.available:
             return None
 
         try:
-            from openai import OpenAI
+            tools = [_to_openai_tool(defn) for defn in TOOL_DEFINITIONS]
+            client = self._openai_client()
+            response = client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": case_summary},
+                ],
+                tools=tools,
+                tool_choice="required",
+            )
         except ImportError:
             return None
+        except Exception:
+            return None
 
-        tools = [_to_openai_tool(defn) for defn in TOOL_DEFINITIONS]
-        client = OpenAI(api_key=self._api_key)
-        response = client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": case_summary},
-            ],
-            tools=tools,
-            tool_choice="required",
-        )
         message = response.choices[0].message
         if not message.tool_calls:
             return None
@@ -54,24 +66,23 @@ class LLMClient:
         *,
         temperature: float = 0.2,
     ) -> str | None:
-        """Plain-text completion for narration (not tool-calling)."""
+        """Plain-text completion for narration and knowledge compile."""
         if not self.available:
             return None
 
         try:
-            from openai import OpenAI
+            client = self._openai_client()
+            response = client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                temperature=temperature,
+            )
         except ImportError:
             return None
 
-        client = OpenAI(api_key=self._api_key)
-        response = client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            temperature=temperature,
-        )
         message = response.choices[0].message
         return (message.content or "").strip() or None
 

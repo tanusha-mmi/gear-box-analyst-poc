@@ -1,0 +1,614 @@
+{
+  "case_id": "afbf2bc6-8c9b-40a3-8763-b1f79f682582",
+  "created_at": "2026-06-12T07:01:20.550146+00:00",
+  "recording_paths": [
+    "D:\\MI\\Onyx\\POCs\\gear_box_analyst_poc\\data\\Damaged\\D1.mat"
+  ],
+  "planner_mode": "heuristic",
+  "status": "concluded",
+  "focus_sensors": [
+    "AN6"
+  ],
+  "open_questions": [
+    "Alarm on AN3, AN5, AN9, AN10 \u2014 which stage/component is most likely?",
+    "Rising RMS trend on AN6 across recordings \u2014 confirm with band/GMF analysis?"
+  ],
+  "notes": [
+    "AN6 (IMS) shows upward RMS trend \u2014 weak single-file IMS damage may be emerging.",
+    "Concluded: hypothesis score threshold met"
+  ],
+  "knowledge_version": "v3",
+  "trend_summary": {
+    "primary_recording": "D1",
+    "recording_count": 10,
+    "recording_labels": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10"
+    ],
+    "sensors": {
+      "AN4": {
+        "metric": "rms",
+        "values": [
+          2.9146327241023062,
+          2.9058146803875866,
+          2.893559463593663,
+          2.869682345867455,
+          2.843343052523403,
+          2.810402145323043,
+          2.7671658678729734,
+          2.7576876683067586,
+          2.7293911351367304,
+          2.7143105912590046
+        ],
+        "baseline": 1.9150872538912902,
+        "first_value": 2.9146327241023062,
+        "last_value": 2.7143105912590046,
+        "drift_ratio": 0.9313,
+        "ratio_to_baseline": 1.4173,
+        "monotonic_rising": false,
+        "status": "stable",
+        "notes": ""
+      },
+      "AN6": {
+        "metric": "rms",
+        "values": [
+          4.024661889232232,
+          4.111156100167486,
+          4.200648627295396,
+          4.270488025463714,
+          4.325083595377911,
+          4.381155444834208,
+          4.412746287967904,
+          4.431137897199864,
+          4.433676849812054,
+          4.453334484359335
+        ],
+        "baseline": 2.821071354997061,
+        "first_value": 4.024661889232232,
+        "last_value": 4.453334484359335,
+        "drift_ratio": 1.1065,
+        "ratio_to_baseline": 1.5786,
+        "monotonic_rising": false,
+        "status": "alert",
+        "notes": ""
+      }
+    },
+    "notes": [
+      "AN6 (IMS) shows upward RMS trend \u2014 weak single-file IMS damage may be emerging."
+    ]
+  },
+  "screening_summary": {
+    "alarm_sensors": [
+      "AN3",
+      "AN5",
+      "AN9",
+      "AN10"
+    ],
+    "alert_sensors": [
+      "AN4",
+      "AN8"
+    ],
+    "sensors": {
+      "AN3": {
+        "rms": 2.8749588489415294,
+        "baseline_rms": 1.1325268606703833,
+        "ratio": 2.5385348010551714,
+        "status": "alarm"
+      },
+      "AN4": {
+        "rms": 2.9146327241023062,
+        "baseline_rms": 1.9150872538912902,
+        "ratio": 1.5219320781233476,
+        "status": "alert"
+      },
+      "AN5": {
+        "rms": 3.8585739921052133,
+        "baseline_rms": 1.7227811679422278,
+        "ratio": 2.2397354138216397,
+        "status": "alarm"
+      },
+      "AN6": {
+        "rms": 4.024661889232232,
+        "baseline_rms": 2.821071354997061,
+        "ratio": 1.4266430666857148,
+        "status": "normal"
+      },
+      "AN7": {
+        "rms": 3.7737512955505395,
+        "baseline_rms": 2.6199752553249853,
+        "ratio": 1.4403766935892066,
+        "status": "normal"
+      },
+      "AN8": {
+        "rms": 7.5641116770439965,
+        "baseline_rms": 4.740629271988084,
+        "ratio": 1.595592323943067,
+        "status": "alert"
+      },
+      "AN9": {
+        "rms": 7.154812337225281,
+        "baseline_rms": 2.0654916491709527,
+        "ratio": 3.4639754365974227,
+        "status": "alarm"
+      },
+      "AN10": {
+        "rms": 3.9631657114341077,
+        "baseline_rms": 1.9100052050751364,
+        "ratio": 2.0749502152682373,
+        "status": "alarm"
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "failure_mode_id": "scuffing",
+      "failure_mode_name": "Scuffing",
+      "component": "HS-ST Gear Set",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E012"
+      ],
+      "recommended_actions": [
+        "Inspect lubrication system",
+        "Schedule borescope or teardown of affected stage",
+        "Compare trend to healthy baseline"
+      ]
+    },
+    {
+      "failure_mode_id": "overheating",
+      "failure_mode_name": "Bearing Overheating",
+      "component": "HS-SH Downwind Bearings",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E010"
+      ],
+      "recommended_actions": [
+        "Verify lubrication",
+        "Inspect HS downwind bearing pair"
+      ]
+    },
+    {
+      "failure_mode_id": "bearing_damage",
+      "failure_mode_name": "Bearing Damage",
+      "component": "HS-SH Downwind Bearings",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E010"
+      ],
+      "recommended_actions": [
+        "Envelope analysis at bearing-specific bands",
+        "Cross-check multiple sensors on same shaft"
+      ]
+    },
+    {
+      "failure_mode_id": "dents",
+      "failure_mode_name": "Bearing Dents / Indentations",
+      "component": "HS-SH Downwind Bearings",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E010"
+      ],
+      "recommended_actions": []
+    },
+    {
+      "failure_mode_id": "fretting_corrosion",
+      "failure_mode_name": "Fretting Corrosion",
+      "component": "IMS-ST Gear Set",
+      "confidence": "medium",
+      "score": 0.7000000000000001,
+      "evidence_ids": [
+        "E041"
+      ],
+      "recommended_actions": [
+        "Monitor trend over multiple recordings",
+        "Inspect planet carrier and ring gear interfaces"
+      ]
+    },
+    {
+      "failure_mode_id": "scuffing",
+      "failure_mode_name": "Scuffing",
+      "component": "IMS-ST Gear Set",
+      "confidence": "medium",
+      "score": 0.7000000000000001,
+      "evidence_ids": [
+        "E041"
+      ],
+      "recommended_actions": [
+        "Inspect lubrication system",
+        "Schedule borescope or teardown of affected stage",
+        "Compare trend to healthy baseline"
+      ]
+    },
+    {
+      "failure_mode_id": "polishing_wear",
+      "failure_mode_name": "Polishing Wear",
+      "component": "IMS-ST Gear Set",
+      "confidence": "medium",
+      "score": 0.7000000000000001,
+      "evidence_ids": [
+        "E041"
+      ],
+      "recommended_actions": [
+        "Oil analysis",
+        "Trend monitoring against healthy baseline"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "step": 1,
+      "timestamp": "2026-06-12T07:01:21.427924+00:00",
+      "planner_mode": "heuristic",
+      "tool": "load_recording",
+      "arguments": {},
+      "rationale": "Initialize: load vibration recording",
+      "success": true,
+      "message": "Loaded D1.mat: condition=damaged, hss_rpm=1799.8",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-06-12T07:01:22.002981+00:00",
+      "planner_mode": "heuristic",
+      "tool": "screen_recording",
+      "arguments": {},
+      "rationale": "First pass: compare RMS to healthy baselines",
+      "success": true,
+      "message": "Screening: 4 alarm, 2 alert sensor(s)",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-06-12T07:01:22.280716+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "HS downwind bearing \u2014 highest RMS ratio",
+      "success": true,
+      "message": "Ran envelope_analysis on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-06-12T07:01:22.541483+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "bearing_frequencies"
+      },
+      "rationale": "Confirm BPFI/BPFO on AN9",
+      "success": true,
+      "message": "Ran bearing_frequencies on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-06-12T07:01:22.632897+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN7",
+        "tool_id": "sideband_analysis"
+      },
+      "rationale": "HSS SER for scuffing even when AN7 RMS borderline",
+      "success": true,
+      "message": "Ran sideband_analysis on AN7",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-06-12T07:01:22.884207+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN8",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "HS upwind bearing check",
+      "success": true,
+      "message": "Ran envelope_analysis on AN8",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-06-12T07:01:22.969776+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN3",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Planetary GMF band on ring gear",
+      "success": true,
+      "message": "Ran band_energy on AN3",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-06-12T07:01:23.056348+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Planetary carrier GMF",
+      "success": true,
+      "message": "Ran band_energy on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-06-12T07:01:23.142371+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN5",
+        "tool_id": "fft"
+      },
+      "rationale": "LS shaft spectral overview",
+      "success": true,
+      "message": "Ran fft on AN5",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 10,
+      "timestamp": "2026-06-12T07:01:23.226275+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN3",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN3 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN3",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 11,
+      "timestamp": "2026-06-12T07:01:23.310059+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN9 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 12,
+      "timestamp": "2026-06-12T07:01:23.543241+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "Bearing sensor AN10 \u2014 envelope",
+      "success": true,
+      "message": "Ran envelope_analysis on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 13,
+      "timestamp": "2026-06-12T07:01:23.629891+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN10 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 14,
+      "timestamp": "2026-06-12T07:01:32.642101+00:00",
+      "planner_mode": "heuristic",
+      "tool": "compare_trend",
+      "arguments": {
+        "sensor_ids": [
+          "AN4",
+          "AN6"
+        ]
+      },
+      "rationale": "AN6 normal on damaged gearbox \u2014 compare RMS trend across sibling recordings",
+      "success": true,
+      "message": "Trend across 10 recordings; rising: AN6; alert: AN6",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 15,
+      "timestamp": "2026-06-12T07:01:32.728907+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN6",
+        "tool_id": "band_energy"
+      },
+      "rationale": "AN6 rising trend \u2014 IMS GMF band check",
+      "success": true,
+      "message": "Ran band_energy on AN6",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 16,
+      "timestamp": "2026-06-12T07:01:32.729013+00:00",
+      "planner_mode": "heuristic",
+      "tool": "query_knowledge",
+      "arguments": {
+        "query": "damage_guidance",
+        "stage_id": "intermediate_speed_stage"
+      },
+      "rationale": "AN6 normal \u2014 IMS damage may be weak in vibration (NREL note)",
+      "success": true,
+      "message": "Knowledge query: damage_guidance",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 17,
+      "timestamp": "2026-06-12T07:01:36.358461+00:00",
+      "planner_mode": "heuristic",
+      "tool": "collect_evidence",
+      "arguments": {},
+      "rationale": "Synthesize numbered evidence from analyses",
+      "success": true,
+      "message": "Collected 49 evidence items",
+      "error": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015",
+        "E016",
+        "E017",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E030",
+        "E031",
+        "E032",
+        "E033",
+        "E034",
+        "E035",
+        "E036",
+        "E037",
+        "E038",
+        "E039",
+        "E040",
+        "E041",
+        "E042",
+        "E043",
+        "E044",
+        "E045",
+        "E046",
+        "E047",
+        "E048",
+        "E049"
+      ]
+    },
+    {
+      "step": 18,
+      "timestamp": "2026-06-12T07:01:36.358677+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 7 hypotheses; top: Scuffing (0.99)",
+      "error": null,
+      "evidence_ids": [
+        "E012"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E011",
+    "E012",
+    "E013",
+    "E014",
+    "E015",
+    "E016",
+    "E017",
+    "E018",
+    "E019",
+    "E020",
+    "E021",
+    "E022",
+    "E023",
+    "E024",
+    "E025",
+    "E026",
+    "E027",
+    "E028",
+    "E029",
+    "E030",
+    "E031",
+    "E032",
+    "E033",
+    "E034",
+    "E035",
+    "E036",
+    "E037",
+    "E038",
+    "E039",
+    "E040",
+    "E041",
+    "E042",
+    "E043",
+    "E044",
+    "E045",
+    "E046",
+    "E047",
+    "E048",
+    "E049"
+  ]
+}

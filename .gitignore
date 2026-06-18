@@ -2,10 +2,8 @@
 data/
 
 # Generated reports
-reports/
 
 # Agent investigation cases
-case_store/
 
 # Python
 __pycache__/

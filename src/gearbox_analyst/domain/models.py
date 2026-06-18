@@ -93,3 +93,6 @@ class Hypothesis:
     score: float
     evidence_ids: list[str] = field(default_factory=list)
     recommended_actions: list[str] = field(default_factory=list)
+    rule_id: str = ""
+    matched_conditions: list[str] = field(default_factory=list)
+    source_ids: list[str] = field(default_factory=list)

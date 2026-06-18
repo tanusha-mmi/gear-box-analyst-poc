@@ -1,0 +1,351 @@
+{
+  "case_id": "a27d1a7e-2de5-40a6-9670-af9981af7ed3",
+  "created_at": "2026-06-11T18:48:43.779120+00:00",
+  "recording_paths": [
+    "D:\\MI\\Onyx\\POCs\\gear_box_analyst_poc\\data\\profiles\\spectraquest\\Damaged\\b30hz0.csv"
+  ],
+  "planner_mode": "heuristic",
+  "status": "concluded",
+  "focus_sensors": [],
+  "open_questions": [],
+  "notes": [
+    "Concluded: forced evidence/hypothesis synthesis",
+    "Concluded: max steps (22) reached"
+  ],
+  "knowledge_version": "profile:spectraquest",
+  "asset_profile": "spectraquest",
+  "trend_summary": null,
+  "screening_summary": {
+    "alarm_sensors": [],
+    "alert_sensors": [],
+    "sensors": {
+      "a1": {
+        "rms": 3.554478732659942,
+        "baseline_rms": 5.9461247644520485,
+        "ratio": 0.5977807182771916,
+        "status": "normal"
+      },
+      "a2": {
+        "rms": 3.922014739978365,
+        "baseline_rms": 4.156308731959664,
+        "ratio": 0.9436293097816074,
+        "status": "normal"
+      },
+      "a3": {
+        "rms": 3.1007157191409966,
+        "baseline_rms": 3.252089847957787,
+        "ratio": 0.9534532759259869,
+        "status": "normal"
+      },
+      "a4": {
+        "rms": 3.331688456712934,
+        "baseline_rms": 3.361659893344078,
+        "ratio": 0.9910843340545883,
+        "status": "normal"
+      }
+    }
+  },
+  "hypotheses": [],
+  "actions": [
+    {
+      "step": 1,
+      "timestamp": "2026-06-11T18:48:43.954714+00:00",
+      "planner_mode": "heuristic",
+      "tool": "load_recording",
+      "arguments": {},
+      "rationale": "Initialize: load vibration recording",
+      "success": true,
+      "message": "Loaded b30hz0.csv: condition=damaged, hss_rpm=1800.0",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-06-11T18:48:43.960078+00:00",
+      "planner_mode": "heuristic",
+      "tool": "screen_recording",
+      "arguments": {},
+      "rationale": "First pass: compare RMS to healthy baselines",
+      "success": true,
+      "message": "Screening: 0 alarm, 0 alert sensor(s)",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-06-11T18:48:43.965344+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "a1",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Pandya dataset: sideband amplitude rises with incipient gear crack",
+      "success": true,
+      "message": "Ran band_energy on a1",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-06-11T18:48:43.983498+00:00",
+      "planner_mode": "heuristic",
+      "tool": "collect_evidence",
+      "arguments": {},
+      "rationale": "Synthesize numbered evidence from analyses",
+      "success": true,
+      "message": "Collected 9 evidence items",
+      "error": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009"
+      ]
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-06-11T18:48:43.983551+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-06-11T18:48:43.983572+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-06-11T18:48:43.983585+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-06-11T18:48:43.983596+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-06-11T18:48:43.983609+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 10,
+      "timestamp": "2026-06-11T18:48:43.983619+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 11,
+      "timestamp": "2026-06-11T18:48:43.983629+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 12,
+      "timestamp": "2026-06-11T18:48:43.983639+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 13,
+      "timestamp": "2026-06-11T18:48:43.983649+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 14,
+      "timestamp": "2026-06-11T18:48:43.983658+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 15,
+      "timestamp": "2026-06-11T18:48:43.983667+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 16,
+      "timestamp": "2026-06-11T18:48:43.983678+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 17,
+      "timestamp": "2026-06-11T18:48:43.983687+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 18,
+      "timestamp": "2026-06-11T18:48:43.983696+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 19,
+      "timestamp": "2026-06-11T18:48:43.983705+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 20,
+      "timestamp": "2026-06-11T18:48:43.983714+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 21,
+      "timestamp": "2026-06-11T18:48:43.983723+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 22,
+      "timestamp": "2026-06-11T18:48:43.983732+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 23,
+      "timestamp": "2026-06-11T18:48:43.983742+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "",
+      "success": true,
+      "message": "Ranked 0 hypotheses",
+      "error": null,
+      "evidence_ids": []
+    }
+  ],
+  "evidence_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009"
+  ]
+}

@@ -111,7 +111,7 @@ src/gearbox_analyst/
 
 ### LLM (optional, gated)
 
-Set `OPENAI_API_KEY` in `.env`, run `planner-gate`, then `--planner llm`. Function-calling against the same tool registry. Policy still enforces allowlist. Falls back to heuristic if gate not passed (unless `ANALYST_FORCE_LLM=1`).
+Set `OLLAMA_API_KEY` in `.env`, run `planner-gate`, then `--planner llm`. Function-calling against the same tool registry. Policy still enforces allowlist. Falls back to heuristic if gate not passed (unless `ANALYST_FORCE_LLM=1`).
 
 ---
 
@@ -121,8 +121,9 @@ Set `OPENAI_API_KEY` in `.env`, run `planner-gate`, then `--planner llm`. Functi
 |---------|----------------|
 | LLM executive summary | `--narrate` |
 | Research RAG context | `--narrate --rag` |
-| Bibliography on rules | `knowledge/sources_bibliography.json` + `source_ids` on rules |
+| Bibliography on rules | `knowledge/active/sources_bibliography.json` + `source_ids` on rules |
 | Structured trace logs | `--trace` or `ANALYST_TRACE=1` |
+| Versioned knowledge | `knowledge compile` → review → `knowledge publish` — see [KNOWLEDGE_VERSIONING.md](KNOWLEDGE_VERSIONING.md) |
 
 ---
 
@@ -138,6 +139,11 @@ py -m src.gearbox_analyst investigate data/Damaged/D1.mat --narrate --trace
 
 # Batch (default: data/Damaged, no case_store unless --persist-cases)
 py -m src.gearbox_analyst investigate-batch
+
+# Knowledge versioning
+py -m src.gearbox_analyst knowledge status
+py -m src.gearbox_analyst knowledge compile
+py -m src.gearbox_analyst knowledge publish --proposal {id}
 
 # Benchmark + LLM planner gate
 py -m src.gearbox_analyst eval

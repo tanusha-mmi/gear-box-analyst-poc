@@ -1,0 +1,301 @@
+{
+  "case_id": "6b1a03c8-8610-4652-904e-5829ee32cc5b",
+  "created_at": "2026-06-11T14:08:34.846513+00:00",
+  "recording_paths": [
+    "D:\\MI\\Onyx\\POCs\\gear_box_analyst_poc\\data\\Damaged\\D1.mat"
+  ],
+  "planner_mode": "heuristic",
+  "status": "concluded",
+  "focus_sensors": [],
+  "open_questions": [
+    "Alarm on AN3, AN5, AN9, AN10 \u2014 which stage/component is most likely?"
+  ],
+  "notes": [
+    "Concluded: max steps (15) reached"
+  ],
+  "screening_summary": {
+    "alarm_sensors": [
+      "AN3",
+      "AN5",
+      "AN9",
+      "AN10"
+    ],
+    "alert_sensors": [
+      "AN4",
+      "AN8"
+    ],
+    "sensors": {
+      "AN3": {
+        "rms": 2.8749588489415294,
+        "baseline_rms": 1.1325268606703833,
+        "ratio": 2.5385348010551714,
+        "status": "alarm"
+      },
+      "AN4": {
+        "rms": 2.9146327241023062,
+        "baseline_rms": 1.9150872538912902,
+        "ratio": 1.5219320781233476,
+        "status": "alert"
+      },
+      "AN5": {
+        "rms": 3.8585739921052133,
+        "baseline_rms": 1.7227811679422278,
+        "ratio": 2.2397354138216397,
+        "status": "alarm"
+      },
+      "AN6": {
+        "rms": 4.024661889232232,
+        "baseline_rms": 2.821071354997061,
+        "ratio": 1.4266430666857148,
+        "status": "normal"
+      },
+      "AN7": {
+        "rms": 3.7737512955505395,
+        "baseline_rms": 2.6199752553249853,
+        "ratio": 1.4403766935892066,
+        "status": "normal"
+      },
+      "AN8": {
+        "rms": 7.5641116770439965,
+        "baseline_rms": 4.740629271988084,
+        "ratio": 1.595592323943067,
+        "status": "alert"
+      },
+      "AN9": {
+        "rms": 7.154812337225281,
+        "baseline_rms": 2.0654916491709527,
+        "ratio": 3.4639754365974227,
+        "status": "alarm"
+      },
+      "AN10": {
+        "rms": 3.9631657114341077,
+        "baseline_rms": 1.9100052050751364,
+        "ratio": 2.0749502152682373,
+        "status": "alarm"
+      }
+    }
+  },
+  "hypotheses": [],
+  "actions": [
+    {
+      "step": 1,
+      "timestamp": "2026-06-11T14:08:35.692086+00:00",
+      "planner_mode": "heuristic",
+      "tool": "load_recording",
+      "arguments": {},
+      "rationale": "Initialize: load vibration recording",
+      "success": true,
+      "message": "Loaded D1.mat: condition=damaged, hss_rpm=1799.8",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-06-11T14:08:36.287681+00:00",
+      "planner_mode": "heuristic",
+      "tool": "screen_recording",
+      "arguments": {},
+      "rationale": "First pass: compare RMS to healthy baselines",
+      "success": true,
+      "message": "Screening: 4 alarm, 2 alert sensor(s)",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-06-11T14:08:36.386749+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN3",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Planetary alarm on AN3 \u2014 GMF band energy",
+      "success": true,
+      "message": "Ran band_energy on AN3",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-06-11T14:08:36.529516+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN3",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN3 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN3",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-06-11T14:08:36.805829+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN5",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "Bearing sensor AN5 elevated \u2014 envelope demodulation",
+      "success": true,
+      "message": "Ran envelope_analysis on AN5",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-06-11T14:08:37.302188+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN5",
+        "tool_id": "bearing_frequencies"
+      },
+      "rationale": "Check BPFO/BPFI on AN5",
+      "success": true,
+      "message": "Ran bearing_frequencies on AN5",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-06-11T14:08:37.390635+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN5",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN5 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN5",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-06-11T14:08:37.639821+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN8",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "Bearing sensor AN8 elevated \u2014 envelope demodulation",
+      "success": true,
+      "message": "Ran envelope_analysis on AN8",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-06-11T14:08:37.889130+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN8",
+        "tool_id": "bearing_frequencies"
+      },
+      "rationale": "Check BPFO/BPFI on AN8",
+      "success": true,
+      "message": "Ran bearing_frequencies on AN8",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 10,
+      "timestamp": "2026-06-11T14:08:38.151245+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "Bearing sensor AN9 elevated \u2014 envelope demodulation",
+      "success": true,
+      "message": "Ran envelope_analysis on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 11,
+      "timestamp": "2026-06-11T14:08:38.404839+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "bearing_frequencies"
+      },
+      "rationale": "Check BPFO/BPFI on AN9",
+      "success": true,
+      "message": "Ran bearing_frequencies on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 12,
+      "timestamp": "2026-06-11T14:08:38.494100+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN9 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 13,
+      "timestamp": "2026-06-11T14:08:38.739621+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "Bearing sensor AN10 elevated \u2014 envelope demodulation",
+      "success": true,
+      "message": "Ran envelope_analysis on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 14,
+      "timestamp": "2026-06-11T14:08:38.969979+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "bearing_frequencies"
+      },
+      "rationale": "Check BPFO/BPFI on AN10",
+      "success": true,
+      "message": "Ran bearing_frequencies on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 15,
+      "timestamp": "2026-06-11T14:08:39.058225+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Planetary alarm on AN10 \u2014 GMF band energy",
+      "success": true,
+      "message": "Ran band_energy on AN10",
+      "error": null,
+      "evidence_ids": []
+    }
+  ],
+  "evidence_ids": []
+}

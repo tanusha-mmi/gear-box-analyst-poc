@@ -1,0 +1,93 @@
+{
+  "source_pdf": "c:\\Users\\tanus\\Downloads\\Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+  "figures": [
+    {
+      "file": "figure_02_03_gearbox_internal_views_page3.png",
+      "page": 3,
+      "label": "figure_02_03_gearbox_internal_views",
+      "type": "page_render"
+    },
+    {
+      "file": "figure_04_bearing_nomenclature_page5.png",
+      "page": 5,
+      "label": "figure_04_bearing_nomenclature",
+      "type": "page_render"
+    },
+    {
+      "file": "figure_05_sensor_locations_page6.png",
+      "page": 6,
+      "label": "figure_05_sensor_locations",
+      "type": "page_render"
+    },
+    {
+      "file": "figure_06_sensor_installations_page7.png",
+      "page": 7,
+      "label": "figure_06_sensor_installations",
+      "type": "page_render"
+    }
+  ],
+  "embedded_images": [
+    {
+      "file": "figure_05_diagram_embed_05_1073x491.jpeg",
+      "page": 6,
+      "width": 1073,
+      "height": 491,
+      "type": "diagram_embed"
+    },
+    {
+      "file": "figure_05_diagram_embed_06_800x399.png",
+      "page": 6,
+      "width": 800,
+      "height": 399,
+      "type": "diagram_embed"
+    },
+    {
+      "file": "sensor_AN3_installation.jpeg",
+      "page": 6,
+      "sensor": "AN3",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN4_installation.jpeg",
+      "page": 6,
+      "sensor": "AN4",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN5_installation.jpeg",
+      "page": 6,
+      "sensor": "AN5",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN6_installation.jpeg",
+      "page": 6,
+      "sensor": "AN6",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN7_installation.jpeg",
+      "page": 7,
+      "sensor": "AN7",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN8_installation.jpeg",
+      "page": 7,
+      "sensor": "AN8",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN9_installation.jpeg",
+      "page": 7,
+      "sensor": "AN9",
+      "type": "sensor_photo"
+    },
+    {
+      "file": "sensor_AN7_to_AN10_installation_strip.jpeg",
+      "page": 7,
+      "sensor": "AN7-AN10",
+      "type": "sensor_photo_strip"
+    }
+  ]
+}

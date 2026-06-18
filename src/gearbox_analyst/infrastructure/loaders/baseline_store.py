@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from src.gearbox_analyst.domain.constants import BASELINES_PATH, SENSOR_IDS
+from src.gearbox_analyst.domain.constants import BASELINES_PATH, KNOWLEDGE_DIR, SENSOR_IDS
 
 
 class BaselineStore:
@@ -18,7 +18,9 @@ class BaselineStore:
     """
 
     def __init__(self, path: Path | None = None) -> None:
-        self.path = path or BASELINES_PATH
+        if path is None:
+            path = BASELINES_PATH if BASELINES_PATH.is_file() else KNOWLEDGE_DIR / "baselines.json"
+        self.path = path
         self._data: dict[str, Any] | None = None
 
     def load(self, force_reload: bool = False) -> dict[str, Any]:

@@ -62,6 +62,7 @@ class InvestigationOrchestrator:
         if gate_note:
             case.notes.append(gate_note)
             case.planner_mode = "heuristic"
+        case.knowledge_version = self.registry.knowledge.knowledge_version
         case.status = InvestigationStatus.INVESTIGATING
         log_investigation_start(case, planner_mode=case.planner_mode)
 

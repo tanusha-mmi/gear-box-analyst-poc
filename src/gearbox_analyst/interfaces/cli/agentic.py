@@ -27,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--planner",
         choices=("heuristic", "llm"),
         default="heuristic",
-        help="Planner mode (llm requires OPENAI_API_KEY)",
+        help="Planner mode (llm requires OLLAMA_API_KEY or local Ollama)",
     )
     inv.add_argument(
         "--output",
@@ -45,7 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
     inv.add_argument(
         "--narrate",
         action="store_true",
-        help="LLM prose executive summary (requires OPENAI_API_KEY; falls back to template)",
+        help="LLM prose executive summary (requires Ollama; falls back to template)",
     )
     inv.add_argument(
         "--rag",

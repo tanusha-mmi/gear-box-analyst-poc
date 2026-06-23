@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src.gearbox_analyst.agent.planner import Planner, resolve_planner
+from src.gearbox_analyst.agent.planner import _executed
 from src.gearbox_analyst.agent.policy import Policy
 from src.gearbox_analyst.domain.case import (
     AgentAction,
@@ -82,11 +83,11 @@ class InvestigationOrchestrator:
             assert self.planner is not None
             tool_call = self.planner.next_action(case)
             if tool_call is None:
-                if case.hypotheses:
-                    case.status = InvestigationStatus.CONCLUDED
-                    case.notes.append("Concluded: planner has no further actions")
-                else:
+                case.status = InvestigationStatus.CONCLUDED
+                if case.evidence is not None and not _executed(case, "evaluate_hypotheses"):
                     self._finalize_without_hypotheses(case)
+                else:
+                    case.notes.append("Concluded: planner has no further actions")
                 break
 
             decision = self.policy.check_tool_call(case, tool_call)
@@ -147,7 +148,7 @@ class InvestigationOrchestrator:
                     planner_mode=case.planner_mode,
                 )
             )
-        if case.evidence is not None and not case.hypotheses:
+        if case.evidence is not None and not _executed(case, "evaluate_hypotheses"):
             call = ToolCall("evaluate_hypotheses", {})
             result = self.registry.execute(case, call)
             case.actions.append(

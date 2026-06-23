@@ -1,101 +1,11 @@
 {
-  "gearbox_name": "NREL GRC Wind Turbine Gearbox",
-  "overall_ratio": 81.49,
-  "gearbox_type": "Three-stage wind turbine gearbox",
-  "source": "NREL Benchmarking Datasets",
-  "power_flow": [
-    "Low-Speed Planetary Stage",
-    "Low-Speed Shaft",
-    "Intermediate-Speed Stage",
-    "High-Speed Stage"
-  ],
-  "stages": {
-    "planetary_stage": {
-      "name": "Low-Speed Planetary Stage",
-      "abbreviation": "LS-ST",
-      "input_component": "Main Shaft / Rotor",
-      "output_component": "Low-Speed Shaft",
-      "sensors": ["AN3", "AN4", "AN10"],
-      "components": ["Ring Gear", "Planet Gears", "Sun Gear", "Planetary Carrier"],
-      "common_failure_modes": ["Scuffing", "Fretting Corrosion", "Polishing Wear"]
-    },
-    "low_speed_shaft": {
-      "name": "Low-Speed Shaft",
-      "abbreviation": "LS-SH",
-      "input_component": "Planetary Stage",
-      "output_component": "Intermediate-Speed Stage",
-      "sensors": ["AN5"],
-      "components": ["Low-Speed Shaft", "LS-SH Bearings"],
-      "common_failure_modes": ["Misalignment", "Imbalance", "Planetary Stage Influence"]
-    },
-    "intermediate_stage": {
-      "name": "Intermediate-Speed Stage",
-      "abbreviation": "IMS-ST",
-      "input_component": "Low-Speed Shaft",
-      "output_component": "Intermediate-Speed Shaft",
-      "sensors": ["AN6"],
-      "components": ["Intermediate-Speed Shaft", "Intermediate Gear Set", "IMS Bearings"],
-      "common_failure_modes": ["Scuffing", "Fretting Corrosion", "Polishing Wear", "Bearing Damage", "Assembly Damage", "Dents"]
-    },
-    "high_speed_stage": {
-      "name": "High-Speed Stage",
-      "abbreviation": "HS-ST",
-      "input_component": "Intermediate-Speed Shaft",
-      "output_component": "Generator",
-      "sensors": ["AN7", "AN8", "AN9"],
-      "components": ["High-Speed Shaft", "High-Speed Gear Set", "Upwind Bearing", "Downwind Bearing"],
-      "common_failure_modes": ["Scuffing", "Bearing Damage", "Overheating", "Dents"]
-    }
-  },
-  "sensor_to_stage_mapping": {
-    "AN3": "planetary_stage",
-    "AN4": "planetary_stage",
-    "AN5": "low_speed_shaft",
-    "AN6": "intermediate_stage",
-    "AN7": "high_speed_stage",
-    "AN8": "high_speed_stage",
-    "AN9": "high_speed_stage",
-    "AN10": "planetary_stage"
-  },
-  "reasoning_rules": {
-    "planetary_stage": {
-      "minimum_sensor_agreement": 2,
-      "confidence_boost_if_multiple_sensors_agree": true,
-      "sensors": ["AN3", "AN4", "AN10"]
-    },
-    "low_speed_shaft": {
-      "minimum_sensor_agreement": 1,
-      "confidence_boost_if_multiple_sensors_agree": false,
-      "sensors": ["AN5"]
-    },
-    "intermediate_stage": {
-      "minimum_sensor_agreement": 1,
-      "confidence_boost_if_multiple_sensors_agree": false,
-      "sensors": ["AN6"],
-      "note": "AN6 also sensitive to IMS bearing faults per NREL round robin"
-    },
-    "high_speed_stage": {
-      "minimum_sensor_agreement": 2,
-      "confidence_boost_if_multiple_sensors_agree": true,
-      "sensors": ["AN7", "AN8", "AN9"]
-    }
-  },
-  "confidence": {
-    "overall_ratio": "verified_from_dataset",
-    "sensor_stage_mapping": "verified_from_dataset",
-    "power_flow": "verified_from_nrel_grc_reports",
-    "common_failure_modes": "verified_from_dataset_table_5",
-    "reasoning_rules": "engineering_inference"
-  },
-  "external_knowledge_files": {
-    "component_registry": "component_registry.json",
-    "frequency_reference": "frequency_reference.json",
-    "bearing_catalog": "bearing_catalog.json",
-    "sensor_locations": "sensor_locations.json",
-    "gear_failures": "gear_failures.json",
-    "gearbox_damage_history": "gearbox_damage_history.json",
-    "analysis_tool_catalog": "analysis_tool_catalog.json",
-    "hypothesis_rules": "hypothesis_rules.json",
-    "baselines": "baselines.json"
-  }
+  "gearbox_name": "",
+  "overall_ratio": null,
+  "gearbox_type": "",
+  "source": "",
+  "power_flow": [],
+  "stages": {},
+  "sensor_to_stage_mapping": {},
+  "reasoning_rules": {},
+  "external_knowledge_files": []
 }

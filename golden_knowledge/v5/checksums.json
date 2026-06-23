@@ -1,0 +1,17 @@
+{
+  "component_registry.json": "30310c6c42bf0b15",
+  "frequency_reference.json": "be2a657d2046df78",
+  "gear_failures.json": "862125607653afb7",
+  "gearbox_damage_history.json": "03b19a25866b68c3",
+  "gearbox_kinematics.json": "c1b5d098c497e102",
+  "gearbox_structure.json": "ee5f3ad33ab21c8b",
+  "sensor_locations.json": "4856d67cac774889",
+  "bearing_catalog.json": "b4715c4825f917ca",
+  "analysis_tool_catalog.json": "112d2579a84f4c3d",
+  "hypothesis_rules.json": "b15be24ebfcf3358",
+  "sources_bibliography.json": "e7b2fc0da753440f",
+  "baselines.json": "07a577695153712a",
+  "data_loader_metadata.json": "c4c7f946090b664c",
+  "knowledge_graph.json": "85233eb6c37178c3",
+  "reasoning.json": "acc43c4783dd38c4"
+}

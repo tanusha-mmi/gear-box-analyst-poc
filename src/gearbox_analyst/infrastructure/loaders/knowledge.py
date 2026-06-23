@@ -58,6 +58,8 @@ class KnowledgeStore:
         while changed:
             changed = False
             for bearing_id, entry in list(bearings.items()):
+                if not isinstance(entry, dict):
+                    continue
                 parent_id = entry.get("inherits")
                 if not parent_id or "hz_at_1800" in entry:
                     continue
@@ -204,6 +206,23 @@ class KnowledgeStore:
                 source_ids.extend(rule.get("source_ids", []))
         unique = list(dict.fromkeys(source_ids))
         return self.resolve_sources(unique) if unique else []
+
+    def get_reasoning_chain(self, rule_id: str) -> dict[str, Any] | None:
+        chains = self.raw("reasoning.json").get("chains", {})
+        chain = chains.get(rule_id)
+        return chain if isinstance(chain, dict) else None
+
+    def knowledge_graph_nodes(self, *, node_type: str | None = None) -> list[dict[str, Any]]:
+        nodes = self.raw("knowledge_graph.json").get("nodes", [])
+        if node_type is None:
+            return list(nodes)
+        return [node for node in nodes if node.get("type") == node_type]
+
+    def knowledge_graph_edges(self, *, rule_id: str | None = None) -> list[dict[str, Any]]:
+        edges = self.raw("knowledge_graph.json").get("edges", [])
+        if rule_id is None:
+            return list(edges)
+        return [edge for edge in edges if edge.get("rule_id") == rule_id]
 
 
 def load_knowledge(knowledge_dir: Path | None = None) -> KnowledgeStore:

@@ -1,0 +1,496 @@
+{
+  "proposal_id": "2026-06-19T09-13-11",
+  "created_at": "2026-06-19T09:13:11.014352+00:00",
+  "source_documents": [
+    {
+      "name": "55207-2012-05GRCPhase1and2Overview.pdf",
+      "content_hash": "864119226c625db8",
+      "staged": true
+    }
+  ],
+  "patches": [
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from 55207-2012-05GRCPhase1and2Overview.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "src_55207",
+              "type": "source",
+              "label": "Gearbox Reliability Collaborative Phase 1 and 2 Overview",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_lss",
+              "type": "component",
+              "label": "Low\u2011Speed Stage (LSS)",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_main_shaft",
+              "type": "component",
+              "label": "Main Shaft",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_carrier_bearing",
+              "type": "component",
+              "label": "Carrier Bearings (planetary stage)",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_planetary_gear",
+              "type": "component",
+              "label": "Planetary Gear Set",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_gearbox_housing",
+              "type": "component",
+              "label": "Gearbox Housing",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_trunnion",
+              "type": "component",
+              "label": "Gearbox Trunnions",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "comp_bedplate",
+              "type": "component",
+              "label": "Bedplate",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "fm_bearing_life_reduction",
+              "type": "failure_mode",
+              "label": "Reduced Bearing Life",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "fm_gear_tooth_edge_loading",
+              "type": "failure_mode",
+              "label": "Gear Tooth Edge Loading",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "fm_micropitting",
+              "type": "failure_mode",
+              "label": "Micropitting of Ring Gear Teeth",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "fm_hertzian_fatigue",
+              "type": "failure_mode",
+              "label": "Hertzian Fatigue Damage",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "fm_unequal_load_sharing",
+              "type": "failure_mode",
+              "label": "Unequal Load Sharing among Planet Gears",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "fm_axial_load_damage",
+              "type": "failure_mode",
+              "label": "Axial Load Induced Bearing Damage",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_bending_moment",
+              "type": "metric",
+              "label": "Main Shaft Bending Moment (kNm)",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_thrust_load",
+              "type": "metric",
+              "label": "Main Shaft Thrust Load (kN)",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_axial_motion_main_shaft",
+              "type": "metric",
+              "label": "Main Shaft Axial Motion (\u00b5m)",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_carrier_motion",
+              "type": "metric",
+              "label": "Carrier Axial Motion (\u00b5m)",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_planetary_load_sharing",
+              "type": "metric",
+              "label": "Planetary Load Sharing Factor",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_tooth_contact_pattern",
+              "type": "metric",
+              "label": "Gear Tooth Contact Pattern",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "metric_bearing_loads",
+              "type": "metric",
+              "label": "Bearing Load Magnitude",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9",
+              "source_id": "src_55207"
+            },
+            {
+              "id": "sensor_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10",
+              "source_id": "src_55207"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "e1",
+              "from": "sensor_AN3",
+              "to": "metric_bearing_loads",
+              "relation": "monitors"
+            },
+            {
+              "id": "e2",
+              "from": "sensor_AN4",
+              "to": "metric_bearing_loads",
+              "relation": "monitors"
+            },
+            {
+              "id": "e3",
+              "from": "sensor_AN5",
+              "to": "metric_axial_motion_main_shaft",
+              "relation": "monitors"
+            },
+            {
+              "id": "e4",
+              "from": "sensor_AN6",
+              "to": "metric_planetary_load_sharing",
+              "relation": "monitors"
+            },
+            {
+              "id": "e5",
+              "from": "sensor_AN7",
+              "to": "metric_bending_moment",
+              "relation": "monitors"
+            },
+            {
+              "id": "e6",
+              "from": "sensor_AN8",
+              "to": "metric_bearing_loads",
+              "relation": "monitors"
+            },
+            {
+              "id": "e7",
+              "from": "sensor_AN9",
+              "to": "metric_bearing_loads",
+              "relation": "monitors"
+            },
+            {
+              "id": "e8",
+              "from": "sensor_AN10",
+              "to": "metric_bearing_loads",
+              "relation": "monitors"
+            },
+            {
+              "id": "e9",
+              "from": "metric_bending_moment",
+              "to": "comp_lss",
+              "relation": "affects"
+            },
+            {
+              "id": "e10",
+              "from": "metric_bending_moment",
+              "to": "metric_tooth_contact_pattern",
+              "relation": "affects"
+            },
+            {
+              "id": "e11",
+              "from": "metric_tooth_contact_pattern",
+              "to": "fm_gear_tooth_edge_loading",
+              "relation": "indicates"
+            },
+            {
+              "id": "e12",
+              "from": "metric_tooth_contact_pattern",
+              "to": "fm_micropitting",
+              "relation": "indicates"
+            },
+            {
+              "id": "e13",
+              "from": "metric_bearing_loads",
+              "to": "fm_bearing_life_reduction",
+              "relation": "indicates"
+            },
+            {
+              "id": "e14",
+              "from": "metric_axial_motion_main_shaft",
+              "to": "comp_main_shaft",
+              "relation": "affects"
+            },
+            {
+              "id": "e15",
+              "from": "metric_axial_motion_main_shaft",
+              "to": "fm_axial_load_damage",
+              "relation": "indicates"
+            },
+            {
+              "id": "e16",
+              "from": "metric_carrier_motion",
+              "to": "comp_carrier_bearing",
+              "relation": "affects"
+            },
+            {
+              "id": "e17",
+              "from": "metric_planetary_load_sharing",
+              "to": "fm_unequal_load_sharing",
+              "relation": "indicates"
+            },
+            {
+              "id": "e18",
+              "from": "fm_unequal_load_sharing",
+              "to": "comp_planetary_gear",
+              "relation": "affects"
+            },
+            {
+              "id": "e19",
+              "from": "fm_unequal_load_sharing",
+              "to": "fm_hertzian_fatigue",
+              "relation": "contributes_to"
+            },
+            {
+              "id": "e20",
+              "from": "src_55207",
+              "to": "comp_lss",
+              "relation": "documents"
+            },
+            {
+              "id": "e21",
+              "from": "src_55207",
+              "to": "comp_main_shaft",
+              "relation": "documents"
+            },
+            {
+              "id": "e22",
+              "from": "src_55207",
+              "to": "comp_carrier_bearing",
+              "relation": "documents"
+            },
+            {
+              "id": "e23",
+              "from": "src_55207",
+              "to": "fm_bearing_life_reduction",
+              "relation": "documents"
+            },
+            {
+              "id": "e24",
+              "from": "src_55207",
+              "to": "fm_gear_tooth_edge_loading",
+              "relation": "documents"
+            }
+          ]
+        }
+      ],
+      "rationale": "The document provides explicit observations of non\u2011torque loads (bending moments, thrust) and their measured effects on gear tooth contact, bearing loads, axial motions, and load sharing. These observations were translated into nodes for components, metrics, failure modes, and sensors (AN3\u2011AN10) that are known from the broader diagnostic framework. Edges capture the causal relationships described in the text, and reasoning chains formalize the inference steps linking measurements to failure mechanisms, with line\u2011level citations for traceability."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_r1": {
+              "summary": "Non\u2011torque bending moments applied to the main shaft alter the tooth contact pattern in the low\u2011speed stage, creating edge loading that leads to gear tooth damage (micropitting) and reduces gearbox life.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Bending moments up to 180\u202fkNm were applied to simulate rotor over\u2011hung weight."
+                },
+                {
+                  "kind": "observation",
+                  "text": "These bending moments affect tooth contact patterns in the low\u2011speed stage."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Altered contact patterns increase tooth edge loads, a known precursor to micropitting."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Edge loading and micropitting shorten gearbox life."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_55207",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 141,
+                  "line_end": 154,
+                  "excerpt": "Main shaft bending loads up to 180 kNm ... Results indicated that bending moments affect tooth contact patterns in the low\u2011speed stage, which could shorten gearbox life ... The effects of bending moments on tooth load distribution ... increase tooth edge loads significantly."
+                },
+                {
+                  "source_id": "src_55207",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 335,
+                  "line_end": 340,
+                  "excerpt": "GRC results indicate that non\u2011torque loads cause increased gear tooth edge loading and unequal load sharing among planet gears."
+                }
+              ]
+            },
+            "rule_r2": {
+              "summary": "Axial thrust loads generate measurable axial motion of the main shaft and carrier; excessive axial motion can cause axial load\u2011induced bearing damage when it exceeds about 10\u202f% of radial loads.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "A thrust load of 100\u202fkN caused the main shaft to move 800\u202f\u00b5m relative to the bedplate."
+                },
+                {
+                  "kind": "observation",
+                  "text": "The carrier moved up to 63\u202f\u00b5m relative to the gearbox housing, comparable to the 60\u202f\u00b5m axial clearance in the planet bearings."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Axial loads beyond ~10\u202f% of radial loads can cause end\u2011contact between rolling elements, misalignment, and bearing damage."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_55207",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 166,
+                  "line_end": 180,
+                  "excerpt": "Thrust ... 100\u202fkN thrust. The main shaft moves 800\u202f\u00b5m ... carrier moves up to 63\u202f\u00b5m ... axial clearance ... Axial loads beyond about 10\u202f% of the radial loads can cause end contact ... potentially causing unanticipated damage."
+                }
+              ]
+            },
+            "rule_r3": {
+              "summary": "Unequal planetary load sharing, captured by the planetary load\u2011sharing factor, is driven by non\u2011torque loads and bearing clearance, leading to Hertzian fatigue damage in bearings.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Planetary load\u2011sharing factor varies with shaft rotation and deviates from the ideal value of 1.0."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Bearing clearance disturbs the symmetry of planets, causing asymmetric bearing loads."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Asymmetric loads increase cyclic stress on bearing races, promoting Hertzian fatigue damage."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_55207",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 146,
+                  "line_end": 149,
+                  "excerpt": "Planetary load sharing factor measured ... varies with shaft rotation well beyond the ideal value of 1.0."
+                },
+                {
+                  "source_id": "src_55207",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 279,
+                  "line_end": 286,
+                  "excerpt": "Clearance in carrier bearings affects the gearbox load sensitivity to non\u2011torque loads. It disturbs the symmetry of planets, leading to asymmetric bearing loads."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The document provides explicit observations of non\u2011torque loads (bending moments, thrust) and their measured effects on gear tooth contact, bearing loads, axial motions, and load sharing. These observations were translated into nodes for components, metrics, failure modes, and sensors (AN3\u2011AN10) that are known from the broader diagnostic framework. Edges capture the causal relationships described in the text, and reasoning chains formalize the inference steps linking measurements to failure mechanisms, with line\u2011level citations for traceability."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "src_55207": {
+              "title": "Gearbox Reliability Collaborative Phase 1 and 2: Testing and Modeling Results",
+              "authors": [
+                "J. Keller",
+                "Y. Guo",
+                "W. LaCava",
+                "H. Link",
+                "B. McNiff"
+              ],
+              "year": 2012,
+              "type": "conference paper",
+              "url": "http://www.osti.gov/bridge"
+            }
+          }
+        }
+      ],
+      "rationale": "The document provides explicit observations of non\u2011torque loads (bending moments, thrust) and their measured effects on gear tooth contact, bearing loads, axial motions, and load sharing. These observations were translated into nodes for components, metrics, failure modes, and sensors (AN3\u2011AN10) that are known from the broader diagnostic framework. Edges capture the causal relationships described in the text, and reasoning chains formalize the inference steps linking measurements to failure mechanisms, with line\u2011level citations for traceability."
+    }
+  ],
+  "errors": []
+}

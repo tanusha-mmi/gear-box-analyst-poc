@@ -494,6 +494,20 @@
         "review load and alignment conditions",
         "monitor vibration for early detection"
       ]
+    },
+    "bearing_clearance_exceeded": {
+      "name": "Bearing Clearance Exceeded",
+      "description": "The clearance between bearing races is reduced below design limits, causing excessive contact forces and elevated vibration.",
+      "symptoms": [
+        "increased radial vibration of bearing housings",
+        "possible temperature rise",
+        "early wear of bearing surfaces"
+      ],
+      "recommended_actions": [
+        "inspect bearing clearance",
+        "adjust preload or replace bearing",
+        "verify bearing support stiffness"
+      ]
     }
   }
 }

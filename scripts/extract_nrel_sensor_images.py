@@ -146,7 +146,29 @@ def extract_pdf_assets(pdf_path: Path, output_dir: Path) -> dict:
     manifest_path = output_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     doc.close()
+
+    _calibrate_sensor_layout(pdf_path, output_dir)
     return manifest
+
+
+def _calibrate_sensor_layout(pdf_path: Path, output_dir: Path) -> None:
+    """Regenerate diagram crop PNG and overlay layout from the source PDF."""
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    import importlib.util
+
+    path = (
+        PROJECT_ROOT
+        / "src/gearbox_analyst/capabilities/reports/sensor_layout_calibration.py"
+    )
+    spec = importlib.util.spec_from_file_location("sensor_layout_calibration", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load calibration module from {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    mod.calibrate_assets(pdf_path)
+    mod.validate_layout()
 
 
 def main() -> int:

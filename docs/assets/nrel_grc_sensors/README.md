@@ -33,16 +33,36 @@ Source: `NREL_GRC_Vibration_Benchmarking_Datasets.pdf` (copy in this folder).
 py scripts/extract_nrel_sensor_images.py "path/to/Vibration Condition Monitoring Benchmarking Datasets.pdf"
 ```
 
+This also regenerates the diagram crop and overlay layout (see below).
+
 Requires `pymupdf` (`py -m pip install pymupdf`).
 
 See also `knowledge/active/sensor_locations.json` for machine-readable sensor metadata.
 
 ## Report highlighting
 
-Investigation reports embed an annotated copy of Figure 5 (`{stem}_sensor_map_{timestamp}.png`):
+Investigation reports embed an annotated **tagged Figure 5 diagram** (`{stem}_sensor_map_{timestamp}.png` alongside `{stem}_agentic_report_{timestamp}.md`):
 
-- **Yellow** — alert sensors (region + label)
-- **Red** — alarm sensors (region + label)
-- **No overlay** — healthy/normal sensors
+- **Yellow** — alert sensors (grey mount region only)
+- **Red** — alarm sensors (grey mount region only)
+- **Grey unchanged** — healthy/normal sensors
 
-Overlay coordinates are in `sensor_annotation_layout.json` (reference size 1224×1584).
+Implementation: `src/gearbox_analyst/capabilities/reports/sensor_diagram.py` and `sensor_grey_regions.py`.
+
+Base image: `sensor_locations_tag_diagram.png`. Per-sensor grey regions are in `sensor_grey_index.png` (built from tag vs `figure_05_sensor_diagram_crop.png`). Label positions remain in `sensor_annotation_layout.json`.
+
+Rebuild grey region index after editing the tag diagram:
+
+```bash
+py scripts/build_sensor_grey_regions.py
+```
+
+Regenerate label layout after PDF re-extraction:
+
+```bash
+py scripts/calibrate_sensor_layout.py
+py scripts/calibrate_sensor_layout.py --debug reports/sensor_layout_debug.png
+py scripts/calibrate_sensor_layout.py --verify-only
+```
+
+See [END_TO_END_GUIDE.md](../../END_TO_END_GUIDE.md) §2.3 for how sensor maps appear in investigation reports.

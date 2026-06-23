@@ -1,0 +1,281 @@
+{
+  "gearbox_name": "NREL GRC Wind Turbine Gearbox",
+  "overall_ratio": 81.49,
+  "source": "NREL Vibration Condition Monitoring Benchmarking Datasets; NREL Round Robin OSTI 1048981",
+  "planetary_configuration": {
+    "planet_count": 3,
+    "carrier_input": "main_shaft",
+    "annulus_fixed": true,
+    "floating_sun": true,
+    "hollow_low_speed_shaft": true,
+    "confidence": "verified_from_nrel_grc_reports"
+  },
+  "power_flow": [
+    {
+      "order": 1,
+      "id": "rotor",
+      "name": "Rotor / Main Shaft",
+      "rpm_at_benchmark": 22.09
+    },
+    {
+      "order": 2,
+      "id": "planetary_stage",
+      "name": "Low-Speed Planetary Stage (LS-ST)",
+      "stage_ratio": 5.71
+    },
+    {
+      "order": 3,
+      "id": "low_speed_shaft",
+      "name": "Low-Speed Shaft (LS-SH)",
+      "note": "Hollow shaft; sun output via internal spline"
+    },
+    {
+      "order": 4,
+      "id": "intermediate_stage",
+      "name": "Intermediate-Speed Stage (IMS-ST)",
+      "stage_ratio": 3.57
+    },
+    {
+      "order": 5,
+      "id": "high_speed_stage",
+      "name": "High-Speed Stage (HS-ST)",
+      "stage_ratio": 4.0
+    },
+    {
+      "order": 6,
+      "id": "generator",
+      "name": "Generator",
+      "rpm_at_benchmark": 1800
+    }
+  ],
+  "stages": {
+    "planetary_stage": {
+      "name": "Low-Speed Planetary Stage",
+      "abbreviation": "LS-ST",
+      "sensors_primary": [
+        "AN3",
+        "AN4",
+        "AN10"
+      ],
+      "sensors_influenced": [
+        "AN5"
+      ]
+    },
+    "low_speed_shaft": {
+      "name": "Low-Speed Shaft",
+      "abbreviation": "LS-SH",
+      "sensors_primary": [
+        "AN5"
+      ],
+      "note": "AN5 per NREL Table 3 is LS-SH radial; monitors shaft dynamics and planetary influence"
+    },
+    "intermediate_stage": {
+      "name": "Intermediate-Speed Stage",
+      "abbreviation": "IMS-ST",
+      "sensors_primary": [
+        "AN6"
+      ]
+    },
+    "high_speed_stage": {
+      "name": "High-Speed Stage",
+      "abbreviation": "HS-ST",
+      "sensors_primary": [
+        "AN7",
+        "AN8",
+        "AN9"
+      ]
+    }
+  },
+  "sensor_registry": {
+    "AN3": {
+      "stage_primary": "planetary_stage",
+      "component": "ring_gear",
+      "monitoring_groups": [
+        "planetary_stage",
+        "ring_gear_monitoring"
+      ]
+    },
+    "AN4": {
+      "stage_primary": "planetary_stage",
+      "component": "ring_gear",
+      "monitoring_groups": [
+        "planetary_stage",
+        "ring_gear_monitoring"
+      ]
+    },
+    "AN5": {
+      "stage_primary": "low_speed_shaft",
+      "stage_influenced_by": [
+        "planetary_stage"
+      ],
+      "component": "low_speed_shaft",
+      "monitoring_groups": [
+        "low_speed_shaft",
+        "shaft_monitoring"
+      ]
+    },
+    "AN6": {
+      "stage_primary": "intermediate_stage",
+      "component": "intermediate_speed_shaft",
+      "monitoring_groups": [
+        "intermediate_stage",
+        "shaft_monitoring",
+        "ims_bearing_monitoring",
+        "bearing_monitoring"
+      ],
+      "note": "NREL round robin: IMS bearing BPFI detectable on AN6"
+    },
+    "AN7": {
+      "stage_primary": "high_speed_stage",
+      "component": "high_speed_shaft",
+      "monitoring_groups": [
+        "high_speed_stage",
+        "shaft_monitoring"
+      ]
+    },
+    "AN8": {
+      "stage_primary": "high_speed_stage",
+      "component": "hs_upwind_bearing",
+      "bearing_id": "HS-SH-A",
+      "monitoring_groups": [
+        "high_speed_stage",
+        "bearing_monitoring"
+      ]
+    },
+    "AN9": {
+      "stage_primary": "high_speed_stage",
+      "component": "hs_downwind_bearing",
+      "bearing_ids": [
+        "HS-SH-B",
+        "HS-SH-C"
+      ],
+      "monitoring_groups": [
+        "high_speed_stage",
+        "bearing_monitoring"
+      ]
+    },
+    "AN10": {
+      "stage_primary": "planetary_stage",
+      "component": "planet_carrier",
+      "monitoring_groups": [
+        "planetary_stage"
+      ]
+    }
+  },
+  "damage_locations": {
+    "damage_1": {
+      "nrel_table_5_id": 1,
+      "component_id": "hs_st_gear_set",
+      "name": "HS-ST Gear Set",
+      "verified_failures": [
+        "scuffing"
+      ],
+      "sensors": [
+        "AN7",
+        "AN8",
+        "AN9"
+      ]
+    },
+    "damage_2": {
+      "nrel_table_5_id": 2,
+      "component_id": "hs_sh_downwind_bearings",
+      "name": "HS-SH Downwind Bearings",
+      "verified_failures": [
+        "overheating"
+      ],
+      "sensors": [
+        "AN9"
+      ],
+      "bearing_ids": [
+        "HS-SH-B",
+        "HS-SH-C"
+      ]
+    },
+    "damage_3": {
+      "nrel_table_5_id": 3,
+      "component_id": "ims_st_gear_set",
+      "name": "IMS-ST Gear Set",
+      "verified_failures": [
+        "fretting_corrosion",
+        "scuffing",
+        "polishing_wear"
+      ],
+      "sensors": [
+        "AN6"
+      ]
+    },
+    "damage_4": {
+      "nrel_table_5_id": 4,
+      "component_id": "ims_sh_upwind_bearing",
+      "name": "IMS-SH Upwind Bearing",
+      "verified_failures": [
+        "assembly_damage",
+        "scuffing",
+        "dents"
+      ],
+      "sensors": [
+        "AN6"
+      ],
+      "bearing_id": "IMS-SH-A"
+    },
+    "damage_5": {
+      "nrel_table_5_id": 5,
+      "component_id": "ims_sh_downwind_bearings",
+      "name": "IMS-SH Downwind Bearings",
+      "verified_failures": [
+        "assembly_damage",
+        "dents"
+      ],
+      "sensors": [
+        "AN6"
+      ],
+      "bearing_ids": [
+        "IMS-SH-B",
+        "IMS-SH-C"
+      ]
+    },
+    "damage_6": {
+      "nrel_table_5_id": 6,
+      "component_id": "ring_gear_or_sun_pinion",
+      "name": "Annulus/Ring Gear or Sun Pinion",
+      "verified_failures": [
+        "scuffing",
+        "polishing_wear",
+        "fretting_corrosion"
+      ],
+      "sensors": [
+        "AN3",
+        "AN4",
+        "AN5"
+      ]
+    },
+    "damage_7": {
+      "nrel_table_5_id": 7,
+      "component_id": "planet_carrier_upwind_bearing",
+      "name": "Planet Carrier Upwind Bearing",
+      "verified_failures": [
+        "fretting_corrosion"
+      ],
+      "sensors": [
+        "AN10"
+      ],
+      "bearing_id": "PLC-A"
+    }
+  },
+  "naming_conventions": {
+    "failure_mode_ids": "snake_case in gear_failures.json and damage_locations (e.g. fretting_corrosion)",
+    "failure_mode_display": "Title Case in sensor related_failures and damage_history (e.g. Fretting Corrosion)",
+    "stage_ids": "snake_case (e.g. low_speed_shaft, planetary_stage)",
+    "sensor_groups": "must match stage_ids where applicable"
+  },
+  "external_knowledge_files": {
+    "frequency_reference": "frequency_reference.json",
+    "bearing_catalog": "bearing_catalog.json",
+    "gear_failures": "gear_failures.json",
+    "sensor_locations": "sensor_locations.json",
+    "gearbox_damage_history": "gearbox_damage_history.json",
+    "analysis_tool_catalog": "analysis_tool_catalog.json",
+    "hypothesis_rules": "hypothesis_rules.json",
+    "baselines": "baselines.json"
+  }
+}

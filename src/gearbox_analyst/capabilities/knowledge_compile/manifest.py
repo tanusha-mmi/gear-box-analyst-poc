@@ -29,6 +29,8 @@ KNOWLEDGE_FILES = (
     "sources_bibliography.json",
     "baselines.json",
     "data_loader_metadata.json",
+    "knowledge_graph.json",
+    "reasoning.json",
 )
 
 MANIFEST_PATH = KNOWLEDGE_DIR / "manifest.json"
@@ -37,13 +39,7 @@ VERSIONS_DIR = KNOWLEDGE_DIR / "versions"
 PROPOSALS_DIR = KNOWLEDGE_DIR / "proposals"
 
 PATCHABLE_FILES = frozenset(
-    {
-        "sources_bibliography.json",
-        "hypothesis_rules.json",
-        "gear_failures.json",
-        "analysis_tool_catalog.json",
-        "frequency_reference.json",
-    }
+    filename for filename in KNOWLEDGE_FILES if filename != "baselines.json"
 )
 
 
@@ -181,6 +177,7 @@ def ensure_versioned_layout() -> KnowledgeManifest:
     Idempotent if layout already exists.
     """
     manifest = KnowledgeManifest.load()
+    ensure_graph_and_reasoning_files()
     if ACTIVE_DIR.is_dir() and any(ACTIVE_DIR.glob("*.json")):
         if not MANIFEST_PATH.is_file():
             manifest.save()
@@ -208,7 +205,37 @@ def ensure_versioned_layout() -> KnowledgeManifest:
             }
         ]
         manifest.save()
+    ensure_graph_and_reasoning_files()
     return manifest
+
+
+def ensure_graph_and_reasoning_files() -> None:
+    """Create knowledge_graph.json and reasoning.json when missing."""
+    import json as json_mod
+
+    from src.gearbox_analyst.capabilities.knowledge_compile.knowledge_schemas import (
+        seed_knowledge_graph_from_rules,
+        seed_reasoning_from_rules,
+    )
+
+    ACTIVE_DIR.mkdir(parents=True, exist_ok=True)
+    rules_path = ACTIVE_DIR / "hypothesis_rules.json"
+    if not rules_path.is_file():
+        rules_path = KNOWLEDGE_DIR / "hypothesis_rules.json"
+    rules_data = json_mod.loads(rules_path.read_text(encoding="utf-8")) if rules_path.is_file() else {}
+
+    for filename, builder in (
+        ("knowledge_graph.json", lambda: seed_knowledge_graph_from_rules(rules_data)),
+        ("reasoning.json", lambda: seed_reasoning_from_rules(rules_data)),
+    ):
+        for directory in (ACTIVE_DIR, KNOWLEDGE_DIR):
+            path = directory / filename
+            if path.is_file():
+                continue
+            if not rules_data:
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json_mod.dumps(builder(), indent=2) + "\n", encoding="utf-8")
 
 
 def snapshot_active_to_version(version: str, *, notes: str = "") -> Path:

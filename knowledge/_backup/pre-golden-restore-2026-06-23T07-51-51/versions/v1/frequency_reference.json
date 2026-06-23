@@ -1,0 +1,10 @@
+{
+  "source": "",
+  "benchmark_dataset": "",
+  "confidence": "",
+  "operating_points": {},
+  "shaft_frequencies": {},
+  "gear_mesh_frequencies": {},
+  "bearing_defect_frequencies": {},
+  "envelope_bands_hz": []
+}

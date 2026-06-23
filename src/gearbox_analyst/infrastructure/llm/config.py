@@ -113,13 +113,23 @@ def missing_llm_key_message() -> str:
     )
 
 
-def compile_context_limits() -> tuple[int, int]:
+def compile_context_limits(*, full_document: bool = False) -> tuple[int, int]:
     """
-    Return (max_document_chars, max_user_prompt_chars) for knowledge compile.
+    Return (max_document_or_chunk_chars, max_user_prompt_chars) for knowledge compile.
 
-    Groq free tier has tight per-request token limits (~12k TPM on-demand).
-    Ollama local/cloud can use larger payloads unless overridden.
+    When ``full_document`` is True the full PDF/markdown is extracted first, then
+    split into chunks of ``max_document_or_chunk_chars`` for sequential LLM calls
+    so no content is dropped.
     """
+    if full_document or os.environ.get("KNOWLEDGE_COMPILE_FULL_DOCUMENT", "").strip() in (
+        "1",
+        "true",
+        "yes",
+    ):
+        chunk = int(os.environ.get("KNOWLEDGE_COMPILE_CHUNK_CHARS", "70000"))
+        prompt = int(os.environ.get("KNOWLEDGE_COMPILE_MAX_PROMPT_CHARS", "120000"))
+        return chunk, prompt
+
     cfg = resolve_llm_config()
     if cfg.provider == "groq":
         doc = int(os.environ.get("KNOWLEDGE_COMPILE_MAX_DOC_CHARS", "14000"))

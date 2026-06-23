@@ -1,0 +1,13 @@
+{
+  "gearbox_name": "",
+  "gearbox_type": "",
+  "overall_ratio": null,
+  "operating_conditions": {},
+  "planetary_configuration": {},
+  "power_flow": [],
+  "stages": {},
+  "gear_train": {},
+  "sensor_to_stage_mapping": {},
+  "derived_kinematics": {},
+  "reasoning_priority": {}
+}

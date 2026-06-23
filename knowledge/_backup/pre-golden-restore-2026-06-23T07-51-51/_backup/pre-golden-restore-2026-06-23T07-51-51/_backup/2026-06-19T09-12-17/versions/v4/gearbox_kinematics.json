@@ -1,0 +1,363 @@
+{
+  "gearbox_name": "NREL GRC Wind Turbine Gearbox",
+  "gearbox_type": "Three-Stage Wind Turbine Gearbox",
+  "overall_ratio": 81.49,
+  "operating_conditions": {
+    "main_shaft_rpm": 22.09,
+    "high_speed_shaft_rpm": 1800,
+    "rated_power_kw": 750,
+    "test_power_percent": 50,
+    "sampling_frequency_hz": 40000,
+    "data_duration_minutes": 10,
+    "source": "NREL Benchmarking Datasets Table 4"
+  },
+  "planetary_configuration": {
+    "planet_count": 3,
+    "carrier_input": "main_shaft",
+    "annulus_fixed": true,
+    "floating_sun": true,
+    "hollow_low_speed_shaft": true
+  },
+  "power_flow": [
+    "Rotor",
+    "Main Shaft",
+    "Planetary Stage",
+    "Low-Speed Shaft",
+    "Intermediate-Speed Stage",
+    "High-Speed Stage",
+    "Generator"
+  ],
+  "stages": {
+    "planetary_stage": {
+      "name": "Low-Speed Planetary Stage",
+      "abbreviation": "LS-ST",
+      "type": "planetary",
+      "input_component": "Main Shaft",
+      "output_component": "Low-Speed Shaft (Sun Output)",
+      "sensors": [
+        "AN3",
+        "AN4",
+        "AN10"
+      ],
+      "sensors_influenced": [
+        "AN5"
+      ],
+      "components": [
+        "Annulus",
+        "Ring Gear",
+        "Sun Gear",
+        "Planet Gears",
+        "Planet Carrier"
+      ],
+      "known_damage_modes": [
+        "Scuffing",
+        "Polishing Wear",
+        "Fretting Corrosion"
+      ],
+      "reasoning_priority": [
+        "fft",
+        "peak_detection",
+        "band_energy",
+        "envelope_analysis",
+        "baseline_comparison",
+        "trend_analysis"
+      ]
+    },
+    "low_speed_shaft": {
+      "name": "Low-Speed Shaft",
+      "abbreviation": "LS-SH",
+      "type": "shaft",
+      "sensors": [
+        "AN5"
+      ],
+      "components": [
+        "Low-Speed Shaft",
+        "LS-SH Bearings"
+      ],
+      "reasoning_priority": [
+        "fft",
+        "shaft_frequency",
+        "baseline_comparison"
+      ]
+    },
+    "intermediate_stage": {
+      "name": "Intermediate-Speed Stage",
+      "abbreviation": "IMS-ST",
+      "type": "parallel",
+      "input_component": "Low-Speed Shaft",
+      "output_component": "High-Speed Stage",
+      "sensors": [
+        "AN6"
+      ],
+      "components": [
+        "IMS Shaft",
+        "IMS Gear",
+        "IMS Pinion",
+        "IMS Bearings"
+      ],
+      "known_damage_modes": [
+        "Scuffing",
+        "Fretting Corrosion",
+        "Polishing Wear",
+        "Bearing Damage"
+      ],
+      "reasoning_priority": [
+        "fft",
+        "peak_detection",
+        "band_energy",
+        "envelope_analysis",
+        "bearing_frequencies",
+        "baseline_comparison",
+        "trend_analysis"
+      ]
+    },
+    "high_speed_stage": {
+      "name": "High-Speed Stage",
+      "abbreviation": "HS-ST",
+      "type": "parallel",
+      "input_component": "Intermediate-Speed Stage",
+      "output_component": "Generator",
+      "sensors": [
+        "AN7",
+        "AN8",
+        "AN9"
+      ],
+      "components": [
+        "HS Shaft",
+        "HS Gear",
+        "HS Pinion",
+        "HS Upwind Bearing",
+        "HS Downwind Bearing"
+      ],
+      "known_damage_modes": [
+        "Scuffing",
+        "Bearing Damage",
+        "Overheating"
+      ],
+      "reasoning_priority": [
+        "fft",
+        "peak_detection",
+        "band_energy",
+        "sideband_analysis",
+        "envelope_analysis",
+        "bearing_frequencies",
+        "baseline_comparison"
+      ]
+    }
+  },
+  "sensor_to_stage_mapping": {
+    "AN3": "planetary_stage",
+    "AN4": "planetary_stage",
+    "AN5": "low_speed_shaft",
+    "AN6": "intermediate_stage",
+    "AN7": "high_speed_stage",
+    "AN8": "high_speed_stage",
+    "AN9": "high_speed_stage",
+    "AN10": "planetary_stage"
+  },
+  "known_fault_locations": {
+    "HS_ST_Gear_Set": {
+      "damage_id": "damage_1",
+      "failures": [
+        "Scuffing"
+      ]
+    },
+    "HS_SH_Downwind_Bearing": {
+      "damage_id": "damage_2",
+      "failures": [
+        "Overheating"
+      ]
+    },
+    "IMS_ST_Gear_Set": {
+      "damage_id": "damage_3",
+      "failures": [
+        "Fretting Corrosion",
+        "Scuffing",
+        "Polishing Wear"
+      ]
+    },
+    "IMS_SH_Upwind_Bearing": {
+      "damage_id": "damage_4",
+      "failures": [
+        "Assembly Damage",
+        "Scuffing",
+        "Dents"
+      ]
+    },
+    "IMS_SH_Downwind_Bearing": {
+      "damage_id": "damage_5",
+      "failures": [
+        "Assembly Damage",
+        "Dents"
+      ]
+    },
+    "Ring_Gear_or_Sun_Pinion": {
+      "damage_id": "damage_6",
+      "failures": [
+        "Scuffing",
+        "Polishing Wear",
+        "Fretting Corrosion"
+      ]
+    },
+    "Planet_Carrier_Upwind_Bearing": {
+      "damage_id": "damage_7",
+      "failures": [
+        "Fretting Corrosion"
+      ]
+    }
+  },
+  "available_analysis_methods": {
+    "time_domain": {
+      "rms": true,
+      "standard_deviation": true,
+      "peak_to_peak": true,
+      "crest_factor": true,
+      "kurtosis": true,
+      "skewness": true
+    },
+    "frequency_domain": {
+      "fft": true,
+      "peak_detection": true,
+      "harmonic_analysis": true,
+      "band_energy": true,
+      "spectral_comparison": true
+    },
+    "physics_based": {
+      "shaft_frequency": true,
+      "gear_mesh_frequency": true,
+      "sideband_analysis": true,
+      "bearing_frequencies": true,
+      "order_tracking": false,
+      "envelope_analysis": true
+    }
+  },
+  "gear_train": {
+    "planetary_stage": {
+      "ring_gear_teeth": 99,
+      "planet_gear_teeth": 39,
+      "sun_pinion_teeth": 21,
+      "planet_count": 3,
+      "ratio": 5.71,
+      "helix_angle_deg": 7.5,
+      "stage_ratio": 5.71
+    },
+    "intermediate_stage": {
+      "gear_teeth": 82,
+      "pinion_teeth": 23,
+      "ratio": 3.57,
+      "helix_angle_deg": 14.0,
+      "stage_ratio": 3.57
+    },
+    "high_speed_stage": {
+      "gear_teeth": 88,
+      "pinion_teeth": 22,
+      "ratio": 4.0,
+      "helix_angle_deg": 14.0,
+      "stage_ratio": 4.0
+    }
+  },
+  "derived_kinematics": {
+    "operating_point": "op_1800",
+    "frequency_reference": "frequency_reference.json",
+    "main_shaft_frequency_hz": 0.37,
+    "high_speed_shaft_frequency_hz": 30.0,
+    "intermediate_shaft_frequency_hz": 7.5,
+    "sun_shaft_frequency_hz": 2.1,
+    "planetary_stage": {
+      "planet_to_ring_gmf_hz": 36.45,
+      "sun_to_planet_gmf_hz": 36.45,
+      "gmf_harmonics_hz": [
+        72.9,
+        109.35
+      ],
+      "note": "Corrected per NREL Round Robin Table 3.1; previous value 7.73 was carrier x sun teeth (incorrect)"
+    },
+    "intermediate_stage": {
+      "pinion_teeth": 23,
+      "gmf_hz": 172.5
+    },
+    "high_speed_stage": {
+      "pinion_teeth": 22,
+      "gmf_hz": 660.0
+    }
+  },
+  "failure_analysis_mapping": {
+    "Scuffing": [
+      "fft",
+      "band_energy",
+      "gear_mesh_frequency",
+      "sideband_analysis"
+    ],
+    "Fretting Corrosion": [
+      "fft",
+      "trend_analysis",
+      "band_energy",
+      "envelope_analysis"
+    ],
+    "Polishing Wear": [
+      "trend_analysis",
+      "baseline_comparison",
+      "band_energy"
+    ],
+    "Surface Fatigue": [
+      "fft",
+      "peak_detection",
+      "gear_mesh_frequency",
+      "sideband_analysis"
+    ],
+    "Bearing Damage": [
+      "envelope_analysis",
+      "bearing_frequencies",
+      "peak_detection"
+    ],
+    "Overheating": [
+      "envelope_analysis",
+      "bearing_frequencies",
+      "trend_analysis"
+    ],
+    "Dents": [
+      "envelope_analysis",
+      "bearing_frequencies",
+      "kurtosis"
+    ],
+    "Assembly Damage": [
+      "envelope_analysis",
+      "bearing_frequencies",
+      "fft"
+    ],
+    "Misalignment": [
+      "shaft_frequency",
+      "gear_mesh_frequency",
+      "harmonic_analysis"
+    ],
+    "Imbalance": [
+      "shaft_frequency",
+      "rms"
+    ],
+    "Looseness": [
+      "fft",
+      "harmonic_analysis",
+      "kurtosis"
+    ]
+  },
+  "confidence": {
+    "gearbox_ratio": "verified_from_dataset",
+    "sensor_locations": "verified_from_dataset",
+    "operating_speed": "verified_from_dataset",
+    "known_fault_locations": "verified_from_dataset",
+    "derived_kinematics": "verified_from_nrel_round_robin",
+    "power_flow": "verified_from_nrel_grc_reports",
+    "analysis_priorities": "engineering_inference"
+  },
+  "external_knowledge_files": {
+    "frequency_reference": "frequency_reference.json",
+    "component_registry": "component_registry.json",
+    "bearing_catalog": "bearing_catalog.json",
+    "sensor_locations": "sensor_locations.json",
+    "gear_failures": "gear_failures.json",
+    "gearbox_damage_history": "gearbox_damage_history.json",
+    "analysis_tool_catalog": "analysis_tool_catalog.json",
+    "hypothesis_rules": "hypothesis_rules.json",
+    "baselines": "baselines.json"
+  }
+}

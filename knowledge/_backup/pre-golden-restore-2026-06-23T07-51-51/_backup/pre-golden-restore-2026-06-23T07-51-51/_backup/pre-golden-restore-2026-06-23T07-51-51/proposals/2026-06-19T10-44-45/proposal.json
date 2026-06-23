@@ -1,0 +1,9 @@
+{
+  "proposal_id": "2026-06-19T10-44-45",
+  "created_at": "2026-06-19T10:44:45.686189+00:00",
+  "source_documents": [],
+  "patches": [],
+  "errors": [
+    "No unprocessed .md or .pdf documents in docs/research/inbox/"
+  ]
+}

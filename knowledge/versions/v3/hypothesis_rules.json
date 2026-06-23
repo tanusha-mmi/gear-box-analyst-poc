@@ -13,7 +13,7 @@
     "physics_frequency_match": 0.5,
     "baseline_exceeded": 0.4,
     "teardown_correlation": 0.2,
-    "envelope_bearing_peak": 0.7,
+    "envelope_bearing_peak": 0.85,
     "ser_above_threshold": 0.8
   },
   "stage_sensor_agreement": {
@@ -369,6 +369,56 @@
         ]
       },
       "note": "Targets current\u2011leakage induced bearing damage observable in envelope analysis of high\u2011speed bearing sensors."
+    },
+    {
+      "id": "rule_iso_zone_exceedance",
+      "failure_mode": "bearing_damage",
+      "component": "bearing_housing",
+      "source_ids": [
+        "ISO_20816_4_2018"
+      ],
+      "confidence_if_matched": "medium",
+      "evidence_pattern": {
+        "sensors": [
+          "AN3",
+          "AN4",
+          "AN10"
+        ],
+        "analyses": [
+          "rms"
+        ],
+        "conditions": [
+          "RMS velocity > 9\u202fmm/s (zone B/C boundary) for non\u2011rotating parts under steady\u2011state rated speed"
+        ]
+      },
+      "note": "Based on the evaluation zone boundaries given in Annex\u202fA (Table\u202fA.1) of ISO\u202f20816\u20114:2018."
+    },
+    {
+      "id": "rule_modulation_sidebands_gear",
+      "failure_mode": [
+        "scuffing",
+        "fretting_corrosion",
+        "polishing_wear"
+      ],
+      "component": "planetary_stage_gear_set",
+      "source_ids": [
+        "toaz_vibration_analysis"
+      ],
+      "confidence_if_matched": "medium",
+      "evidence_pattern": {
+        "sensors": [
+          "AN3",
+          "AN4",
+          "AN10"
+        ],
+        "analyses": [
+          "sideband_analysis"
+        ],
+        "conditions": [
+          "sidebands present around gear mesh frequency indicating modulation"
+        ]
+      },
+      "note": "Based on description of modulation in gearboxes where gear mesh frequency is modulated by rotor speed, producing sidebands."
     }
   ],
   "disambiguation_matrix": {
@@ -391,6 +441,16 @@
       "favor_bearing": [
         "BPFO/BPFI in envelope spectrum",
         "non-synchronous to GMF"
+      ]
+    },
+    "vibration_condition": {
+      "favor_a": [
+        "steady\u2011state operation",
+        "zone A/B limits not exceeded"
+      ],
+      "favor_b": [
+        "transient operation",
+        "trip multiplier applied to ALARM/TRIP limits"
       ]
     }
   }

@@ -1,0 +1,151 @@
+{
+  "proposal_id": "2026-06-12T06-24-29",
+  "created_at": "2026-06-12T06:24:29.755903+00:00",
+  "source_documents": [
+    {
+      "name": "bearing damage and failure analysis.pdf",
+      "content_hash": "f9474ccf8b489b81"
+    }
+  ],
+  "patches": [
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "bearing_damage_analysis_2026": {
+              "title": "Bearing Damage and Failure Analysis",
+              "authors": [
+                "SKF"
+              ],
+              "year": 2020,
+              "type": "report",
+              "url": "",
+              "notes": "Comprehensive SKF publication covering bearing failure mechanisms, inspection, troubleshooting and ISO classification."
+            }
+          }
+        }
+      ],
+      "rationale": "The source document details bearing failure mechanisms such as false brinelling (static vibration induced dents), electrical erosion (current leakage causing craters and fluting), and spalling (material fatigue). These mechanisms are not present in the existing knowledge base, prompting the addition of three new failure modes and two hypothesis rules that map the described symptoms to the AN3\u2011AN10 sensor suite and envelope analysis of high\u2011speed bearing sensors. The document is a SKF technical report, thus a bibliography entry for it is added."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "rule_bearing_false_brinnelling",
+              "failure_mode": "false_brinnelling",
+              "component": "bearing",
+              "source_ids": [
+                "bearing_damage_analysis_2026"
+              ],
+              "confidence_if_matched": "medium",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN3",
+                  "AN4",
+                  "AN10"
+                ],
+                "analyses": [
+                  "vibration"
+                ],
+                "conditions": [
+                  "static vibration present",
+                  "low\u2011frequency impact spikes"
+                ]
+              },
+              "note": "Detects false\u2011brinelling using low\u2011frequency vibration signatures on the three primary bearing sensors."
+            },
+            {
+              "id": "rule_bearing_electrical_erosion",
+              "failure_mode": "electrical_erosion",
+              "component": "bearing",
+              "source_ids": [
+                "bearing_damage_analysis_2026"
+              ],
+              "confidence_if_matched": "medium",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN8",
+                  "AN9"
+                ],
+                "analyses": [
+                  "envelope"
+                ],
+                "conditions": [
+                  "BPFO/BPFI components in envelope spectrum",
+                  "defect frequencies not synchronous with GMF"
+                ]
+              },
+              "note": "Targets current\u2011leakage induced bearing damage observable in envelope analysis of high\u2011speed bearing sensors."
+            }
+          ]
+        }
+      ],
+      "rationale": "The source document details bearing failure mechanisms such as false brinelling (static vibration induced dents), electrical erosion (current leakage causing craters and fluting), and spalling (material fatigue). These mechanisms are not present in the existing knowledge base, prompting the addition of three new failure modes and two hypothesis rules that map the described symptoms to the AN3\u2011AN10 sensor suite and envelope analysis of high\u2011speed bearing sensors. The document is a SKF technical report, thus a bibliography entry for it is added."
+    },
+    {
+      "file": "gear_failures.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "failure_modes",
+          "value": {
+            "false_brinnelling": {
+              "name": "False Brinelling",
+              "description": "Localized depressions on raceways caused by static vibration when the bearing is not rotating, leading to wear marks at the rolling\u2011element spacing.",
+              "symptoms": [
+                "low\u2011frequency vibration spikes",
+                "periodic impact sounds when machine is idle",
+                "visible depressions on raceway after inspection"
+              ],
+              "recommended_actions": [
+                "periodically rotate idle shafts",
+                "reduce external vibration sources",
+                "install vibration isolation",
+                "inspect and replace affected bearings"
+              ]
+            },
+            "electrical_erosion": {
+              "name": "Electrical Erosion (Current Leakage)",
+              "description": "Damage to raceways and rolling elements caused by stray electrical currents passing through the bearing, producing micro\u2011spalls, craters or fluting.",
+              "symptoms": [
+                "BPFO/BPFI components in envelope spectrum",
+                "non\u2011synchronous spikes to gear mesh frequency",
+                "increased noise and vibration without load change"
+              ],
+              "recommended_actions": [
+                "verify proper grounding of equipment",
+                "install insulated sleeves or INSOCOAT bearings",
+                "use hybrid or ceramic rolling elements",
+                "eliminate high\u2011frequency inverter leakage paths"
+              ]
+            },
+            "spalling": {
+              "name": "Spalling",
+              "description": "Material fatigue or surface\u2011initiated damage that creates pits or flakes on raceways or rolling elements, often progressing to bearing failure.",
+              "symptoms": [
+                "high\u2011frequency vibration bursts at bearing defect frequencies",
+                "envelope peaks at BPFO/BPFI",
+                "visual pits on raceway after disassembly"
+              ],
+              "recommended_actions": [
+                "replace the damaged bearing",
+                "ensure correct lubrication and sealing",
+                "review load and alignment conditions",
+                "monitor vibration for early detection"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source document details bearing failure mechanisms such as false brinelling (static vibration induced dents), electrical erosion (current leakage causing craters and fluting), and spalling (material fatigue). These mechanisms are not present in the existing knowledge base, prompting the addition of three new failure modes and two hypothesis rules that map the described symptoms to the AN3\u2011AN10 sensor suite and envelope analysis of high\u2011speed bearing sensors. The document is a SKF technical report, thus a bibliography entry for it is added."
+    }
+  ],
+  "errors": []
+}

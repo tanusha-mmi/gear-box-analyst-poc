@@ -17,15 +17,24 @@ from src.gearbox_analyst.capabilities.reports.sensor_diagram import (
     render_sensor_map_section,
 )
 from src.gearbox_analyst.capabilities.reports.evidence_format import evaluation_proof_lines
+from src.gearbox_analyst.capabilities.reasoning.hypotheses import evaluate_hypotheses
 from src.gearbox_analyst.domain.case import CaseState, InvestigationStatus
 from src.gearbox_analyst.domain.constants import REPORTS_DIR, SENSOR_IDS
 from src.gearbox_analyst.domain.models import EvidenceStatus
 from src.gearbox_analyst.infrastructure.loaders import load_knowledge
 from src.gearbox_analyst.infrastructure.loaders.knowledge import KnowledgeStore
 from src.gearbox_analyst.infrastructure.llm.narrator import (
+    build_detailed_executive_summary,
     format_template_summary,
     generate_executive_narrative,
 )
+
+
+def _ensure_case_hypotheses(case: CaseState, knowledge: KnowledgeStore) -> None:
+    """Re-score hypotheses at report time if the investigation ended without rankings."""
+    if case.evidence is None or case.hypotheses:
+        return
+    case.hypotheses = evaluate_hypotheses(case.evidence, knowledge, case.screening)
 
 
 def write_investigation_report(
@@ -42,6 +51,7 @@ def write_investigation_report(
     when = datetime.now(timezone.utc)
     path = build_report_path(out_dir, stem, "agentic_report", when=when)
     knowledge = knowledge or load_knowledge()
+    _ensure_case_hypotheses(case, knowledge)
     sensor_map_path: Path | None = None
     if case.screening is not None:
         map_path = build_sensor_map_path(out_dir, stem, when=when)
@@ -142,13 +152,14 @@ def _render(
     if narrate:
         narrative = generate_executive_narrative(
             case, knowledge, use_rag=use_rag
-        ) or format_template_summary(case)
+        ) or build_detailed_executive_summary(case)
         lines.append(narrative)
         lines.append("")
         lines.append(f"**Overall health:** {health_label}")
     else:
+        lines.append(build_detailed_executive_summary(case))
+        lines.append("")
         lines.append(f"**Overall health:** {health_label}")
-        lines.append(f"{health_detail}")
     lines.append("")
     if case.hypotheses:
         top = case.hypotheses[0]
@@ -240,15 +251,20 @@ def _render(
             lines.append("")
             lines.append(f"- **Confidence:** {hyp.confidence} (score {hyp.score:.2f})")
             lines.append(f"- **Failure mode ID:** `{hyp.failure_mode_id}`")
+            if hyp.evidence_ids:
+                lines.append(f"- **Evidence:** {', '.join(hyp.evidence_ids)}")
             proof_lines = evaluation_proof_lines(hyp, case, knowledge)
-            if proof_lines:
+            if hyp.reasoning_block:
+                lines.append("")
+                lines.append("**Why this hypothesis:**")
+                lines.append("")
+                lines.append(hyp.reasoning_block)
+            elif proof_lines:
                 lines.append("")
                 lines.append("**Evaluation proofs:**")
                 lines.extend(proof_lines)
-            elif hyp.evidence_ids:
-                lines.append(
-                    f"- **Evidence IDs:** {', '.join(hyp.evidence_ids)}"
-                )
+            elif not hyp.evidence_ids:
+                lines.append("- **Evidence:** none cited")
             lines.append("")
             description = describe_failure_mode(knowledge, hyp.failure_mode_id)
             if description:

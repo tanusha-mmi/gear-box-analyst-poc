@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "description": "Canonical references for hypothesis rules and narration provenance.",
+  "sources": {
+    "nrel_grc_benchmark": {
+      "title": "NREL Gearbox Reliability Collaborative (GRC) Benchmark Datasets",
+      "authors": ["National Renewable Energy Laboratory"],
+      "year": 2011,
+      "type": "dataset",
+      "url": "https://www.nrel.gov/wind/nwtc/gears-datasets.html",
+      "notes": "Healthy (H1–H10) and damaged (D1–D10) dynamometer recordings; Table 5 damage inventory."
+    },
+    "nrel_failure_analysis_sr5000": {
+      "title": "Gearbox Reliability Collaborative Failure Analysis Report",
+      "report_id": "NREL/SR-5000-53062",
+      "authors": ["Sheng, S.", "Link, H.", "LaCava, W.", "van Dam, J.", "McNiff, B.", "Schmidt, M.", "Fingersh, L.J."],
+      "year": 2011,
+      "type": "report",
+      "url": "https://www.nrel.gov/docs/fy11osti/53062.pdf",
+      "notes": "Teardown findings, failure modes, and vibration detectability for GRC gearbox."
+    },
+    "nrel_round_robin": {
+      "title": "NREL GRC Vibration Analysis Round Robin",
+      "authors": ["National Renewable Energy Laboratory"],
+      "year": 2013,
+      "type": "study",
+      "notes": "Analyst consensus on weak IMS gear signatures; envelope bearing peaks on AN6 (Figures 4.7–4.8); trend analysis guidance."
+    },
+    "internal_hypothesis_rules": {
+      "title": "Gearbox Analyst POC — Hypothesis Rule Engineering",
+      "authors": ["MI Onyx POC"],
+      "year": 2024,
+      "type": "internal",
+      "notes": "Rule weights and disambiguation matrix derived from NREL references and signal-processing validation on D1–D10."
+    }
+  }
+}

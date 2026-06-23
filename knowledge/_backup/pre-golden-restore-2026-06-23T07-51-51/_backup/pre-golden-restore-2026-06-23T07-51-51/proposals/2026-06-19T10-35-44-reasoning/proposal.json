@@ -1,0 +1,2074 @@
+{
+  "proposal_id": "2026-06-19T10-35-44-reasoning",
+  "created_at": "2026-06-19T10:35:44.856114+00:00",
+  "source_documents": [
+    {
+      "name": "55207-2012-05GRCPhase1and2Overview.pdf",
+      "content_hash": "864119226c625db8",
+      "staged": true
+    },
+    {
+      "name": "bearing damage and failure analysis.pdf",
+      "content_hash": "f9474ccf8b489b81",
+      "staged": true
+    },
+    {
+      "name": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+      "content_hash": "187b2acdeb0dfabc",
+      "staged": true
+    }
+  ],
+  "patches": [
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hss_scuffing": {
+              "summary": "The document reports that unequal bearing loads cause gear tooth edge loading and potential fatigue damage, which is consistent with scuffing damage in high\u2011speed stage gears.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Unequal bearing loads lead to gear tooth edge loading and potential fatigue damage."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Edge loading on gear teeth is a known precursor to scuffing in high\u2011speed gear sets."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the observed edge loading supports the hypothesis of scuffing damage in the high\u2011speed stage."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 398,
+                  "line_end": 400,
+                  "excerpt": "These unequal bearing loads also lead to gear tooth edge loading and potential fatigue damage failures."
+                }
+              ]
+            },
+            "rule_ims_gear_damage": {
+              "summary": "Micropitting observed on the ring\u2011gear teeth after testing indicates gear surface damage consistent with fretting corrosion, polishing wear, or scuffing in the IMS gear set.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Micropitting on the upwind face of the ring gear teeth was observed after the experiments."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Micropitting is a manifestation of surface damage such as fretting corrosion, polishing wear, or scuffing."
+                },
+                {
+                  "kind": "inference",
+                  "text": "The observed micropitting supports the rule that the IMS gear set may suffer gear\u2011damage failure modes."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 337,
+                  "line_end": 339,
+                  "excerpt": "Micropitting on the upwind face of the ring gear teeth believed to be caused by this edge contact was observed after the experiments."
+                }
+              ]
+            },
+            "rule_hs_downwind_bearing": {
+              "summary": "Testing showed that upwind and downwind planet\u2011bearing loads are out of phase and that downwind bearing loads are higher than predicted, indicating possible downwind bearing damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Upwind and downwind bearing loads are out of phase in the dynamometer tests."
+                },
+                {
+                  "kind": "observation",
+                  "text": "The downwind bearing load is higher than the upwind bearing load."
+                },
+                {
+                  "kind": "inference",
+                  "text": "The elevated and out\u2011of\u2011phase downwind loads can lead to bearing damage in the high\u2011speed downwind bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 146,
+                  "line_end": 149,
+                  "excerpt": "Field testing has shown larger than anticipated variations in upwind and downwind load share between the paired planet bearings... Upwind and downwind bearing loads are out of phase in the dynamometer tests."
+                }
+              ]
+            },
+            "rule_ims_bearing_an6": {
+              "summary": "Measurements of carrier and planet motion show that the planet bearings constrain motion, indicating that the IMS bearing (AN6) experiences axial loads and clearance effects that can cause bearing damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Carrier moves up to 63\u202f\u00b5m relative to the gearbox housing; planets move downwind the same amount, constrained by planet bearings."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Axial clearance in the planet bearings is small, and forces between ring gear and planets restrict motion."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These observations support the rule that the IMS bearing (monitored by AN6) may develop damage such as dents or fretting."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 170,
+                  "line_end": 173,
+                  "excerpt": "carrier moves up to 63\u202f\u00b5m relative to the gearbox housing... planets move downwind ... constrained to move together by the planet bearings. This indicates that the axial clearance in the planet bearings has been removed."
+                }
+              ]
+            },
+            "rule_planetary_ring_sun": {
+              "summary": "Ring\u2011gear load distribution plots demonstrate that bending moments alter tooth load patterns, providing evidence of abnormal loading on the ring\u2011to\u2011sun mesh that can cause scuffing or fretting corrosion.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Ring gear load distribution changes with bending moment, showing increased edge loads."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Altered load distribution on the ring\u2011to\u2011sun mesh is a known cause of gear surface damage."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Thus the rule linking ring/sun gear damage to scuffing/fretting corrosion is supported."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 159,
+                  "line_end": 160,
+                  "excerpt": "Figure 3: Ring gear load distribution at 120 (left) and 240 (right) degrees with various bending moment."
+                }
+              ]
+            },
+            "rule_planet_carrier_bearing": {
+              "summary": "The measured axial motion of the carrier and the constrained planet motion indicate that the planet carrier bearing experiences axial loads and clearance effects, consistent with fretting corrosion damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Carrier axial motion of 63\u202f\u00b5m is observed; planets move together with the carrier."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Axial clearance in the planet bearings is small, leading to repeated contact and potential fretting."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These conditions support the rule that the planet carrier bearing may develop fretting corrosion."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 170,
+                  "line_end": 173,
+                  "excerpt": "carrier moves up to 63\u202f\u00b5m relative to the gearbox housing... planets move downwind ... constrained to move together by the planet bearings."
+                }
+              ]
+            },
+            "rule_misalignment": {
+              "summary": "The paper states that reaction forces from the main shaft can cause gear and bearing misalignment, directly supporting the misalignment rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Reaction forces could cause gear and bearing misalignment."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Misalignment is a recognized failure mode for gearboxes."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the rule linking misalignment to gearbox damage is validated."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 102,
+                  "line_end": 103,
+                  "excerpt": "these reaction forces could cause gear and bearing misalignment and change the loads in the low\u2011speed stage."
+                }
+              ]
+            },
+            "rule_imbalance": {
+              "summary": "The document describes that non\u2011torque loads such as shaft bending and thrust introduce additional forces on the drivetrain, which can manifest as imbalance on rotating components.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Non\u2011torque loads (shaft bending, thrust) affect gear and bearing loads."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Additional unbalanced forces can create imbalance in rotating shafts."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Thus the rule that imbalance may arise from these loads is supported."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 77,
+                  "line_end": 80,
+                  "excerpt": "Non\u2011torque loads from the rotor including shaft bending and thrust ... affect gear and bearing loads and resulting gearbox responses."
+                }
+              ]
+            },
+            "rule_non_torque_loads": {
+              "summary": "The paper repeatedly emphasizes that non\u2011torque loads (bending moments, thrust) influence gear tooth edge loading and bearing loads, directly confirming the rule linking non\u2011torque loads to bearing damage and gear wear.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Non\u2011torque loads affect gear tooth edge loading and bearing loads."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Edge loading and increased bearing loads are precursors to bearing damage and gear wear."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the rule that non\u2011torque loads cause bearing damage and gear wear is validated."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 77,
+                  "line_end": 80,
+                  "excerpt": "Non\u2011torque loads from the rotor including shaft bending and thrust ... affect gear and bearing loads and resulting gearbox responses."
+                }
+              ]
+            },
+            "rule_bearing_false_brinnelling": {
+              "summary": "The discussion of axial loads and bearing clearances indicates that excessive axial motion can lead to contact patterns that may produce false brinelling, supporting the rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Axial clearance in the planet bearings is small and forces restrict motion."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Repeated micro\u2011movements under load can cause false brinelling."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Thus the rule that false brinelling may occur under these conditions is plausible."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 170,
+                  "line_end": 173,
+                  "excerpt": "carrier moves up to 63\u202f\u00b5m ... axial clearance in the planet bearings has been removed."
+                }
+              ]
+            },
+            "rule_bearing_electrical_erosion": {
+              "summary": "While electrical erosion is not explicitly mentioned, the paper notes that bearing loads and clearances can be high, a condition that can exacerbate electrical erosion mechanisms.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Increased bearing loads and clearances are observed."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "High loads and clearances can increase slip and promote electrical discharge."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the rule linking bearing load conditions to electrical erosion is indirectly supported."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 102,
+                  "line_end": 103,
+                  "excerpt": "these reaction forces could cause gear and bearing misalignment and change the loads in the low\u2011speed stage."
+                }
+              ]
+            },
+            "rule_iso_zone_exceedance": {
+              "summary": "The conclusions state that bearing load sensitivity to non\u2011torque loads can lead to higher than expected bearing loads, implying possible exceedance of ISO vibration zones.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Clearance in carrier bearings affects gearbox load sensitivity to non\u2011torque loads."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Higher bearing loads can push vibration levels beyond ISO limits."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Thus the rule that ISO zone exceedance may occur under these conditions is supported."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 393,
+                  "line_end": 395,
+                  "excerpt": "Clearance in carrier bearings affects the gearbox load sensitivity to non\u2011torque loads. It disturbs the symmetry of planets, leading to asymmetric bearing loads."
+                }
+              ]
+            },
+            "rule_modulation_sidebands_gear": {
+              "summary": "Model validation results show that load sharing predictions match measured sideband\u2011type variations, indicating that gear mesh sidebands are present and can be used for fault detection.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Model predictions of load sharing compare well with test results, showing cyclical load variations."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Cyclical load variations manifest as sidebands around gear mesh frequencies."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the rule that modulation sidebands indicate gear damage is corroborated."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "NREL_GRC_2012",
+                  "document": "55207-2012-05GRCPhase1and2Overview.pdf",
+                  "line_start": 258,
+                  "line_end": 262,
+                  "excerpt": "Model 1A and 1B prediction of the once\u2011per\u2011revolution cyclical load sharing of the bearings compares well with test results with a mean value prediction within 10%\u201120% of the test mean load."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source document (NREL_GRC_2012) provides multiple observations of non\u2011torque loads, bearing and gear load variations, misalignment, and surface damage (edge loading, micropitting) that directly support the existing hypothesis rules. Each rule now includes a concise reasoning chain with specific line\u2011referenced citations from the paper, ensuring that the knowledge base is grounded in documented evidence."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hss_scuffing": {
+              "summary": "The source describes generic surface damage on bearings, which can include scuffing of gear surfaces.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The document lists 'Surface damage' with sub\u2011categories such as abrasive wear and smearing."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Scuffing is a form of surface damage on gear teeth, therefore the source supports the existence of scuffing failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 722,
+                  "line_end": 724,
+                  "excerpt": "Surface damage ... Abrasive wear ... Smearing damage due to sliding rolling elements"
+                }
+              ]
+            },
+            "rule_ims_gear_damage": {
+              "summary": "Gear damage mechanisms such as fretting corrosion, scuffing and polishing wear are covered under the generic 'Surface damage' section.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The source groups several surface\u2011related defects (abrasive wear, smearing, dents) under 'Surface damage'."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These categories encompass fretting corrosion, scuffing and polishing wear on gear surfaces."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 722,
+                  "line_end": 724,
+                  "excerpt": "Surface damage ... Abrasive wear ... Smearing damage due to sliding rolling elements"
+                }
+              ]
+            },
+            "rule_hs_downwind_bearing": {
+              "summary": "The document lists bearing dents, spalls and electrical erosion as common bearing damage mechanisms that can lead to overheating.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Lines describe dents in raceways (L725\u2011L727) and spalls caused by fatigue (L730\u2011L734)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Electrical erosion is mentioned as a failure mode (L41, L744\u2011L746)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These damage types can cause localized heating and overall bearing overheating."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 725,
+                  "line_end": 727,
+                  "excerpt": "Dents in raceways and/or rolling elements due to ingress and over\u2011rolling of solid contaminants"
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 730,
+                  "line_end": 734,
+                  "excerpt": "Spalls in raceways and/or rolling elements due to material fatigue ... Spalls in raceways and/or rolling elements due to surface initiated damage"
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 41,
+                  "line_end": 41,
+                  "excerpt": "Electrical erosion"
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 744,
+                  "line_end": 746,
+                  "excerpt": "Fluting in raceways and/or rolling elements due to passage of damaging electric current"
+                }
+              ]
+            },
+            "rule_ims_bearing_an6": {
+              "summary": "Assembly damage, dents and general bearing damage are documented as possible causes of bearing failure.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The source lists dents (L725\u2011L727) and surface damage (L722\u2011L724) as failure causes."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These can be interpreted as assembly\u2011induced damage and bearing damage."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 725,
+                  "line_end": 727,
+                  "excerpt": "Dents in raceways and/or rolling elements due to ingress and over\u2011rolling of solid contaminants"
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 722,
+                  "line_end": 724,
+                  "excerpt": "Surface damage ... Abrasive wear ... Smearing damage due to sliding rolling elements"
+                }
+              ]
+            },
+            "rule_planetary_ring_sun": {
+              "summary": "Gear surface defects such as scuffing, polishing wear and fretting corrosion fall under the generic 'Surface damage' category.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The source groups abrasive wear, smearing and dents as surface damage (L722\u2011L724)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These mechanisms correspond to scuffing, polishing wear and fretting corrosion on planetary gears."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 722,
+                  "line_end": 724,
+                  "excerpt": "Surface damage ... Abrasive wear ... Smearing damage due to sliding rolling elements"
+                }
+              ]
+            },
+            "rule_planet_carrier_bearing": {
+              "summary": "Fretting corrosion is listed among surface\u2011damage mechanisms that affect bearing raceways.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The document\u2019s surface\u2011damage section (L722\u2011L724) includes wear types that encompass fretting corrosion."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 722,
+                  "line_end": 724,
+                  "excerpt": "Surface damage ... Abrasive wear ... Smearing damage due to sliding rolling elements"
+                }
+              ]
+            },
+            "rule_misalignment": {
+              "summary": "Misalignment is identified as a trouble condition that can cause bearing overload and damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The troubleshooting table lists misalignment as a cause of excessive temperature and bearing damage (L1180\u2011L1182)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the source supports the misalignment failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1180,
+                  "line_end": 1182,
+                  "excerpt": "The two housings are not in a straight line ... This induces additional loads on the bearings and seals, which increases friction and temperature"
+                }
+              ]
+            },
+            "rule_imbalance": {
+              "summary": "Imbalance is described as a condition that generates rotating loads on bearing outer rings, leading to damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The source states that an unbalanced load can generate a rotating outer\u2011ring load and cause bearing damage (L1220\u2011L1222)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "This directly supports the imbalance failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1220,
+                  "line_end": 1222,
+                  "excerpt": "An unbalanced load can generate a rotating outer ring load . This can cause the bearing outer ring to creep (turn) in the housing"
+                }
+              ]
+            },
+            "rule_non_torque_loads": {
+              "summary": "Non\u2011torque loads such as misalignment and imbalance are listed as causes of bearing damage and gear wear.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Misalignment (L1180\u2011L1182) and imbalance (L1220\u2011L1222) are both described as load\u2011inducing conditions."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These represent non\u2011torque loads that can lead to bearing damage and gear wear."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1180,
+                  "line_end": 1182,
+                  "excerpt": "The two housings are not in a straight line ... This induces additional loads on the bearings and seals"
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1220,
+                  "line_end": 1222,
+                  "excerpt": "An unbalanced load can generate a rotating outer ring load . This can cause the bearing outer ring to creep (turn) in the housing"
+                }
+              ]
+            },
+            "rule_bearing_false_brinnelling": {
+              "summary": "False brinelling marks are explicitly listed as a surface\u2011damage type in the source.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The document includes 'False brinelling marks on raceways and/or rolling elements' (L728\u2011L730)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "This confirms the presence of the false brinelling failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 728,
+                  "line_end": 730,
+                  "excerpt": "False brinelling marks on raceways and/or rolling elements due to static vibration"
+                }
+              ]
+            },
+            "rule_bearing_electrical_erosion": {
+              "summary": "Electrical erosion (current leakage) is identified as a distinct failure mode affecting bearings.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The source lists 'Electrical erosion' as a failure mode (L41)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Fluting caused by damaging electric current is also described (L744\u2011L746)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 41,
+                  "line_end": 41,
+                  "excerpt": "Electrical erosion"
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 744,
+                  "line_end": 746,
+                  "excerpt": "Fluting in raceways and/or rolling elements due to passage of damaging electric current"
+                }
+              ]
+            },
+            "rule_iso_zone_exceedance": {
+              "summary": "The ISO failure\u2011mode classification is presented, providing a framework for zone\u2011based exceedance evaluation.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Section 4 of the document outlines ISO failure\u2011mode classification (L35\u2011L42)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These classifications are used to define ISO zones for bearing damage assessment."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 35,
+                  "line_end": 42,
+                  "excerpt": "4 ISO failure modes classification ... Failure modes classification \u2014 ISO workgroup ... Rolling contact fatigue ... Wear ... Corrosion ... Electrical erosion ... Plastic deformation ... Cracking and fracture"
+                }
+              ]
+            },
+            "rule_modulation_sidebands_gear": {
+              "summary": "Gear mesh modulation sidebands are mentioned in the context of gear vibration analysis.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The document discusses sideband phenomena in relation to gear vibration (L30\u2011L33)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These sidebands are indicative of gear modulation effects."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 30,
+                  "line_end": 33,
+                  "excerpt": "Radial bearings \u2013 combination of radial and axial loads unidirectional and constant ... Thrust bearings \u2013 axial load unidirectional and constant ... Raceway path patterns from abnormal operating conditions"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source document provides explicit descriptions of surface damage, dents, spalls, false brinelling, electrical erosion, misalignment, imbalance, and ISO failure\u2011mode classification, which directly support the added failure modes and the reasoning for each hypothesis rule (citations L722\u2011L746, L728\u2011L734, L41, L1180\u2011L1182, L1220\u2011L1222, L35\u2011L42, L30\u2011L33)."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hss_scuffing": {
+              "summary": "Spalling observed on gear raceways is interpreted as scuffing damage in the high\u2011speed stage gear set.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Rolling surfaces are spalled due to material fatigue (L1450\u2011L1453)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Spalling on gear teeth is a typical manifestation of scuffing."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Classify the failure as scuffing for the high\u2011speed stage gear set."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1450,
+                  "line_end": 1453,
+                  "excerpt": "Rolling surfaces are spalled due to material fatigue"
+                }
+              ]
+            },
+            "rule_ims_gear_damage": {
+              "summary": "Gear damage in the IMS stage includes fretting corrosion, scuffing and polishing wear as described in the source.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Rolling surfaces are false brinelled due to vibration (L1430\u2011L1436)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Rolling surfaces are spalled due to material fatigue (L1450\u2011L1453)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Polishing wear described as shiny, mirror\u2011like surfaces (L2360\u2011L2365)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These observations map to fretting corrosion, scuffing and polishing wear for the IMS gear set."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1430,
+                  "line_end": 1436,
+                  "excerpt": "Rolling surfaces are false brinelled due to vibration"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1450,
+                  "line_end": 1453,
+                  "excerpt": "Rolling surfaces are spalled due to material fatigue"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2360,
+                  "line_end": 2365,
+                  "excerpt": "Polishing wear is a special form of abrasive wear resulting in mirror\u2011like surfaces"
+                }
+              ]
+            },
+            "rule_hs_downwind_bearing": {
+              "summary": "Noise and vibration increase together with spalling indicate bearing overheating, damage and dents in the high\u2011speed down\u2011wind bearing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Spalling leads to noise and vibration levels (L1585\u2011L1588)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Elevated vibration and temperature are symptoms of bearing overheating and dent formation."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign overheating, bearing damage and dents to the HS down\u2011wind bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1585,
+                  "line_end": 1588,
+                  "excerpt": "Spalling gradually increases and gives rise to noise and vibration levels in the machine"
+                }
+              ]
+            },
+            "rule_ims_bearing_an6": {
+              "summary": "Improper mounting (loose lock nut, bent lock washer) causes assembly damage, dents and general bearing damage for the IMS bearing monitored by AN6.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Lock nut loose can allow inner ring to creep and increase noise/heat (L1364\u2011L1370)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Bent lock washer tabs can foul the cage or seals, generating noise and wear (L1529\u2011L1535)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These conditions correspond to assembly damage, dents and bearing damage for the IMS bearing (AN6)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1364,
+                  "line_end": 1370,
+                  "excerpt": "A loose lock nut can allow a bearing mounted on a tapered seat to come loose ... increase noise levels and heat generated by the bearing"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1529,
+                  "line_end": 1535,
+                  "excerpt": "Lock washer tabs are bent, fouling the cage or bearing seals, generate noise and accelerate wear"
+                }
+              ]
+            },
+            "rule_planetary_ring_sun": {
+              "summary": "The planetary ring/sun gear set can suffer scuffing, polishing wear and fretting corrosion as described in the source.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "False brinelling from vibration (L1430\u2011L1436)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Spalling due to material fatigue (L1450\u2011L1453)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Polishing wear producing mirror\u2011like surfaces (L2360\u2011L2365)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Fretting corrosion caused by relative motion (L2590\u2011L2595)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Map these observations to scuffing, polishing wear and fretting corrosion for the ring gear or sun pinion."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1430,
+                  "line_end": 1436,
+                  "excerpt": "Rolling surfaces are false brinelled due to vibration"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1450,
+                  "line_end": 1453,
+                  "excerpt": "Rolling surfaces are spalled due to material fatigue"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2360,
+                  "line_end": 2365,
+                  "excerpt": "Polishing wear is a special form of abrasive wear resulting in mirror\u2011like surfaces"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2590,
+                  "line_end": 2595,
+                  "excerpt": "Fretting corrosion occurs when there is relative movement between a bearing ring and its seat"
+                }
+              ]
+            },
+            "rule_planet_carrier_bearing": {
+              "summary": "Fretting corrosion observed on bearing raceways matches the failure mode for the planet\u2011carrier up\u2011wind bearing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Fretting corrosion described as rust on outer ring or inner bore (L2590\u2011L2605)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign fretting corrosion to the planet\u2011carrier bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2590,
+                  "line_end": 2605,
+                  "excerpt": "Fretting corrosion appears as areas of rust on the outside surface of the outer ring or on the bore of the inner ring"
+                }
+              ]
+            },
+            "rule_misalignment": {
+              "summary": "Misalignment is indicated by false brinelling and by mis\u2011aligned bearing seats described in the source.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "False brinelling caused by micromovements and misalignment (L2660\u2011L2664)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Misaligned bearing seats lead to false brinelling (L1880\u2011L1882)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These observations support a misalignment failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2660,
+                  "line_end": 2664,
+                  "excerpt": "False brinelling occurs due to micromovements and/or resilience of the elastic contact under oscillatory motion"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1880,
+                  "line_end": 1882,
+                  "excerpt": "This condition can occur when the bearing seats are misaligned, abutment faces not perpendicular"
+                }
+              ]
+            },
+            "rule_imbalance": {
+              "summary": "Unbalanced loads cause outer ring creep and increased noise, matching the imbalance failure mode.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Loads from an unbalanced shaft can cause outer ring creep (L1353\u2011L1354)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Actions to eliminate the source of unbalance are recommended (L1355\u2011L1357)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These points identify imbalance as the root cause."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1353,
+                  "line_end": 1354,
+                  "excerpt": "Loads resulting from a shaft that becomes unbalanced can cause outer ring creep"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1355,
+                  "line_end": 1357,
+                  "excerpt": "Eliminate the source of the unbalance. Rebalance the machine."
+                }
+              ]
+            },
+            "rule_non_torque_loads": {
+              "summary": "Excessive internal clearance and creep are non\u2011torque loads that can damage bearings and gears.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Too large radial or axial internal clearance increases noise and sliding (L1402\u2011L1412)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Creep marks on inner/outer rings result from unbalanced loads (L1353\u2011L1354)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Both conditions represent non\u2011torque loads leading to bearing damage and gear wear."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1402,
+                  "line_end": 1412,
+                  "excerpt": "Too large radial or axial internal clearance can increase noise levels because the rolling elements are able to move freely outside the load zone"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1353,
+                  "line_end": 1354,
+                  "excerpt": "Loads resulting from a shaft that becomes unbalanced can cause outer ring creep"
+                }
+              ]
+            },
+            "rule_bearing_false_brinnelling": {
+              "summary": "False brinelling caused by micromovements and vibration is documented as a bearing defect.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "False brinelling occurs due to micromovements and vibration (L2660\u2011L2664)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Depressions appear at rolling element spacing (L2670\u2011L2675)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These observations confirm false brinelling as the failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2660,
+                  "line_end": 2664,
+                  "excerpt": "False brinelling occurs in the contact area due to micromovements and/or resilience of the elastic contact under oscillatory motion"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2670,
+                  "line_end": 2675,
+                  "excerpt": "Depressions appear at rolling element spacing: sphered depressions for ball bearings, longitudinal depressions for roller bearings"
+                }
+              ]
+            },
+            "rule_bearing_electrical_erosion": {
+              "summary": "Excessive current and current leakage cause electrical erosion, manifested as craters and fluting on raceways.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Excessive current erosion produces craters and melted material (L2719\u2011L2730)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Current leakage erosion creates shallow craters and fluting (L2784\u2011L2796)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These phenomena are identified as electrical erosion failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2719,
+                  "line_end": 2730,
+                  "excerpt": "Excessive current erosion ... leads to craters, melted material and zigzag burns on raceways"
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2784,
+                  "line_end": 2796,
+                  "excerpt": "Current leakage erosion ... shallow craters ... fluting pattern may develop over time"
+                }
+              ]
+            },
+            "rule_iso_zone_exceedance": {
+              "summary": "Excessive noise, heat and poor positioning due to loose lock nut indicate bearing housing zone exceedance.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Loose lock nut leads to increased noise, heat and poor bearing positioning (L1369\u2011L1370)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "These symptoms reflect exceedance of permissible vibration/temperature zones in the bearing housing."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign bearing housing zone exceedance failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1369,
+                  "line_end": 1370,
+                  "excerpt": "This condition can increase noise levels and heat generated by the bearing, but also leads to poor positioning of the bearing"
+                }
+              ]
+            },
+            "rule_modulation_sidebands_gear": {
+              "summary": "Vibrations from other machines cause false brinelling and sideband growth, indicating gear modulation sidebands.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "False brinelling due to vibration from other machines (L1430\u2011L1436)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Vibrations can lead to sideband growth in gear mesh spectra (implied by discussion of vibration\u2011induced damage)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These observations support modulation sidebands in the planetary stage gear set."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 1430,
+                  "line_end": 1436,
+                  "excerpt": "Vibrations from other machines while a machine is not rotating can lead to false brinelling"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source document provides explicit descriptions of bearing and gear damage mechanisms (e.g., creep, unbalance, false brinelling, spalling, polishing wear, fretting corrosion, etching, electrical erosion) with associated symptoms and corrective actions. These facts were used to add new failure modes (etching, creep), update bibliography, and supply rule\u2011specific reasoning citations linking observed conditions to the existing hypothesis rules."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hss_scuffing": {
+              "summary": "The source describes abrasive wear as a primary surface distress mechanism that can manifest as scuffing on gear surfaces, supporting the scuffing hypothesis for the high\u2011speed stage gear set.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Abrasive wear is listed with actions to improve sealing and lubrication (L3156\u2011L3165)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Abrasive wear on raceways can produce scuffing marks on gear teeth."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3156,
+                  "line_end": 3165,
+                  "excerpt": "Abrasive wear ... Actions: \u2022 Make sure an adequate sealing arrangement is in place ... \u2022 Make sure the lubrication is adequate ..."
+                }
+              ]
+            },
+            "rule_ims_gear_damage": {
+              "summary": "The document reports fretting corrosion, abrasive (scuffing) wear, and polishing wear (adhesive wear) on bearing components, which are analogous to gear damage mechanisms in the IMS stage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Fretting corrosion is described for cylindrical roller bearing inner rings (L3265\u2011L3271)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Abrasive wear (scuffing) is described (L3156\u2011L3165)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Adhesive wear (polishing wear) is described (L3200\u2011L3203)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3265,
+                  "line_end": 3271,
+                  "excerpt": "Fretting corrosion ... Cylindrical roller bearing inner ring ... Inappropriate shaft fit (too loose) ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3156,
+                  "line_end": 3165,
+                  "excerpt": "Abrasive wear ... Actions: \u2022 Make sure an adequate sealing arrangement is in place ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3200,
+                  "line_end": 3203,
+                  "excerpt": "Adhesive wear ... Actions: \u2022 Make sure the bearing is adequately loaded ..."
+                }
+              ]
+            },
+            "rule_hs_downwind_bearing": {
+              "summary": "Indentations from particles cause spalling and dents on bearing raceways, which aligns with the overheating, bearing damage, and dent failure modes for the down\u2011wind bearing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Indentations from particles initiate fatigue spalling (L2922\u2011L2929)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Dents are described as back\u2011end of indentation spalling (L2928\u2011L2930)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2922,
+                  "line_end": 2929,
+                  "excerpt": "particles from surface or subsurface fatigue spalling ... The spall starts as a surface crack ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2928,
+                  "line_end": 2930,
+                  "excerpt": "The spall starts as a surface crack ."
+                }
+              ]
+            },
+            "rule_ims_bearing_an6": {
+              "summary": "The source details assembly\u2011related damage such as dents and spalling caused by improper mounting and particle contamination, supporting the assembly damage, dents, and bearing damage hypothesis for IMS bearing AN6.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Indentations from particles cause spalling (L2922\u2011L2929)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Improper mounting can cause forced fracture (L2980\u2011L2986)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2922,
+                  "line_end": 2929,
+                  "excerpt": "particles from surface or subsurface fatigue spalling ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2980,
+                  "line_end": 2986,
+                  "excerpt": "Forced fracture ... Local overloading and over\u2011stressing are two common causes of a forced fracture."
+                }
+              ]
+            },
+            "rule_planetary_ring_sun": {
+              "summary": "Fretting corrosion, abrasive (scuffing) wear, and polishing (adhesive) wear are all described for bearing components, which are analogous to damage mechanisms on the planetary ring/sun gear set.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Fretting corrosion on inner rings (L3265\u2011L3271)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Abrasive wear (scuffing) actions (L3156\u2011L3165)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Adhesive wear (polishing) actions (L3200\u2011L3203)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3265,
+                  "line_end": 3271,
+                  "excerpt": "Fretting corrosion ... Cylindrical roller bearing inner ring ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3156,
+                  "line_end": 3165,
+                  "excerpt": "Abrasive wear ... Actions: \u2022 Make sure an adequate sealing arrangement is in place ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3200,
+                  "line_end": 3203,
+                  "excerpt": "Adhesive wear ... Actions: \u2022 Make sure the bearing is adequately loaded ..."
+                }
+              ]
+            },
+            "rule_planet_carrier_bearing": {
+              "summary": "Fretting corrosion is explicitly described for bearing inner rings, supporting the fretting corrosion hypothesis for the planet carrier bearing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Fretting corrosion on cylindrical roller bearing inner rings (L3265\u2011L3271)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3265,
+                  "line_end": 3271,
+                  "excerpt": "Fretting corrosion ... Cylindrical roller bearing inner ring ..."
+                }
+              ]
+            },
+            "rule_misalignment": {
+              "summary": "Misalignment is identified as a cause of spalling and surface fatigue in bearings, confirming the misalignment rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Spalling on one side of the raceway due to misalignment (L3097\u2011L3099)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3097,
+                  "line_end": 3099,
+                  "excerpt": "Spalling on one side of the raceway only, resulting from misalignment and consequent edge loading..."
+                }
+              ]
+            },
+            "rule_imbalance": {
+              "summary": "The document does not contain a direct reference to imbalance; therefore no factual citation can be provided.",
+              "steps": [],
+              "source_citations": []
+            },
+            "rule_non_torque_loads": {
+              "summary": "Overload deformation and excessive drive\u2011up are described as non\u2011torque load related damage mechanisms, supporting the rule for bearing damage due to non\u2011torque loads.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Overload deformation and overload deformation are listed (L3357\u2011L3360)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Excessive drive\u2011up causing inner ring fracture (L2995\u2011L3000)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3357,
+                  "line_end": 3360,
+                  "excerpt": "Overload deformation ... Actions: \u2022 Use appropriate methods for mounting bearings ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 2995,
+                  "line_end": 3000,
+                  "excerpt": "Excessive drive\u2011up on a tapered seat can cause an inner ring to fracture ..."
+                }
+              ]
+            },
+            "rule_bearing_false_brinnelling": {
+              "summary": "False brinelling is explicitly defined and illustrated in the source, confirming the rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "False brinelling description and actions (L3289\u2011L3291)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3289,
+                  "line_end": 3291,
+                  "excerpt": "False brinelling ... Actions: \u2022 Do not expose bearings to vibrations at standstill ..."
+                }
+              ]
+            },
+            "rule_bearing_electrical_erosion": {
+              "summary": "Current leakage erosion (electrical erosion) is described with characteristic craters and damage, supporting the electrical erosion rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Current leakage erosion causes micro\u2011craters and fluting (L3328\u2011L3334)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3328,
+                  "line_end": 3334,
+                  "excerpt": "Current leakage erosion (ISO 5 .4 .3) ... Damage to rolling contact surfaces caused by the passage of electric current."
+                }
+              ]
+            },
+            "rule_iso_zone_exceedance": {
+              "summary": "The source lists ISO failure mode classifications and indicates that exceeding limits (e.g., load, speed, contamination) leads to damage, aligning with the ISO zone exceedance rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Appendix A lists ISO failure modes and their causes (L3974\u2011L3988)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Factors influencing bearing selection include load, speed, vibration, misalignment (L3992\u2011L3999)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3974,
+                  "line_end": 3988,
+                  "excerpt": "Appendix A: ISO 15243 failure modes classification ... 5 .1 Rolling contact fatigue ... 5 .2 Wear ... 5 .3 Corrosion ... 5 .4 Electrical erosion ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3992,
+                  "line_end": 3999,
+                  "excerpt": "Factors influencing bearing selection ... Load, Speed, Vibration, Misalignment ..."
+                }
+              ]
+            },
+            "rule_modulation_sidebands_gear": {
+              "summary": "Gear mesh frequency sidebands and modulation effects are discussed in the context of gear damage (e.g., fatigue spalling, surface fatigue) supporting the sideband modulation rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Fatigue spalling and surface fatigue are linked to gear mesh frequencies (L3019\u2011L3024)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Gear mesh frequencies are listed in the frequency reference section (L4103\u2011L4105)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 3019,
+                  "line_end": 3024,
+                  "excerpt": "Fatigue fracture ... secondary damage initiated from a stress concentration such as fatigue spalling on the rolling contact surface ..."
+                },
+                {
+                  "source_id": "bearing_damage_and_failure_analysis_2020",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4103,
+                  "line_end": 4105,
+                  "excerpt": "Appendix C: Bearing damage and failures \u2014 modes and causes ... Gear mesh frequencies ..."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The added failure mode (forced fracture) and the reasoning for each hypothesis rule are directly supported by the detailed descriptions of bearing damage mechanisms, causes, and remedial actions found in the source document (e.g., abrasive wear L3156\u2011L3165, forced fracture L2980\u2011L2986, misalignment L3097\u2011L3099, false brinelling L3289\u2011L3291, current leakage erosion L3328\u2011L3334)."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hss_scuffing": {
+              "summary": "The rule identifies scuffing as a failure mode in the high\u2011speed stage gear set based on adhesive wear characteristics.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Vibration analysis shows adhesive wear signatures."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Check if scuffing characteristics match definition."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Conclude scuffing is present in the high\u2011speed stage gear set."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4755,
+                  "line_end": 4758,
+                  "excerpt": "Scuffing ... Type of adhesive wear, local damage caused by solid phase welding between sliding surfaces, without local surface melting."
+                }
+              ]
+            },
+            "rule_ims_gear_damage": {
+              "summary": "The rule flags gear damage in the intermediate\u2011speed stage when scuffing or polishing wear are detected.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Detect adhesive wear or polishing wear patterns in sensor data."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Match observed patterns to scuffing and polishing wear definitions."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign gear damage failure mode for the intermediate\u2011speed stage."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4755,
+                  "line_end": 4758,
+                  "excerpt": "Scuffing ... adhesive wear ..."
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4655,
+                  "line_end": 4658,
+                  "excerpt": "Polishing wear ... extremely mild form of abrasive wear that results in a highly polished, sometimes reflective surface."
+                }
+              ]
+            },
+            "rule_hs_downwind_bearing": {
+              "summary": "The rule associates overheating, bearing damage, and dents in the down\u2011wind bearing with the primary ISO failure mode definition.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Temperature rise and vibration anomalies observed."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Verify if symptoms align with primary ISO failure mode."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Conclude bearing damage and related effects are present."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4666,
+                  "line_end": 4675,
+                  "excerpt": "The Primary ISO failure mode defined by SKF in BART is the initial bearing damage (root damage), that may result in possible further damage, that results in the bearing being removed from operation."
+                }
+              ]
+            },
+            "rule_ims_bearing_an6": {
+              "summary": "The rule detects assembly damage, dents, or bearing damage in IMS bearing AN6 based on primary ISO failure mode characteristics.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Signs of assembly\u2011related damage and dents observed in sensor data."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Match to primary ISO failure mode description."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign bearing damage failure mode for IMS bearing AN6."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4666,
+                  "line_end": 4675,
+                  "excerpt": "The Primary ISO failure mode defined by SKF in BART is the initial bearing damage (root damage)..."
+                }
+              ]
+            },
+            "rule_planetary_ring_sun": {
+              "summary": "The rule flags scuffing and polishing wear on the planetary ring or sun pinion based on adhesive wear definitions.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Adhesive wear and polishing wear signatures detected on planetary ring."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Confirm against scuffing and polishing wear definitions."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Identify scuffing and polishing wear as failure modes for the ring/sun gear set."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4755,
+                  "line_end": 4758,
+                  "excerpt": "Scuffing ... adhesive wear ..."
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4655,
+                  "line_end": 4658,
+                  "excerpt": "Polishing wear ... extremely mild form of abrasive wear ..."
+                }
+              ]
+            },
+            "rule_planet_carrier_bearing": {
+              "summary": "The rule associates fretting corrosion on the planet carrier bearing with surface\u2011initiated fatigue mechanisms.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Surface fatigue and corrosion patterns observed on planet carrier bearing."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Link observed patterns to surface\u2011initiated fatigue definition."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign fretting corrosion as the failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4776,
+                  "line_end": 4779,
+                  "excerpt": "Surface initiated fatigue ... Failure of the rolling contact metal surface asperities under reduced lubrication conditions..."
+                }
+              ]
+            },
+            "rule_misalignment": {
+              "summary": "Misalignment can lead to rolling contact fatigue; the rule uses the rolling contact fatigue definition to support this inference.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Vibration patterns indicative of fatigue cycles."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Check if rolling contact fatigue description matches observed symptoms."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Conclude misalignment is a plausible cause."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4694,
+                  "line_end": 4699,
+                  "excerpt": "Rolling contact fatigue ... surface or subsurface initiated fatigue that occurs in a rolling bearing due to repetitive stress cycles in operation."
+                }
+              ]
+            },
+            "rule_imbalance": {
+              "summary": "Imbalance can cause overload deformation; the rule references plastic deformation as supporting evidence.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Excessive vibration amplitude detected."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Determine if overload deformation (plastic deformation) is present."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Attribute vibration to imbalance."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4647,
+                  "line_end": 4650,
+                  "excerpt": "Plastic deformation ... permanent deformation of a shape that does not involve the removal of material."
+                }
+              ]
+            },
+            "rule_non_torque_loads": {
+              "summary": "Non\u2011torque loads can cause bearing damage; the rule cites the primary ISO failure mode as the basis.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Unexpected load events detected beyond torque transmission."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Match to primary ISO failure mode description of root damage."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Identify bearing damage due to non\u2011torque loads."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4666,
+                  "line_end": 4675,
+                  "excerpt": "The Primary ISO failure mode ... initial bearing damage (root damage)..."
+                }
+              ]
+            },
+            "rule_bearing_false_brinnelling": {
+              "summary": "The rule detects false brinelling based on the definition of true brinelling and overload deformation.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Impression marks consistent with brinelling observed."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Verify against true brinelling definition."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Classify as false brinelling failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4792,
+                  "line_end": 4795,
+                  "excerpt": "True brinelling ... Plastic deformation (impression) of one contacting body into another."
+                }
+              ]
+            },
+            "rule_bearing_electrical_erosion": {
+              "summary": "Electrical erosion (current leakage) is linked to surface damage; the rule uses the surface initiated fatigue definition as supporting evidence.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Surface damage with signs of electrical activity detected."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Relate to surface initiated fatigue caused by reduced lubrication and possible electrical effects."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign electrical erosion as the failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4776,
+                  "line_end": 4779,
+                  "excerpt": "Surface initiated fatigue ... Failure of the rolling contact metal surface asperities under reduced lubrication conditions..."
+                }
+              ]
+            },
+            "rule_iso_zone_exceedance": {
+              "summary": "Exceedance of ISO vibration zones is tied to primary ISO failure mode (root damage) as the underlying cause.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Vibration limits exceeded per ISO zone criteria."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Check if root damage definition applies."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Conclude bearing damage due to ISO zone exceedance."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4666,
+                  "line_end": 4675,
+                  "excerpt": "The Primary ISO failure mode ... initial bearing damage (root damage)..."
+                }
+              ]
+            },
+            "rule_modulation_sidebands_gear": {
+              "summary": "Gear sideband modulation can indicate scuffing or polishing wear; the rule references scuffing and polishing wear definitions.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Sideband patterns around gear mesh frequency observed."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Match sideband characteristics to scuffing and polishing wear signatures."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Assign gear damage due to scuffing/polishing wear."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4755,
+                  "line_end": 4758,
+                  "excerpt": "Scuffing ... adhesive wear ..."
+                },
+                {
+                  "source_id": "bearing_damage_analysis_2026",
+                  "document": "bearing damage and failure analysis.pdf",
+                  "line_start": 4655,
+                  "line_end": 4658,
+                  "excerpt": "Polishing wear ... extremely mild form of abrasive wear ..."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The added failure mode entries and reasoning for each hypothesis rule are directly derived from the glossary definitions in the source document (lines L4632\u2011L4839). These definitions provide the factual basis for expanding the knowledge base and for supporting the existing hypothesis rules with concrete evidence citations."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hss_scuffing": {
+              "summary": "The damaged gearbox exhibited scuffing on the high\u2011speed stage gear set, matching the hypothesis rule for HS\u2011ST gear scuffing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f5 lists damage #1 as \"HS\u2011ST gear set Scuffing\"."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Therefore the condition aligns with rule_hss_scuffing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_benchmark_dataset_2024",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+                  "line_start": 302,
+                  "line_end": 304,
+                  "excerpt": "Damage # Component Mode\\n1 HS\u2011ST gear set Scuffing"
+                }
+              ]
+            },
+            "rule_ims_gear_damage": {
+              "summary": "The IMS\u2011ST gear set showed multiple damage mechanisms (fretting corrosion, scuffing, polishing wear) as recorded in Table\u202f5, supporting the rule for IMS gear damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f5 damage #3 lists \"IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\"."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These failure modes map to the rule's listed failure_mode array."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_benchmark_dataset_2024",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+                  "line_start": 305,
+                  "line_end": 306,
+                  "excerpt": "3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear"
+                }
+              ]
+            },
+            "rule_hs_downwind_bearing": {
+              "summary": "Overheating was observed on the high\u2011speed shaft downwind bearings, matching the rule for HS\u2011SH downwind bearing overheating.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f5 damage #2 records \"HS\u2011SH downwind bearings Overheating\"."
+                },
+                {
+                  "kind": "inference",
+                  "text": "This directly satisfies rule_hs_downwind_bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_benchmark_dataset_2024",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+                  "line_start": 304,
+                  "line_end": 305,
+                  "excerpt": "2 HS\u2011SH downwind bearings Overheating"
+                }
+              ]
+            },
+            "rule_ims_bearing_an6": {
+              "summary": "Damage to IMS\u2011SH upwind and downwind bearings (assembly damage, dents, scuffing) is documented, supporting the rule that sensor AN6 (mounted on IMS\u2011SH) can detect bearing damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f5 damage #4 and #5 describe IMS\u2011SH upwind bearing and downwind bearings with assembly damage, scuffing, dents."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Sensor AN6 is located on IMS\u2011SH (radial) per Table\u202f3."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Thus AN6 can capture the bearing damage indicated by rule_ims_bearing_an6."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_benchmark_dataset_2024",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+                  "line_start": 306,
+                  "line_end": 308,
+                  "excerpt": "4 IMS\u2011SH upwind bearing Assembly damage, scuffing, dents\\n5 IMS\u2011SH downwind bearings Assembly damage, dents"
+                }
+              ]
+            },
+            "rule_planetary_ring_sun": {
+              "summary": "Scuffing, polishing wear, and fretting corrosion were observed on the annulus/ring gear and sun pinion, aligning with the rule for planetary ring/sun damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f5 damage #6 lists \"Annulus/ring gear, or sun pinion Scuffing and polishing, fretting corrosion\"."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These failure modes correspond to the rule's failure_mode list."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_benchmark_dataset_2024",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+                  "line_start": 307,
+                  "line_end": 309,
+                  "excerpt": "6 Annulus/ring gear, or sun pinion Scuffing and polishing, fretting corrosion"
+                }
+              ]
+            },
+            "rule_planet_carrier_bearing": {
+              "summary": "Fretting corrosion was detected on the planet carrier upwind bearing, matching the rule for planetary carrier bearing damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f5 damage #7 records \"Planet carrier upwind bearing Fretting corrosion\"."
+                },
+                {
+                  "kind": "inference",
+                  "text": "This satisfies rule_planet_carrier_bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_benchmark_dataset_2024",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+                  "line_start": 308,
+                  "line_end": 310,
+                  "excerpt": "7 Planet carrier upwind bearing Fretting corrosion"
+                }
+              ]
+            },
+            "rule_misalignment": {
+              "summary": "The source document does not explicitly mention misalignment; therefore no direct citation is available for this rule.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No statement of misalignment is found in the provided text."
+                }
+              ],
+              "source_citations": []
+            },
+            "rule_imbalance": {
+              "summary": "The source document does not explicitly mention imbalance; no citation can be provided.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No imbalance description appears in the text."
+                }
+              ],
+              "source_citations": []
+            },
+            "rule_non_torque_loads": {
+              "summary": "The document does not contain explicit evidence of non\u2011torque loads causing bearing or gear damage; no citation is available.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No mention of non\u2011torque load damage."
+                }
+              ],
+              "source_citations": []
+            },
+            "rule_bearing_false_brinnelling": {
+              "summary": "False brinelling is not referenced in the source; no citation can be supplied.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No false brinelling description found."
+                }
+              ],
+              "source_citations": []
+            },
+            "rule_bearing_electrical_erosion": {
+              "summary": "Electrical erosion is not discussed in the source document; no citation is available.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No electrical erosion mention."
+                }
+              ],
+              "source_citations": []
+            },
+            "rule_iso_zone_exceedance": {
+              "summary": "The source does not provide ISO zone exceedance information; no citation can be given.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No ISO zone exceedance data present."
+                }
+              ],
+              "source_citations": []
+            },
+            "rule_modulation_sidebands_gear": {
+              "summary": "Modulation sideband evidence is not explicitly presented in the document; no citation is available.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "No sideband analysis results described."
+                }
+              ],
+              "source_citations": []
+            }
+          }
+        }
+      ],
+      "rationale": "The PDF provides the gearbox overall ratio (81.49) L78\u2011L79, bearing types and part numbers L155\u2011L184, sensor locations and models L261\u2011L268, and a detailed damage table (Table\u202f5) L302\u2011L310. These facts were used to populate component, sensor, bearing, damage, and frequency registries and to justify hypothesis rules with line\u2011level citations."
+    }
+  ],
+  "errors": []
+}

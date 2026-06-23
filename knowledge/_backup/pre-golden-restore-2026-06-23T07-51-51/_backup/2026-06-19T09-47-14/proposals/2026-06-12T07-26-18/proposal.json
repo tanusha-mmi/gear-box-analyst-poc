@@ -1,0 +1,369 @@
+{
+  "proposal_id": "2026-06-12T07-26-18",
+  "created_at": "2026-06-12T07:26:18.510526+00:00",
+  "source_documents": [
+    {
+      "name": "envelope analysis.pdf",
+      "content_hash": "36f6f86b3bbba8a6",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-1-2016.pdf",
+      "content_hash": "bc71abc79320615d",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-2-2017.pdf",
+      "content_hash": "a39fa16d8869ace7",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-3-2022.pdf",
+      "content_hash": "8558fe96d000506c",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-4-2018.pdf",
+      "content_hash": "14aec729a205614d",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-5-2018.pdf",
+      "content_hash": "d4056b120c374602"
+    },
+    {
+      "name": "ISO-20816-8-2018.pdf",
+      "content_hash": "a976e218a31bbefd"
+    },
+    {
+      "name": "ISO-20816-9-2020.pdf",
+      "content_hash": "4b4c637f628c6f96",
+      "staged": true
+    },
+    {
+      "name": "order tracking.pdf",
+      "content_hash": "e87ec399535a3cdc"
+    },
+    {
+      "name": "pdfcoffee.com_vibration-analysis-cat-1-pdf-free.pdf",
+      "content_hash": "b1ba19f80cdf9e32"
+    },
+    {
+      "name": "SpectralKurtosisTheoryAReviewthroughSimulations--GJRE-Vol.XV-Issue.6.pdf",
+      "content_hash": "e785b1f93894ceca",
+      "staged": true
+    },
+    {
+      "name": "toaz.info-vibration-analysis-pr_debb469dc6c2491c554d4c9c72b86176.pdf",
+      "content_hash": "32874588845bc584",
+      "staged": true
+    },
+    {
+      "name": "Vibration.pdf",
+      "content_hash": "4df57f4eb3e29f92",
+      "staged": true
+    }
+  ],
+  "patches": [
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "evidence_weights",
+          "value": {
+            "envelope_bearing_peak": 0.85
+          }
+        }
+      ],
+      "rationale": "The envelope analysis PDF demonstrates that envelope analysis reliably reveals bearing characteristic frequencies (e.g., RPFO, BPFI) in the envelope spectrum, confirming its effectiveness for bearing fault detection and justifying an increased evidence weight for the 'envelope_bearing_peak' factor."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO_20816_1_2016": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 1: General guidelines",
+              "authors": [],
+              "year": 2016,
+              "type": "standard",
+              "url": "https://standards.iteh.ai/catalog/standards/sist/e1185587-ea9f-44a4-81d5-adab1b23b7de/iso-20816-1-2016"
+            }
+          }
+        }
+      ],
+      "rationale": "The ISO 20816-1:2016 document provides the official standard title, publication year (2016), and a stable URL for reference, which are added to the bibliography as a new source entry."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO_20816-2_2017": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 2: Land-based gas turbines, steam turbines and generators in excess of 40 MW, with fluid\u2011film bearings and rated speeds of 1\u202f500 r/min, 1\u202f800 r/min, 3\u202f000 r/min and 3\u202f600 r/min",
+              "authors": [
+                "ISO"
+              ],
+              "year": 2017,
+              "type": "standard"
+            }
+          }
+        }
+      ],
+      "rationale": "The ISO\u201120816\u20112:2017 standard provides the definitive evaluation zone boundaries, ALARM and TRIP setting methodology, and measurement procedures for vibration of bearing housings, thrust bearings and rotating shafts of large gas/steam turbines and generators. Adding this source to the bibliography supplies the authoritative reference for the vibration criteria used in hypothesis rules and evidence weighting."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO-20816-3-2022": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 3: Industrial machinery with a power rating above 15 kW and operating speeds between 120 r/min and 30\u202f000 r/min",
+              "authors": [],
+              "year": 2022,
+              "type": "standard",
+              "notes": "First edition 2022\u201110; replaces ISO 7919\u20113 and ISO 10816\u20113"
+            }
+          }
+        }
+      ],
+      "rationale": "The source document (ISO\u201120816\u20113\u20112022) defines the scope, classification, measurement procedures, and evaluation criteria for vibration of industrial machines, including gear\u2011staged equipment, and is therefore a necessary bibliographic entry for the knowledge base."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO_20816_4_2018": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibrations \u2014 Part 4: Gas turbines in excess of 3\u202fMW, with fluid\u2011film bearings",
+              "authors": [],
+              "year": 2018,
+              "type": "standard",
+              "url": null,
+              "notes": "Provides evaluation zones (A\u2011D) for RMS vibration of non\u2011rotating parts and shaft\u2011relative vibration, defines ALARM/TRIP limits, and introduces the \u201ctrip multiplier\u201d for transient operation."
+            }
+          }
+        }
+      ],
+      "rationale": "ISO\u202f20816\u20114:2018 defines quantitative RMS vibration limits for non\u2011rotating parts (bearing housings/pedestals) in zones A\u2011D (Table\u202fA.1) and introduces ALARM and TRIP limits with a 25\u202f% margin and a \u201ctrip multiplier\u201d for transient conditions. These facts support the addition of a bibliography entry, a hypothesis rule that flags RMS values above the zone B/C boundary (9\u202fmm/s) as indicative of bearing damage, a new failure mode describing bearing\u2011clearance exceedance, and a disambiguation matrix separating steady\u2011state from transient vibration contexts."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "rule_iso_zone_exceedance",
+              "failure_mode": "bearing_damage",
+              "component": "bearing_housing",
+              "source_ids": [
+                "ISO_20816_4_2018"
+              ],
+              "confidence_if_matched": "medium",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN3",
+                  "AN4",
+                  "AN10"
+                ],
+                "analyses": [
+                  "rms"
+                ],
+                "conditions": [
+                  "RMS velocity > 9\u202fmm/s (zone B/C boundary) for non\u2011rotating parts under steady\u2011state rated speed"
+                ]
+              },
+              "note": "Based on the evaluation zone boundaries given in Annex\u202fA (Table\u202fA.1) of ISO\u202f20816\u20114:2018."
+            }
+          ]
+        }
+      ],
+      "rationale": "ISO\u202f20816\u20114:2018 defines quantitative RMS vibration limits for non\u2011rotating parts (bearing housings/pedestals) in zones A\u2011D (Table\u202fA.1) and introduces ALARM and TRIP limits with a 25\u202f% margin and a \u201ctrip multiplier\u201d for transient conditions. These facts support the addition of a bibliography entry, a hypothesis rule that flags RMS values above the zone B/C boundary (9\u202fmm/s) as indicative of bearing damage, a new failure mode describing bearing\u2011clearance exceedance, and a disambiguation matrix separating steady\u2011state from transient vibration contexts."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "disambiguation_matrix",
+          "value": {
+            "vibration_condition": {
+              "favor_a": [
+                "steady\u2011state operation",
+                "zone A/B limits not exceeded"
+              ],
+              "favor_b": [
+                "transient operation",
+                "trip multiplier applied to ALARM/TRIP limits"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "ISO\u202f20816\u20114:2018 defines quantitative RMS vibration limits for non\u2011rotating parts (bearing housings/pedestals) in zones A\u2011D (Table\u202fA.1) and introduces ALARM and TRIP limits with a 25\u202f% margin and a \u201ctrip multiplier\u201d for transient conditions. These facts support the addition of a bibliography entry, a hypothesis rule that flags RMS values above the zone B/C boundary (9\u202fmm/s) as indicative of bearing damage, a new failure mode describing bearing\u2011clearance exceedance, and a disambiguation matrix separating steady\u2011state from transient vibration contexts."
+    },
+    {
+      "file": "gear_failures.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "failure_modes",
+          "value": {
+            "bearing_clearance_exceeded": {
+              "name": "Bearing Clearance Exceeded",
+              "description": "The clearance between bearing races is reduced below design limits, causing excessive contact forces and elevated vibration.",
+              "symptoms": [
+                "increased radial vibration of bearing housings",
+                "possible temperature rise",
+                "early wear of bearing surfaces"
+              ],
+              "recommended_actions": [
+                "inspect bearing clearance",
+                "adjust preload or replace bearing",
+                "verify bearing support stiffness"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "ISO\u202f20816\u20114:2018 defines quantitative RMS vibration limits for non\u2011rotating parts (bearing housings/pedestals) in zones A\u2011D (Table\u202fA.1) and introduces ALARM and TRIP limits with a 25\u202f% margin and a \u201ctrip multiplier\u201d for transient conditions. These facts support the addition of a bibliography entry, a hypothesis rule that flags RMS values above the zone B/C boundary (9\u202fmm/s) as indicative of bearing damage, a new failure mode describing bearing\u2011clearance exceedance, and a disambiguation matrix separating steady\u2011state from transient vibration contexts."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO_20816-9_2020": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 9: Gear units",
+              "authors": [],
+              "year": 2020,
+              "type": "standard",
+              "notes": "First edition of ISO 20816\u20119:2020, defines measurement methods, frequency ranges, permissible errors, evaluation zones (A\u2011D) and vibration rating tables for gear units."
+            }
+          }
+        }
+      ],
+      "rationale": "The ISO 20816\u20119:2020 standard provides the authoritative definitions of measurement instrumentation, frequency ranges, permissible errors, calibration procedures, evaluation zones, and vibration rating tables for gear units, which constitute a new bibliographic source for the knowledge base."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "spectral_kurtosis_review_2015": {
+              "title": "Spectral Kurtosis Theory: A Review through Simulations",
+              "authors": [
+                "Venkata Krishna Rao M"
+              ],
+              "year": 2015,
+              "type": "journal",
+              "notes": "Provides analytical expressions and Monte\u2011Carlo validation of spectral kurtosis for stationary, non\u2011stationary and mixed signals; shows SK = 0 for stationary Gaussian, SK = \u20131 for constant\u2011amplitude sinusoid, SK = \u20130.2 for uniformly distributed random amplitude, SK = 1 for Gaussian random amplitude, and SK = 0 for Rayleigh random amplitude."
+            }
+          }
+        }
+      ],
+      "rationale": "The source document presents the fundamental properties of spectral kurtosis, including quantitative values for different signal types (e.g., SK = \u20131 for constant\u2011amplitude sinusoid, SK = 0 for stationary Gaussian noise, SK = \u20130.2 for uniformly distributed random amplitude, SK = 1 for Gaussian random amplitude, SK = 0 for Rayleigh amplitude). This factual information justifies adding a new bibliography entry for the 2015 review paper."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "toaz_vibration_analysis": {
+              "title": "Vibration Analysis: The Heart Beat of Your Equipment",
+              "authors": [
+                "Toaz"
+              ],
+              "year": 2026,
+              "type": "internal",
+              "url": "",
+              "notes": "General reference on vibration fundamentals, modulation effects, and sensor types."
+            }
+          }
+        }
+      ],
+      "rationale": "The source document provides a detailed explanation of modulation effects in rotating machinery, stating that gear mesh frequency can be modulated by rotor speed, creating sidebands. This supports adding a hypothesis rule linking sideband patterns around gear mesh frequency to gear surface damage modes such as scuffing, fretting corrosion, and polishing wear. The document also serves as a general vibration reference, warranting a bibliography entry."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "rule_modulation_sidebands_gear",
+              "failure_mode": [
+                "scuffing",
+                "fretting_corrosion",
+                "polishing_wear"
+              ],
+              "component": "planetary_stage_gear_set",
+              "source_ids": [
+                "toaz_vibration_analysis"
+              ],
+              "confidence_if_matched": "medium",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN3",
+                  "AN4",
+                  "AN10"
+                ],
+                "analyses": [
+                  "sideband_analysis"
+                ],
+                "conditions": [
+                  "sidebands present around gear mesh frequency indicating modulation"
+                ]
+              },
+              "note": "Based on description of modulation in gearboxes where gear mesh frequency is modulated by rotor speed, producing sidebands."
+            }
+          ]
+        }
+      ],
+      "rationale": "The source document provides a detailed explanation of modulation effects in rotating machinery, stating that gear mesh frequency can be modulated by rotor speed, creating sidebands. This supports adding a hypothesis rule linking sideband patterns around gear mesh frequency to gear surface damage modes such as scuffing, fretting corrosion, and polishing wear. The document also serves as a general vibration reference, warranting a bibliography entry."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "iso10816_21": {
+              "title": "ISO 10816-21: Onshore Wind Turbines With Gearbox",
+              "authors": [],
+              "year": 2020,
+              "type": "standard",
+              "notes": "Specifies measurement and evaluation of mechanical vibration for onshore wind turbines with gearbox, covering rated generator outputs >100\u202fkW and \u22643\u202fMW."
+            }
+          }
+        }
+      ],
+      "rationale": "The source document provides the ISO 10816-21 standard details for onshore wind turbines with gearbox, which were not previously present in the knowledge base. Adding this standard as a bibliography entry enables future hypothesis rules and evidence weighting to reference the appropriate vibration limits for this equipment class."
+    }
+  ],
+  "errors": [
+    "ISO-20816-5-2018.pdf (6/13): Stream has ended unexpectedly",
+    "ISO-20816-8-2018.pdf (7/13): Stream has ended unexpectedly",
+    "order tracking.pdf (9/13): Expecting ',' delimiter: line 41 column 7 (char 1116)",
+    "pdfcoffee.com_vibration-analysis-cat-1-pdf-free.pdf (10/13): cryptography>=3.1 is required for AES algorithm"
+  ]
+}

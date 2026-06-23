@@ -1,0 +1,189 @@
+{
+  "active_version": "v4",
+  "history": [
+    {
+      "version": "v1",
+      "created_at": "2026-06-11T00:00:00+00:00",
+      "notes": "Initial migration from flat knowledge/*.json layout"
+    },
+    {
+      "version": "v2",
+      "created_at": "2026-06-12T06:02:23.456379+00:00",
+      "notes": "Published proposal 2026-06-12T05-51-31",
+      "proposal_id": "2026-06-12T05-51-31"
+    },
+    {
+      "version": "v3",
+      "created_at": "2026-06-12T06:28:24.942443+00:00",
+      "notes": "Published proposal 2026-06-12T06-24-29",
+      "proposal_id": "2026-06-12T06-24-29"
+    },
+    {
+      "version": "v4",
+      "created_at": "2026-06-12T07:31:59.165478+00:00",
+      "notes": "Published proposal 2026-06-12T07-26-18",
+      "proposal_id": "2026-06-12T07-26-18"
+    }
+  ],
+  "compiled_sources": {
+    "55207-2012-05GRCPhase1and2Overview.pdf": "864119226c625db8",
+    "bearing damage and failure analysis.pdf": "f9474ccf8b489b81",
+    "envelope analysis.pdf": "36f6f86b3bbba8a6",
+    "ISO-20816-1-2016.pdf": "bc71abc79320615d",
+    "ISO-20816-2-2017.pdf": "a39fa16d8869ace7",
+    "ISO-20816-3-2022.pdf": "8558fe96d000506c",
+    "ISO-20816-4-2018.pdf": "14aec729a205614d",
+    "ISO-20816-5-2018.pdf": "d4056b120c374602",
+    "ISO-20816-8-2018.pdf": "a976e218a31bbefd",
+    "ISO-20816-9-2020.pdf": "4b4c637f628c6f96",
+    "order tracking.pdf": "e87ec399535a3cdc",
+    "pdfcoffee.com_vibration-analysis-cat-1-pdf-free.pdf": "b1ba19f80cdf9e32",
+    "SpectralKurtosisTheoryAReviewthroughSimulations--GJRE-Vol.XV-Issue.6.pdf": "e785b1f93894ceca",
+    "toaz.info-vibration-analysis-pr_debb469dc6c2491c554d4c9c72b86176.pdf": "32874588845bc584",
+    "Vibration.pdf": "4df57f4eb3e29f92"
+  },
+  "research_inventory": {
+    "55207-2012-05GRCPhase1and2Overview.pdf": {
+      "content_hash": "864119226c625db8",
+      "status": "integrated",
+      "proposal_id": null,
+      "knowledge_version": null,
+      "updated_at": null
+    },
+    "bearing damage and failure analysis.pdf": {
+      "content_hash": "f9474ccf8b489b81",
+      "status": "integrated",
+      "proposal_id": null,
+      "knowledge_version": null,
+      "updated_at": null
+    },
+    "envelope analysis.pdf": {
+      "content_hash": "36f6f86b3bbba8a6",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.167488+00:00"
+    },
+    "ISO-20816-1-2016.pdf": {
+      "content_hash": "bc71abc79320615d",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.168596+00:00"
+    },
+    "ISO-20816-2-2017.pdf": {
+      "content_hash": "a39fa16d8869ace7",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.169606+00:00"
+    },
+    "ISO-20816-3-2022.pdf": {
+      "content_hash": "8558fe96d000506c",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.170593+00:00"
+    },
+    "ISO-20816-4-2018.pdf": {
+      "content_hash": "14aec729a205614d",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.171621+00:00"
+    },
+    "ISO-20816-9-2020.pdf": {
+      "content_hash": "4b4c637f628c6f96",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.173710+00:00"
+    },
+    "SpectralKurtosisTheoryAReviewthroughSimulations--GJRE-Vol.XV-Issue.6.pdf": {
+      "content_hash": "e785b1f93894ceca",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.175995+00:00"
+    },
+    "toaz.info-vibration-analysis-pr_debb469dc6c2491c554d4c9c72b86176.pdf": {
+      "content_hash": "32874588845bc584",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.176961+00:00"
+    },
+    "Vibration.pdf": {
+      "content_hash": "4df57f4eb3e29f92",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.177839+00:00"
+    },
+    "ISO-20816-5-2018.pdf": {
+      "content_hash": "d4056b120c374602",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.172184+00:00"
+    },
+    "ISO-20816-8-2018.pdf": {
+      "content_hash": "a976e218a31bbefd",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.172741+00:00"
+    },
+    "order tracking.pdf": {
+      "content_hash": "e87ec399535a3cdc",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.174260+00:00"
+    },
+    "pdfcoffee.com_vibration-analysis-cat-1-pdf-free.pdf": {
+      "content_hash": "b1ba19f80cdf9e32",
+      "status": "integrated",
+      "proposal_id": "2026-06-12T07-26-18",
+      "knowledge_version": "v4",
+      "updated_at": "2026-06-12T07:31:59.174897+00:00"
+    },
+    "GridFM Prediction mechanism for WT.pdf": {
+      "content_hash": "a0a12baae9e47744",
+      "status": "staged",
+      "proposal_id": "2026-06-19T08-57-01",
+      "knowledge_version": null,
+      "updated_at": "2026-06-19T08:57:47.821558+00:00"
+    },
+    "Oil & Vibration Condition Monitoring for Wind Turbines.pdf": {
+      "content_hash": "719bccf115567a49",
+      "status": "staged",
+      "proposal_id": "2026-06-19T08-57-01",
+      "knowledge_version": null,
+      "updated_at": "2026-06-19T08:58:26.113285+00:00"
+    },
+    "Physics_Energy_Based_General_Purpose_Transformers.pdf": {
+      "content_hash": "b5cef8ae407f22a8",
+      "status": "staged",
+      "proposal_id": "2026-06-19T08-57-01",
+      "knowledge_version": null,
+      "updated_at": "2026-06-19T08:58:44.791410+00:00"
+    },
+    "Vibration Condition Monitoring Benchmarking Datasets.pdf": {
+      "content_hash": "187b2acdeb0dfabc",
+      "status": "staged",
+      "proposal_id": "2026-06-19T08-57-01",
+      "knowledge_version": null,
+      "updated_at": "2026-06-19T08:59:28.855064+00:00"
+    },
+    "wind-capabilites-technology-innovation.pdf": {
+      "content_hash": "8160a1899b326ade",
+      "status": "staged",
+      "proposal_id": "2026-06-19T08-57-01",
+      "knowledge_version": null,
+      "updated_at": "2026-06-19T08:59:52.077449+00:00"
+    }
+  },
+  "last_eval_pass_rate": 1.0,
+  "last_compile_id": "2026-06-19T08-57-01"
+}

@@ -1,0 +1,14 @@
+{
+  "proposal_id": "2026-06-12T06-07-14",
+  "created_at": "2026-06-12T06:07:14.771234+00:00",
+  "source_documents": [
+    {
+      "name": "bearing damage and failure analysis.pdf",
+      "content_hash": "f9474ccf8b489b81"
+    }
+  ],
+  "patches": [],
+  "errors": [
+    "bearing damage and failure analysis.pdf: Error code: 404 - {'error': {'message': 'model \"llama3.3\" not found', 'type': 'not_found_error', 'param': None, 'code': None}}"
+  ]
+}

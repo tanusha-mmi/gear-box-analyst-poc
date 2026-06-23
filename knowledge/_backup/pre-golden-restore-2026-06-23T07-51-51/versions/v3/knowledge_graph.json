@@ -1,0 +1,1052 @@
+{
+  "version": "1.0",
+  "provenance": "Seeded from hypothesis_rules.json; extend via knowledge compile or bootstrap",
+  "nodes": [
+    {
+      "id": "component_hs_st_gear_set",
+      "type": "component",
+      "label": "Hs St Gear Set",
+      "component_id": "hs_st_gear_set"
+    },
+    {
+      "id": "failure_mode_scuffing",
+      "type": "failure_mode",
+      "label": "Scuffing",
+      "failure_mode_id": "scuffing"
+    },
+    {
+      "id": "sensor_an7",
+      "type": "sensor",
+      "label": "AN7",
+      "sensor_id": "AN7"
+    },
+    {
+      "id": "metric_gmf_660_hz_harmonics_elevated",
+      "type": "metric",
+      "label": "gmf_660_hz_harmonics_elevated",
+      "metric_key": "gmf_660_hz_harmonics_elevated"
+    },
+    {
+      "id": "metric_ser",
+      "type": "metric",
+      "label": "SER",
+      "metric_key": "SER"
+    },
+    {
+      "id": "source_nrel_grc_benchmark",
+      "type": "source",
+      "label": "nrel_grc_benchmark",
+      "source_id": "nrel_grc_benchmark"
+    },
+    {
+      "id": "source_nrel_failure_analysis_sr5000",
+      "type": "source",
+      "label": "nrel_failure_analysis_sr5000",
+      "source_id": "nrel_failure_analysis_sr5000"
+    },
+    {
+      "id": "source_internal_hypothesis_rules",
+      "type": "source",
+      "label": "internal_hypothesis_rules",
+      "source_id": "internal_hypothesis_rules"
+    },
+    {
+      "id": "component_ims_st_gear_set",
+      "type": "component",
+      "label": "Ims St Gear Set",
+      "component_id": "ims_st_gear_set"
+    },
+    {
+      "id": "failure_mode_fretting_corrosion",
+      "type": "failure_mode",
+      "label": "Fretting Corrosion",
+      "failure_mode_id": "fretting_corrosion"
+    },
+    {
+      "id": "failure_mode_polishing_wear",
+      "type": "failure_mode",
+      "label": "Polishing Wear",
+      "failure_mode_id": "polishing_wear"
+    },
+    {
+      "id": "sensor_an6",
+      "type": "sensor",
+      "label": "AN6",
+      "sensor_id": "AN6"
+    },
+    {
+      "id": "metric_gmf_172_5_hz_energy_elevated",
+      "type": "metric",
+      "label": "gmf_172_5_hz_energy_elevated",
+      "metric_key": "gmf_172_5_hz_energy_elevated"
+    },
+    {
+      "id": "source_nrel_round_robin",
+      "type": "source",
+      "label": "nrel_round_robin",
+      "source_id": "nrel_round_robin"
+    },
+    {
+      "id": "component_hs_sh_downwind_bearings",
+      "type": "component",
+      "label": "Hs Sh Downwind Bearings",
+      "component_id": "hs_sh_downwind_bearings"
+    },
+    {
+      "id": "failure_mode_overheating",
+      "type": "failure_mode",
+      "label": "Overheating",
+      "failure_mode_id": "overheating"
+    },
+    {
+      "id": "failure_mode_bearing_damage",
+      "type": "failure_mode",
+      "label": "Bearing Damage",
+      "failure_mode_id": "bearing_damage"
+    },
+    {
+      "id": "failure_mode_dents",
+      "type": "failure_mode",
+      "label": "Dents",
+      "failure_mode_id": "dents"
+    },
+    {
+      "id": "sensor_an9",
+      "type": "sensor",
+      "label": "AN9",
+      "sensor_id": "AN9"
+    },
+    {
+      "id": "metric_bpfi_or_bpfo_peak",
+      "type": "metric",
+      "label": "BPFI_or_BPFO_peak",
+      "metric_key": "BPFI_or_BPFO_peak"
+    },
+    {
+      "id": "component_ims_sh_bearings",
+      "type": "component",
+      "label": "Ims Sh Bearings",
+      "component_id": "ims_sh_bearings"
+    },
+    {
+      "id": "failure_mode_assembly_damage",
+      "type": "failure_mode",
+      "label": "Assembly Damage",
+      "failure_mode_id": "assembly_damage"
+    },
+    {
+      "id": "metric_bpfi_peak",
+      "type": "metric",
+      "label": "BPFI_peak",
+      "metric_key": "BPFI_peak"
+    },
+    {
+      "id": "component_ring_gear_or_sun_pinion",
+      "type": "component",
+      "label": "Ring Gear Or Sun Pinion",
+      "component_id": "ring_gear_or_sun_pinion"
+    },
+    {
+      "id": "sensor_an3",
+      "type": "sensor",
+      "label": "AN3",
+      "sensor_id": "AN3"
+    },
+    {
+      "id": "sensor_an4",
+      "type": "sensor",
+      "label": "AN4",
+      "sensor_id": "AN4"
+    },
+    {
+      "id": "metric_gmf_36_45_hz_or_harmonics_elevated",
+      "type": "metric",
+      "label": "gmf_36_45_hz_or_harmonics_elevated",
+      "metric_key": "gmf_36_45_hz_or_harmonics_elevated"
+    },
+    {
+      "id": "metric_filtered_kurtosis_8_18khz_elevated",
+      "type": "metric",
+      "label": "filtered_kurtosis_8_18khz_elevated",
+      "metric_key": "filtered_kurtosis_8_18khz_elevated"
+    },
+    {
+      "id": "component_planet_carrier_upwind_bearing",
+      "type": "component",
+      "label": "Planet Carrier Upwind Bearing",
+      "component_id": "planet_carrier_upwind_bearing"
+    },
+    {
+      "id": "sensor_an10",
+      "type": "sensor",
+      "label": "AN10",
+      "sensor_id": "AN10"
+    },
+    {
+      "id": "failure_mode_misalignment",
+      "type": "failure_mode",
+      "label": "Misalignment",
+      "failure_mode_id": "misalignment"
+    },
+    {
+      "id": "sensor_an5",
+      "type": "sensor",
+      "label": "AN5",
+      "sensor_id": "AN5"
+    },
+    {
+      "id": "metric_2x_shaft_order_elevated",
+      "type": "metric",
+      "label": "2x_shaft_order_elevated",
+      "metric_key": "2x_shaft_order_elevated"
+    },
+    {
+      "id": "metric_2x_gmf_prominent",
+      "type": "metric",
+      "label": "2x_gmf_prominent",
+      "metric_key": "2x_gmf_prominent"
+    },
+    {
+      "id": "failure_mode_imbalance",
+      "type": "failure_mode",
+      "label": "Imbalance",
+      "failure_mode_id": "imbalance"
+    },
+    {
+      "id": "metric_1x_shaft_order_dominant",
+      "type": "metric",
+      "label": "1x_shaft_order_dominant",
+      "metric_key": "1x_shaft_order_dominant"
+    },
+    {
+      "id": "component_gearbox",
+      "type": "component",
+      "label": "Gearbox",
+      "component_id": "gearbox"
+    },
+    {
+      "id": "failure_mode_gear_wear",
+      "type": "failure_mode",
+      "label": "Gear Wear",
+      "failure_mode_id": "gear_wear"
+    },
+    {
+      "id": "source_nrel_grc_2012",
+      "type": "source",
+      "label": "NREL_GRC_2012",
+      "source_id": "NREL_GRC_2012"
+    },
+    {
+      "id": "component_bearing",
+      "type": "component",
+      "label": "Bearing",
+      "component_id": "bearing"
+    },
+    {
+      "id": "failure_mode_false_brinnelling",
+      "type": "failure_mode",
+      "label": "False Brinnelling",
+      "failure_mode_id": "false_brinnelling"
+    },
+    {
+      "id": "source_bearing_damage_analysis_2026",
+      "type": "source",
+      "label": "bearing_damage_analysis_2026",
+      "source_id": "bearing_damage_analysis_2026"
+    },
+    {
+      "id": "failure_mode_electrical_erosion",
+      "type": "failure_mode",
+      "label": "Electrical Erosion",
+      "failure_mode_id": "electrical_erosion"
+    },
+    {
+      "id": "sensor_an8",
+      "type": "sensor",
+      "label": "AN8",
+      "sensor_id": "AN8"
+    },
+    {
+      "id": "component_bearing_housing",
+      "type": "component",
+      "label": "Bearing Housing",
+      "component_id": "bearing_housing"
+    },
+    {
+      "id": "source_iso_20816_4_2018",
+      "type": "source",
+      "label": "ISO_20816_4_2018",
+      "source_id": "ISO_20816_4_2018"
+    },
+    {
+      "id": "component_planetary_stage_gear_set",
+      "type": "component",
+      "label": "Planetary Stage Gear Set",
+      "component_id": "planetary_stage_gear_set"
+    },
+    {
+      "id": "source_toaz_vibration_analysis",
+      "type": "source",
+      "label": "toaz_vibration_analysis",
+      "source_id": "toaz_vibration_analysis"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_rule_hss_scuffing_scuffing_affects",
+      "from": "failure_mode_scuffing",
+      "to": "component_hs_st_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_hss_scuffing_AN7_monitors",
+      "from": "sensor_an7",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_hss_scuffing_gmf_660_hz_harmonics_elevated_indicates",
+      "from": "metric_gmf_660_hz_harmonics_elevated",
+      "to": "failure_mode_scuffing",
+      "relation": "indicates",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_hss_scuffing_SER_indicates",
+      "from": "metric_ser",
+      "to": "failure_mode_scuffing",
+      "relation": "indicates",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_hss_scuffing_nrel_grc_benchmark_supports",
+      "from": "source_nrel_grc_benchmark",
+      "to": "failure_mode_scuffing",
+      "relation": "supports",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_hss_scuffing_nrel_failure_analysis_sr5000_supports",
+      "from": "source_nrel_failure_analysis_sr5000",
+      "to": "failure_mode_scuffing",
+      "relation": "supports",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_hss_scuffing_internal_hypothesis_rules_supports",
+      "from": "source_internal_hypothesis_rules",
+      "to": "failure_mode_scuffing",
+      "relation": "supports",
+      "rule_id": "rule_hss_scuffing"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_fretting_corrosion_affects",
+      "from": "failure_mode_fretting_corrosion",
+      "to": "component_ims_st_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_scuffing_affects",
+      "from": "failure_mode_scuffing",
+      "to": "component_ims_st_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_polishing_wear_affects",
+      "from": "failure_mode_polishing_wear",
+      "to": "component_ims_st_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_polishing_wear",
+      "relation": "monitors",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_gmf_172_5_hz_energy_elevated_indicates",
+      "from": "metric_gmf_172_5_hz_energy_elevated",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "indicates",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_gmf_172_5_hz_energy_elevated_indicates",
+      "from": "metric_gmf_172_5_hz_energy_elevated",
+      "to": "failure_mode_scuffing",
+      "relation": "indicates",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_gmf_172_5_hz_energy_elevated_indicates",
+      "from": "metric_gmf_172_5_hz_energy_elevated",
+      "to": "failure_mode_polishing_wear",
+      "relation": "indicates",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_nrel_round_robin_supports",
+      "from": "source_nrel_round_robin",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "supports",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_nrel_grc_benchmark_supports",
+      "from": "source_nrel_grc_benchmark",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "supports",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_ims_gear_damage_internal_hypothesis_rules_supports",
+      "from": "source_internal_hypothesis_rules",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "supports",
+      "rule_id": "rule_ims_gear_damage"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_overheating_affects",
+      "from": "failure_mode_overheating",
+      "to": "component_hs_sh_downwind_bearings",
+      "relation": "affects",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_bearing_damage_affects",
+      "from": "failure_mode_bearing_damage",
+      "to": "component_hs_sh_downwind_bearings",
+      "relation": "affects",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_dents_affects",
+      "from": "failure_mode_dents",
+      "to": "component_hs_sh_downwind_bearings",
+      "relation": "affects",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_AN9_monitors",
+      "from": "sensor_an9",
+      "to": "failure_mode_overheating",
+      "relation": "monitors",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_AN9_monitors",
+      "from": "sensor_an9",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_AN9_monitors",
+      "from": "sensor_an9",
+      "to": "failure_mode_dents",
+      "relation": "monitors",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_BPFI_or_BPFO_peak_indicates",
+      "from": "metric_bpfi_or_bpfo_peak",
+      "to": "failure_mode_overheating",
+      "relation": "indicates",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_BPFI_or_BPFO_peak_indicates",
+      "from": "metric_bpfi_or_bpfo_peak",
+      "to": "failure_mode_bearing_damage",
+      "relation": "indicates",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_BPFI_or_BPFO_peak_indicates",
+      "from": "metric_bpfi_or_bpfo_peak",
+      "to": "failure_mode_dents",
+      "relation": "indicates",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_nrel_grc_benchmark_supports",
+      "from": "source_nrel_grc_benchmark",
+      "to": "failure_mode_overheating",
+      "relation": "supports",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_hs_downwind_bearing_nrel_failure_analysis_sr5000_supports",
+      "from": "source_nrel_failure_analysis_sr5000",
+      "to": "failure_mode_overheating",
+      "relation": "supports",
+      "rule_id": "rule_hs_downwind_bearing"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_assembly_damage_affects",
+      "from": "failure_mode_assembly_damage",
+      "to": "component_ims_sh_bearings",
+      "relation": "affects",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_dents_affects",
+      "from": "failure_mode_dents",
+      "to": "component_ims_sh_bearings",
+      "relation": "affects",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_bearing_damage_affects",
+      "from": "failure_mode_bearing_damage",
+      "to": "component_ims_sh_bearings",
+      "relation": "affects",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_assembly_damage",
+      "relation": "monitors",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_dents",
+      "relation": "monitors",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_BPFI_peak_indicates",
+      "from": "metric_bpfi_peak",
+      "to": "failure_mode_assembly_damage",
+      "relation": "indicates",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_BPFI_peak_indicates",
+      "from": "metric_bpfi_peak",
+      "to": "failure_mode_dents",
+      "relation": "indicates",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_BPFI_peak_indicates",
+      "from": "metric_bpfi_peak",
+      "to": "failure_mode_bearing_damage",
+      "relation": "indicates",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_ims_bearing_an6_nrel_round_robin_supports",
+      "from": "source_nrel_round_robin",
+      "to": "failure_mode_assembly_damage",
+      "relation": "supports",
+      "rule_id": "rule_ims_bearing_an6"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_scuffing_affects",
+      "from": "failure_mode_scuffing",
+      "to": "component_ring_gear_or_sun_pinion",
+      "relation": "affects",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_polishing_wear_affects",
+      "from": "failure_mode_polishing_wear",
+      "to": "component_ring_gear_or_sun_pinion",
+      "relation": "affects",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_fretting_corrosion_affects",
+      "from": "failure_mode_fretting_corrosion",
+      "to": "component_ring_gear_or_sun_pinion",
+      "relation": "affects",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_polishing_wear",
+      "relation": "monitors",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_polishing_wear",
+      "relation": "monitors",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_gmf_36_45_hz_or_harmonics_elevated_indicates",
+      "from": "metric_gmf_36_45_hz_or_harmonics_elevated",
+      "to": "failure_mode_scuffing",
+      "relation": "indicates",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_gmf_36_45_hz_or_harmonics_elevated_indicates",
+      "from": "metric_gmf_36_45_hz_or_harmonics_elevated",
+      "to": "failure_mode_polishing_wear",
+      "relation": "indicates",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_gmf_36_45_hz_or_harmonics_elevated_indicates",
+      "from": "metric_gmf_36_45_hz_or_harmonics_elevated",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "indicates",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_filtered_kurtosis_8_18khz_elevated_indicates",
+      "from": "metric_filtered_kurtosis_8_18khz_elevated",
+      "to": "failure_mode_scuffing",
+      "relation": "indicates",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_filtered_kurtosis_8_18khz_elevated_indicates",
+      "from": "metric_filtered_kurtosis_8_18khz_elevated",
+      "to": "failure_mode_polishing_wear",
+      "relation": "indicates",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_filtered_kurtosis_8_18khz_elevated_indicates",
+      "from": "metric_filtered_kurtosis_8_18khz_elevated",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "indicates",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_nrel_grc_benchmark_supports",
+      "from": "source_nrel_grc_benchmark",
+      "to": "failure_mode_scuffing",
+      "relation": "supports",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planetary_ring_sun_nrel_failure_analysis_sr5000_supports",
+      "from": "source_nrel_failure_analysis_sr5000",
+      "to": "failure_mode_scuffing",
+      "relation": "supports",
+      "rule_id": "rule_planetary_ring_sun"
+    },
+    {
+      "id": "edge_rule_planet_carrier_bearing_fretting_corrosion_affects",
+      "from": "failure_mode_fretting_corrosion",
+      "to": "component_planet_carrier_upwind_bearing",
+      "relation": "affects",
+      "rule_id": "rule_planet_carrier_bearing"
+    },
+    {
+      "id": "edge_rule_planet_carrier_bearing_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_planet_carrier_bearing"
+    },
+    {
+      "id": "edge_rule_planet_carrier_bearing_BPFI_peak_indicates",
+      "from": "metric_bpfi_peak",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "indicates",
+      "rule_id": "rule_planet_carrier_bearing"
+    },
+    {
+      "id": "edge_rule_planet_carrier_bearing_nrel_grc_benchmark_supports",
+      "from": "source_nrel_grc_benchmark",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "supports",
+      "rule_id": "rule_planet_carrier_bearing"
+    },
+    {
+      "id": "edge_rule_misalignment_AN5_monitors",
+      "from": "sensor_an5",
+      "to": "failure_mode_misalignment",
+      "relation": "monitors",
+      "rule_id": "rule_misalignment"
+    },
+    {
+      "id": "edge_rule_misalignment_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_misalignment",
+      "relation": "monitors",
+      "rule_id": "rule_misalignment"
+    },
+    {
+      "id": "edge_rule_misalignment_AN7_monitors",
+      "from": "sensor_an7",
+      "to": "failure_mode_misalignment",
+      "relation": "monitors",
+      "rule_id": "rule_misalignment"
+    },
+    {
+      "id": "edge_rule_misalignment_2x_shaft_order_elevated_indicates",
+      "from": "metric_2x_shaft_order_elevated",
+      "to": "failure_mode_misalignment",
+      "relation": "indicates",
+      "rule_id": "rule_misalignment"
+    },
+    {
+      "id": "edge_rule_misalignment_2x_gmf_prominent_indicates",
+      "from": "metric_2x_gmf_prominent",
+      "to": "failure_mode_misalignment",
+      "relation": "indicates",
+      "rule_id": "rule_misalignment"
+    },
+    {
+      "id": "edge_rule_misalignment_internal_hypothesis_rules_supports",
+      "from": "source_internal_hypothesis_rules",
+      "to": "failure_mode_misalignment",
+      "relation": "supports",
+      "rule_id": "rule_misalignment"
+    },
+    {
+      "id": "edge_rule_imbalance_AN5_monitors",
+      "from": "sensor_an5",
+      "to": "failure_mode_imbalance",
+      "relation": "monitors",
+      "rule_id": "rule_imbalance"
+    },
+    {
+      "id": "edge_rule_imbalance_AN6_monitors",
+      "from": "sensor_an6",
+      "to": "failure_mode_imbalance",
+      "relation": "monitors",
+      "rule_id": "rule_imbalance"
+    },
+    {
+      "id": "edge_rule_imbalance_AN7_monitors",
+      "from": "sensor_an7",
+      "to": "failure_mode_imbalance",
+      "relation": "monitors",
+      "rule_id": "rule_imbalance"
+    },
+    {
+      "id": "edge_rule_imbalance_1x_shaft_order_dominant_indicates",
+      "from": "metric_1x_shaft_order_dominant",
+      "to": "failure_mode_imbalance",
+      "relation": "indicates",
+      "rule_id": "rule_imbalance"
+    },
+    {
+      "id": "edge_rule_imbalance_internal_hypothesis_rules_supports",
+      "from": "source_internal_hypothesis_rules",
+      "to": "failure_mode_imbalance",
+      "relation": "supports",
+      "rule_id": "rule_imbalance"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_bearing_damage_affects",
+      "from": "failure_mode_bearing_damage",
+      "to": "component_gearbox",
+      "relation": "affects",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_gear_wear_affects",
+      "from": "failure_mode_gear_wear",
+      "to": "component_gearbox",
+      "relation": "affects",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_gear_wear",
+      "relation": "monitors",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_gear_wear",
+      "relation": "monitors",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_gear_wear",
+      "relation": "monitors",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_non_torque_loads_NREL_GRC_2012_supports",
+      "from": "source_nrel_grc_2012",
+      "to": "failure_mode_bearing_damage",
+      "relation": "supports",
+      "rule_id": "rule_non_torque_loads"
+    },
+    {
+      "id": "edge_rule_bearing_false_brinnelling_false_brinnelling_affects",
+      "from": "failure_mode_false_brinnelling",
+      "to": "component_bearing",
+      "relation": "affects",
+      "rule_id": "rule_bearing_false_brinnelling"
+    },
+    {
+      "id": "edge_rule_bearing_false_brinnelling_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_false_brinnelling",
+      "relation": "monitors",
+      "rule_id": "rule_bearing_false_brinnelling"
+    },
+    {
+      "id": "edge_rule_bearing_false_brinnelling_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_false_brinnelling",
+      "relation": "monitors",
+      "rule_id": "rule_bearing_false_brinnelling"
+    },
+    {
+      "id": "edge_rule_bearing_false_brinnelling_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_false_brinnelling",
+      "relation": "monitors",
+      "rule_id": "rule_bearing_false_brinnelling"
+    },
+    {
+      "id": "edge_rule_bearing_false_brinnelling_bearing_damage_analysis_2026_supports",
+      "from": "source_bearing_damage_analysis_2026",
+      "to": "failure_mode_false_brinnelling",
+      "relation": "supports",
+      "rule_id": "rule_bearing_false_brinnelling"
+    },
+    {
+      "id": "edge_rule_bearing_electrical_erosion_electrical_erosion_affects",
+      "from": "failure_mode_electrical_erosion",
+      "to": "component_bearing",
+      "relation": "affects",
+      "rule_id": "rule_bearing_electrical_erosion"
+    },
+    {
+      "id": "edge_rule_bearing_electrical_erosion_AN8_monitors",
+      "from": "sensor_an8",
+      "to": "failure_mode_electrical_erosion",
+      "relation": "monitors",
+      "rule_id": "rule_bearing_electrical_erosion"
+    },
+    {
+      "id": "edge_rule_bearing_electrical_erosion_AN9_monitors",
+      "from": "sensor_an9",
+      "to": "failure_mode_electrical_erosion",
+      "relation": "monitors",
+      "rule_id": "rule_bearing_electrical_erosion"
+    },
+    {
+      "id": "edge_rule_bearing_electrical_erosion_bearing_damage_analysis_2026_supports",
+      "from": "source_bearing_damage_analysis_2026",
+      "to": "failure_mode_electrical_erosion",
+      "relation": "supports",
+      "rule_id": "rule_bearing_electrical_erosion"
+    },
+    {
+      "id": "edge_rule_iso_zone_exceedance_bearing_damage_affects",
+      "from": "failure_mode_bearing_damage",
+      "to": "component_bearing_housing",
+      "relation": "affects",
+      "rule_id": "rule_iso_zone_exceedance"
+    },
+    {
+      "id": "edge_rule_iso_zone_exceedance_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_iso_zone_exceedance"
+    },
+    {
+      "id": "edge_rule_iso_zone_exceedance_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_iso_zone_exceedance"
+    },
+    {
+      "id": "edge_rule_iso_zone_exceedance_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_bearing_damage",
+      "relation": "monitors",
+      "rule_id": "rule_iso_zone_exceedance"
+    },
+    {
+      "id": "edge_rule_iso_zone_exceedance_ISO_20816_4_2018_supports",
+      "from": "source_iso_20816_4_2018",
+      "to": "failure_mode_bearing_damage",
+      "relation": "supports",
+      "rule_id": "rule_iso_zone_exceedance"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_scuffing_affects",
+      "from": "failure_mode_scuffing",
+      "to": "component_planetary_stage_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_fretting_corrosion_affects",
+      "from": "failure_mode_fretting_corrosion",
+      "to": "component_planetary_stage_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_polishing_wear_affects",
+      "from": "failure_mode_polishing_wear",
+      "to": "component_planetary_stage_gear_set",
+      "relation": "affects",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN3_monitors",
+      "from": "sensor_an3",
+      "to": "failure_mode_polishing_wear",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN4_monitors",
+      "from": "sensor_an4",
+      "to": "failure_mode_polishing_wear",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_scuffing",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_fretting_corrosion",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_AN10_monitors",
+      "from": "sensor_an10",
+      "to": "failure_mode_polishing_wear",
+      "relation": "monitors",
+      "rule_id": "rule_modulation_sidebands_gear"
+    },
+    {
+      "id": "edge_rule_modulation_sidebands_gear_toaz_vibration_analysis_supports",
+      "from": "source_toaz_vibration_analysis",
+      "to": "failure_mode_scuffing",
+      "relation": "supports",
+      "rule_id": "rule_modulation_sidebands_gear"
+    }
+  ]
+}

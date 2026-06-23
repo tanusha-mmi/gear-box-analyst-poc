@@ -96,3 +96,5 @@ class Hypothesis:
     rule_id: str = ""
     matched_conditions: list[str] = field(default_factory=list)
     source_ids: list[str] = field(default_factory=list)
+    reasoning_block: str = ""
+    source_citations: list[dict[str, Any]] = field(default_factory=list)

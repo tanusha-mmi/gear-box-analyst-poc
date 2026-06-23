@@ -1,0 +1,386 @@
+{
+  "version": "1.0",
+  "provenance": "Seeded from hypothesis_rules.json; line numbers added by knowledge compile",
+  "chains": {
+    "rule_hss_scuffing": {
+      "summary": "If gmf_660_hz_harmonics_elevated; SER on AN7, conclude scuffing on hs st gear set (rule `rule_hss_scuffing`). SER > 3.0 and multiple GMF harmonics favor scuffing over polishing",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN7 using analyses: gear_mesh_frequency, sideband_analysis."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: gmf_660_hz_harmonics_elevated; SER."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank scuffing on hs st gear set at confidence `high`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        },
+        {
+          "source_id": "nrel_failure_analysis_sr5000",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        },
+        {
+          "source_id": "internal_hypothesis_rules",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_ims_gear_damage": {
+      "summary": "If gmf_172_5_hz_energy_elevated on AN6, conclude fretting corrosion, scuffing, polishing wear on ims st gear set (rule `rule_ims_gear_damage`). NREL round robin: ISGM damage signatures weak in vibration; trend and baseline critical",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN6 using analyses: fft, band_energy, trend_analysis."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: gmf_172_5_hz_energy_elevated."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank fretting corrosion, scuffing, polishing wear on ims st gear set at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_round_robin",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        },
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        },
+        {
+          "source_id": "internal_hypothesis_rules",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_hs_downwind_bearing": {
+      "summary": "If BPFI_or_BPFO_peak on AN9, conclude overheating, bearing damage, dents on hs sh downwind bearings (rule `rule_hs_downwind_bearing`).",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN9 using analyses: envelope_analysis, bearing_frequencies."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: BPFI_or_BPFO_peak."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank overheating, bearing damage, dents on hs sh downwind bearings at confidence `high`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        },
+        {
+          "source_id": "nrel_failure_analysis_sr5000",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_ims_bearing_an6": {
+      "summary": "If BPFI_peak on AN6, conclude assembly damage, dents, bearing damage on ims sh bearings (rule `rule_ims_bearing_an6`).",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN6 using analyses: envelope_analysis, bearing_frequencies."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: BPFI_peak."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank assembly damage, dents, bearing damage on ims sh bearings at confidence `high`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_round_robin",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_planetary_ring_sun": {
+      "summary": "If gmf_36_45_hz_or_harmonics_elevated; filtered_kurtosis_8_18khz_elevated on AN3, AN4, conclude scuffing, polishing wear, fretting corrosion on ring gear or sun pinion (rule `rule_planetary_ring_sun`).",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN3, AN4 using analyses: fft, envelope_analysis, kurtosis."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: gmf_36_45_hz_or_harmonics_elevated; filtered_kurtosis_8_18khz_elevated."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank scuffing, polishing wear, fretting corrosion on ring gear or sun pinion at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        },
+        {
+          "source_id": "nrel_failure_analysis_sr5000",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_planet_carrier_bearing": {
+      "summary": "If BPFI_peak on AN10, conclude fretting corrosion on planet carrier upwind bearing (rule `rule_planet_carrier_bearing`).",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN10 using analyses: envelope_analysis, bearing_frequencies."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: BPFI_peak."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank fretting corrosion on planet carrier upwind bearing at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_misalignment": {
+      "summary": "If 2x_shaft_order_elevated; 2x_gmf_prominent on AN5, AN6, AN7, conclude misalignment on gearbox (rule `rule_misalignment`).",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN5, AN6, AN7 using analyses: shaft_frequency, gear_mesh_frequency."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: 2x_shaft_order_elevated; 2x_gmf_prominent."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank misalignment on gearbox at confidence `low`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "internal_hypothesis_rules",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_imbalance": {
+      "summary": "If 1x_shaft_order_dominant on AN5, AN6, AN7, conclude imbalance on gearbox (rule `rule_imbalance`).",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN5, AN6, AN7 using analyses: shaft_frequency."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: 1x_shaft_order_dominant."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank imbalance on gearbox at confidence `low`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "internal_hypothesis_rules",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_non_torque_loads": {
+      "summary": "If configured evidence pattern on AN3, AN4, AN10, conclude bearing damage, gear wear on gearbox (rule `rule_non_torque_loads`). Non-torque loads such as shaft bending and thrust can cause bearing damage and gear wear",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN3, AN4, AN10 using analyses: envelope_analysis, sideband_analysis."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: configured evidence pattern."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank bearing damage, gear wear on gearbox at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "NREL_GRC_2012",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_bearing_false_brinnelling": {
+      "summary": "If configured evidence pattern on AN3, AN4, AN10, conclude false brinnelling on bearing (rule `rule_bearing_false_brinnelling`). Detects false\u2011brinelling using low\u2011frequency vibration signatures on the three primary bearing sensors.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN3, AN4, AN10 using analyses: vibration."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: configured evidence pattern."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank false brinnelling on bearing at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "bearing_damage_analysis_2026",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_bearing_electrical_erosion": {
+      "summary": "If configured evidence pattern on AN8, AN9, conclude electrical erosion on bearing (rule `rule_bearing_electrical_erosion`). Targets current\u2011leakage induced bearing damage observable in envelope analysis of high\u2011speed bearing sensors.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN8, AN9 using analyses: envelope."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: configured evidence pattern."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank electrical erosion on bearing at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "bearing_damage_analysis_2026",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_iso_zone_exceedance": {
+      "summary": "If configured evidence pattern on AN3, AN4, AN10, conclude bearing damage on bearing housing (rule `rule_iso_zone_exceedance`). Based on the evaluation zone boundaries given in Annex\u202fA (Table\u202fA.1) of ISO\u202f20816\u20114:2018.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN3, AN4, AN10 using analyses: rms."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: configured evidence pattern."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank bearing damage on bearing housing at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "ISO_20816_4_2018",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    },
+    "rule_modulation_sidebands_gear": {
+      "summary": "If configured evidence pattern on AN3, AN4, AN10, conclude scuffing, fretting corrosion, polishing wear on planetary stage gear set (rule `rule_modulation_sidebands_gear`). Based on description of modulation in gearboxes where gear mesh frequency is modulated by rotor speed, producing sidebands.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Collect vibration evidence from AN3, AN4, AN10 using analyses: sideband_analysis."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Verify rule conditions: configured evidence pattern."
+        },
+        {
+          "kind": "inference",
+          "text": "When required conditions match, rank scuffing, fretting corrosion, polishing wear on planetary stage gear set at confidence `medium`."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "toaz_vibration_analysis",
+          "document": null,
+          "line_start": null,
+          "line_end": null,
+          "excerpt": null
+        }
+      ]
+    }
+  }
+}

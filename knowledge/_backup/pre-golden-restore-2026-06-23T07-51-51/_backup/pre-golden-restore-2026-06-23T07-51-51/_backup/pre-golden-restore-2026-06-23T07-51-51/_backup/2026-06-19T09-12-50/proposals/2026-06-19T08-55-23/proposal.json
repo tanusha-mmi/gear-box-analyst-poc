@@ -1,0 +1,20 @@
+{
+  "proposal_id": "2026-06-19T08-55-23",
+  "created_at": "2026-06-19T08:55:23.346207+00:00",
+  "source_documents": [
+    {
+      "name": "Vibration Condition Monitoring Benchmarking Datasets.pdf",
+      "content_hash": "187b2acdeb0dfabc",
+      "dry_run": true
+    },
+    {
+      "name": "wind-capabilites-technology-innovation.pdf",
+      "content_hash": "8160a1899b326ade",
+      "dry_run": true
+    }
+  ],
+  "patches": [],
+  "errors": [
+    "Dry run \u2014 no LLM extraction performed"
+  ]
+}

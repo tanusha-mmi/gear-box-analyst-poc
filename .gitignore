@@ -5,6 +5,9 @@ data/
 
 # Agent investigation cases
 
+# Local knowledge restore backups (golden kit keeps canonical copy)
+knowledge_backups/
+
 # Python
 __pycache__/
 *.py[cod]

@@ -4,23 +4,26 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 from pathlib import Path
 
 from src.gearbox_analyst.domain.constants import PROJECT_ROOT, SENSOR_IDS
 from src.gearbox_analyst.domain.models import EvidenceStatus
 from src.gearbox_analyst.capabilities.screening.screening import ScreeningResult
-
-BASE_DIAGRAM = (
-    PROJECT_ROOT / "docs" / "assets" / "nrel_grc_sensors" / "figure_05_sensor_locations_page6.png"
+from src.gearbox_analyst.capabilities.reports.sensor_grey_regions import (
+    TAG_DIAGRAM,
+    fill_grey_pixels,
+    load_sensor_pixel_map,
 )
+
+logger = logging.getLogger(__name__)
+
+BASE_DIAGRAM = TAG_DIAGRAM
 LAYOUT_PATH = BASE_DIAGRAM.parent / "sensor_annotation_layout.json"
+LAYOUT_SIZE_TOLERANCE_PX = 2
 
 ALERT_FILL = (255, 235, 59, 140)  # yellow
-ALERT_LABEL = (255, 235, 59, 255)
 ALARM_FILL = (244, 67, 54, 140)  # red
-ALARM_LABEL = (244, 67, 54, 255)
-ALARM_TEXT = (255, 255, 255, 255)
-NORMAL_TEXT = (0, 0, 0, 255)
 
 
 def _load_layout() -> dict:
@@ -29,25 +32,12 @@ def _load_layout() -> dict:
     return json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
 
 
-def _scale_box(
-    box: list[int],
-    ref_w: int,
-    ref_h: int,
-    width: int,
-    height: int,
-) -> tuple[int, int, int, int]:
-    x, y, w, h = box
-    sx = width / ref_w
-    sy = height / ref_h
-    return (int(x * sx), int(y * sy), int((x + w) * sx), int((y + h) * sy))
-
-
-def _status_style(status: EvidenceStatus) -> tuple[tuple[int, int, int, int] | None, tuple[int, int, int, int], tuple[int, int, int, int]]:
+def _status_fill(status: EvidenceStatus) -> tuple[int, int, int, int] | None:
     if status == EvidenceStatus.ALARM:
-        return ALARM_FILL, ALARM_LABEL, ALARM_TEXT
+        return ALARM_FILL
     if status == EvidenceStatus.ALERT:
-        return ALERT_FILL, ALERT_LABEL, NORMAL_TEXT
-    return None, (0, 0, 0, 0), NORMAL_TEXT
+        return ALERT_FILL
+    return None
 
 
 def format_sensor_label(sensor_id: str, status: EvidenceStatus) -> str:
@@ -129,7 +119,7 @@ def render_sensor_map_section(sensor_map_path: Path | None) -> list[str]:
         "",
         embed_png_in_markdown(sensor_map_path),
         "",
-        "_Healthy/normal sensors: black labels, no region highlight._",
+        "_Healthy/normal sensors: grey regions unchanged; alert = yellow, alarm = red._",
         "",
     ]
 
@@ -141,12 +131,13 @@ def generate_annotated_sensor_diagram(
     base_image: Path | None = None,
 ) -> Path | None:
     """
-    Draw alert (yellow) and alarm (red) overlays on the NREL Figure 5 diagram.
+    Color grey sensor-mount regions on the tagged Figure 5 diagram.
 
-    Healthy sensors keep default diagram appearance (no region fill).
+    Alert sensors: yellow fill in grey region only. Alarm sensors: red fill.
+    Healthy sensors keep the default grey markup.
     """
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image
     except ImportError:
         return None
 
@@ -156,51 +147,37 @@ def generate_annotated_sensor_diagram(
 
     layout = _load_layout()
     ref_w, ref_h = layout["reference_size"]
-    sensors_layout = layout["sensors"]
-    photo_regions = layout.get("photo_regions", {})
 
     image = Image.open(base).convert("RGBA")
     width, height = image.size
-    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
+    if abs(width - ref_w) > LAYOUT_SIZE_TOLERANCE_PX or abs(height - ref_h) > LAYOUT_SIZE_TOLERANCE_PX:
+        logger.warning(
+            "Sensor layout reference_size [%s, %s] does not match base image %sx%s; "
+            "skipping annotated sensor map.",
+            ref_w,
+            ref_h,
+            width,
+            height,
+        )
+        return None
 
     try:
-        font = ImageFont.truetype("arial.ttf", 18)
-    except OSError:
-        try:
-            font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 18)
-        except OSError:
-            font = ImageFont.load_default()
+        pixel_map = load_sensor_pixel_map()
+    except (FileNotFoundError, RuntimeError, ValueError) as exc:
+        logger.warning("Could not load grey sensor regions: %s", exc)
+        return None
 
     for sensor_id in SENSOR_IDS:
         row = screening.sensors.get(sensor_id)
         if not row:
             continue
-        region_fill, label_fill, text_color = _status_style(row.status)
-        if region_fill is None:
+        fill = _status_fill(row.status)
+        if fill is None:
             continue
+        pixels = pixel_map.get(sensor_id, [])
+        if pixels:
+            fill_grey_pixels(image, pixels, fill)
 
-        sensor_cfg = sensors_layout.get(sensor_id, {})
-        if "region" in sensor_cfg:
-            box = _scale_box(sensor_cfg["region"], ref_w, ref_h, width, height)
-            draw.rectangle(box, fill=region_fill)
-        if sensor_id in photo_regions:
-            box = _scale_box(photo_regions[sensor_id], ref_w, ref_h, width, height)
-            draw.rectangle(box, fill=region_fill)
-
-        if "label" in sensor_cfg:
-            lx0, ly0, lx1, ly1 = _scale_box(
-                sensor_cfg["label"], ref_w, ref_h, width, height
-            )
-            draw.rectangle((lx0, ly0, lx1, ly1), fill=label_fill)
-            text = sensor_id
-            bbox = draw.textbbox((0, 0), text, font=font)
-            tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-            tx = lx0 + max(0, (lx1 - lx0 - tw) // 2)
-            ty = ly0 + max(0, (ly1 - ly0 - th) // 2)
-            draw.text((tx, ty), text, fill=text_color, font=font)
-
-    composed = Image.alpha_composite(image, overlay)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    composed.convert("RGB").save(output_path, format="PNG")
+    image.convert("RGB").save(output_path, format="PNG")
     return output_path

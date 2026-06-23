@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "provenance": "Empty \u2014 to be populated by knowledge compile from research sources",
+  "confidence_levels": [
+    "low",
+    "medium",
+    "high",
+    "verified"
+  ],
+  "evidence_weights": {
+    "single_sensor_elevated": 0.3,
+    "multi_sensor_agreement": 0.6,
+    "physics_frequency_match": 0.5,
+    "baseline_exceeded": 0.4,
+    "teardown_correlation": 0.2,
+    "envelope_bearing_peak": 0.7,
+    "ser_above_threshold": 0.8
+  },
+  "stage_sensor_agreement": {
+    "planetary_stage": {
+      "minimum_sensors": 2,
+      "sensors": [
+        "AN3",
+        "AN4",
+        "AN10"
+      ]
+    },
+    "intermediate_stage": {
+      "minimum_sensors": 1,
+      "sensors": [
+        "AN6"
+      ]
+    },
+    "high_speed_stage": {
+      "minimum_sensors": 2,
+      "sensors": [
+        "AN7",
+        "AN8",
+        "AN9"
+      ]
+    },
+    "low_speed_shaft": {
+      "minimum_sensors": 1,
+      "sensors": [
+        "AN5"
+      ]
+    }
+  },
+  "hypothesis_rules": [],
+  "disambiguation_matrix": {}
+}

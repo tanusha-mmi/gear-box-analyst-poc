@@ -28,8 +28,12 @@ Loads `.env` automatically (API keys, trace flags).
 | `OLLAMA_API_KEY` | LLM planner, narrator, knowledge compile (Ollama Cloud) |
 | `OLLAMA_BASE_URL` | `https://ollama.com/v1` (cloud) or `http://localhost:11434/v1` (local) |
 | `ANALYST_LLM_MODEL` | Cloud default `gpt-oss:20b`; local Ollama default `llama3.3` |
+| `ANALYST_LLM_PROVIDER` | Force `ollama` \| `groq` \| `openai` when multiple keys exist |
+| `GROQ_API_KEY` / `OPENAI_API_KEY` | Optional LLM fallbacks |
 | `ANALYST_FORCE_LLM=1` | Bypass planner gate for `--planner llm` (dev only) |
 | `ANALYST_TRACE=1` | JSON tool-call logs on stderr (or use `--trace`) |
+| `KNOWLEDGE_COMPILE_MAX_DOC_CHARS` | Cap document text sent to compile LLM |
+| `KNOWLEDGE_COMPILE_CHUNK_CHARS` | Chunk size for `--full-document` PDF compile |
 
 ---
 
@@ -173,6 +177,8 @@ py -m src.gearbox_analyst knowledge compile
 |------|----------------|
 | `--dry-run` | List inbox files without calling LLM |
 | `--limit N` | Process only first N files (debug only; omit to process all) |
+| `--bootstrap-graph` | LLM-generate `knowledge_graph.json` + `reasoning.json` from inbox (from scratch if empty) |
+| `--full-document` | Extract all PDF pages and compile via chunked LLM passes (no truncation) |
 
 On success per file, moves it from `inbox/` → `staged/{proposal_id}/`.
 
@@ -194,8 +200,9 @@ py -m src.gearbox_analyst knowledge publish --proposal 2026-06-11T17-58-20
 |------|----------------|
 | `--proposal ID` | Proposal folder name under `knowledge/proposals/` (required) |
 | `--skip-eval` | Skip benchmark eval regression gate (dev only) |
+| `--skip-tests` | Skip pytest gate (dev only; incomplete knowledge) |
 
-**Runs:** consistency validate → `pytest` → eval gate (unless skipped). On success: snapshots old `active/` to `versions/`, bumps manifest, moves staged sources to `docs/research/integrated/`. On failure: rolls back `active/`.
+**Runs:** consistency validate → `pytest` (unless skipped) → eval gate (unless skipped). On success: snapshots old `active/` to `versions/`, bumps manifest, moves staged sources to `docs/research/integrated/`. On failure: rolls back `active/`.
 
 ---
 
@@ -213,6 +220,42 @@ py -m src.gearbox_analyst knowledge rollback --version v1
 | `--skip-eval` | Skip eval gate on rollback |
 
 Snapshots current `active/` before restoring. All version folders are kept on disk.
+
+---
+
+### `knowledge reset-for-compile`
+
+Backup `knowledge/` and reset all compile-target JSON (14 files; `baselines.json` preserved). Use before a from-scratch compile.
+
+```bash
+py -m src.gearbox_analyst knowledge reset-for-compile --dry-run
+py -m src.gearbox_analyst knowledge reset-for-compile --yes
+```
+
+| Flag | What it does |
+|------|----------------|
+| `--dry-run` | Preview what would be reset |
+| `--yes` | Confirm reset (required unless `--dry-run`) |
+
+Typical next step: `knowledge compile --bootstrap-graph --full-document`
+
+---
+
+### `knowledge golden`
+
+Frozen golden kits — export, verify, or restore exact knowledge snapshots (`golden_knowledge/v5/`).
+
+```bash
+py -m src.gearbox_analyst knowledge golden export
+py -m src.gearbox_analyst knowledge golden verify
+py -m src.gearbox_analyst knowledge golden restore --yes
+```
+
+| Subcommand | Flags | What it does |
+|------------|-------|----------------|
+| `export` | `--version v5` (default) | Freeze `knowledge/versions/v5/` + manifest + checksums into `golden_knowledge/v5/` |
+| `verify` | `--version v5` | Check PDFs, vibration data, sensor assets, and golden checksums |
+| `restore` | `--yes`, `--verify-only`, `--skip-eval` | Rebuild `knowledge/` from golden kit (backs up existing first) |
 
 ---
 
@@ -282,7 +325,7 @@ py -m src dev <subcommand>
 
 | Command | What it does |
 |---------|----------------|
-| `py -m pytest tests/ -v` | Golden investigations (D1, D2, H1) + knowledge compile unit tests |
+| `py -m pytest tests/ -v` | Golden investigations, knowledge compile, golden kit, sensor diagram, reasoning schema |
 | `py knowledge/_validate_consistency.py` | Validate JSON consistency in `knowledge/active/` |
 | `py knowledge/_validate_consistency.py knowledge/versions/v1` | Validate a specific version snapshot |
 
@@ -350,11 +393,14 @@ py -m src.gearbox_analyst investigate data/Damaged/D1.mat --planner llm
 | `docs/research/staged/` | Compiled sources awaiting `knowledge publish` |
 | `docs/research/integrated/` | Published sources (in `knowledge/active/`) |
 | `docs/research/*.md` | Published research corpus (RAG for `--narrate --rag`) |
+| `golden_knowledge/v5/` | Frozen knowledge kit (export/restore) |
+| `docs/assets/nrel_grc_sensors/` | Sensor diagram assets for report maps |
 
 ---
 
 ## Related docs
 
+- [END_TO_END_GUIDE.md](END_TO_END_GUIDE.md) — visual walkthrough with diagrams
 - [AGENTIC.md](architecture/AGENTIC.md) — architecture overview
 - [KNOWLEDGE_VERSIONING.md](architecture/KNOWLEDGE_VERSIONING.md) — knowledge workflow detail
 - [docs/research/README.md](research/README.md) — how to author inbox markdown

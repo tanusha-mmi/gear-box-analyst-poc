@@ -24,7 +24,14 @@ def describe_evidence_measurement(item: EvidenceItem) -> str:
     return "; ".join(parts)
 
 
-def format_source_citation(knowledge: KnowledgeStore, source_id: str) -> str:
+def format_source_citation(
+    knowledge: KnowledgeStore,
+    source_id: str,
+    *,
+    line_start: int | None = None,
+    line_end: int | None = None,
+    excerpt: str | None = None,
+) -> str:
     try:
         source = knowledge.get_source(source_id)
     except KeyError:
@@ -37,7 +44,25 @@ def format_source_citation(knowledge: KnowledgeStore, source_id: str) -> str:
         label += f" (`{report_id}`)"
     if year:
         label += f" ({year})"
-    return f"{label} — citation `{source_id}`"
+    label += f" — citation `{source_id}`"
+
+    from src.gearbox_analyst.capabilities.knowledge_compile.line_numbered_text import (
+        format_line_ref,
+    )
+
+    line_part = format_line_ref(line_start, line_end)
+    if line_part:
+        label += f", {line_part}"
+    if excerpt:
+        label += f' — "{excerpt[:200]}"'
+    return label
+
+
+def reasoning_block_lines(hyp: Hypothesis) -> list[str]:
+    """Format the hypothesis conclusion reasoning block for reports."""
+    if not hyp.reasoning_block:
+        return []
+    return [hyp.reasoning_block]
 
 
 def evaluation_proof_lines(
@@ -64,7 +89,14 @@ def evaluation_proof_lines(
             detail = describe_evidence_measurement(evidence_by_id[eid])
             lines.append(f"  - {eid}: {detail}")
 
-    if hyp.source_ids:
+    if hyp.source_citations and not hyp.reasoning_block:
+        lines.append("- **Source lines (document provenance):**")
+        for citation in hyp.source_citations:
+            sid = citation.get("source_id", "")
+            lines.append(
+                f"  - {format_source_citation(knowledge, sid, line_start=citation.get('line_start'), line_end=citation.get('line_end'), excerpt=citation.get('excerpt'))}"
+            )
+    elif hyp.source_ids and not hyp.reasoning_block:
         lines.append("- **Knowledge sources (why this rule applies):**")
         for source_id in hyp.source_ids:
             lines.append(f"  - {format_source_citation(knowledge, source_id)}")

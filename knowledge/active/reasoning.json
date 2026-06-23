@@ -1,0 +1,212 @@
+{
+  "version": "1.0",
+  "provenance": "Seeded from hypothesis_rules.json; line numbers added by knowledge compile",
+  "chains": {
+    "rule_hss_scuffing": {
+      "summary": "The damaged gearbox exhibited scuffing on the high\u2011speed stage gear set, matching the hypothesis rule for HS\u2011ST gear scuffing.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Table\u202f5 lists damage #1 as \"HS\u2011ST gear set Scuffing\"."
+        },
+        {
+          "kind": "inference",
+          "text": "Therefore the condition aligns with rule_hss_scuffing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 302,
+          "line_end": 304,
+          "excerpt": "Damage # Component Mode\\n1 HS\u2011ST gear set Scuffing"
+        }
+      ]
+    },
+    "rule_ims_gear_damage": {
+      "summary": "The IMS\u2011ST gear set showed multiple damage mechanisms (fretting corrosion, scuffing, polishing wear) as recorded in Table\u202f5, supporting the rule for IMS gear damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Table\u202f5 damage #3 lists \"IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\"."
+        },
+        {
+          "kind": "inference",
+          "text": "These failure modes map to the rule's listed failure_mode array."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 305,
+          "line_end": 306,
+          "excerpt": "3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear"
+        }
+      ]
+    },
+    "rule_hs_downwind_bearing": {
+      "summary": "Overheating was observed on the high\u2011speed shaft downwind bearings, matching the rule for HS\u2011SH downwind bearing overheating.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Table\u202f5 damage #2 records \"HS\u2011SH downwind bearings Overheating\"."
+        },
+        {
+          "kind": "inference",
+          "text": "This directly satisfies rule_hs_downwind_bearing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 304,
+          "line_end": 305,
+          "excerpt": "2 HS\u2011SH downwind bearings Overheating"
+        }
+      ]
+    },
+    "rule_ims_bearing_an6": {
+      "summary": "Damage to IMS\u2011SH upwind and downwind bearings (assembly damage, dents, scuffing) is documented, supporting the rule that sensor AN6 (mounted on IMS\u2011SH) can detect bearing damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Table\u202f5 damage #4 and #5 describe IMS\u2011SH upwind bearing and downwind bearings with assembly damage, scuffing, dents."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Sensor AN6 is located on IMS\u2011SH (radial) per Table\u202f3."
+        },
+        {
+          "kind": "inference",
+          "text": "Thus AN6 can capture the bearing damage indicated by rule_ims_bearing_an6."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 306,
+          "line_end": 308,
+          "excerpt": "4 IMS\u2011SH upwind bearing Assembly damage, scuffing, dents\\n5 IMS\u2011SH downwind bearings Assembly damage, dents"
+        }
+      ]
+    },
+    "rule_planetary_ring_sun": {
+      "summary": "Scuffing, polishing wear, and fretting corrosion were observed on the annulus/ring gear and sun pinion, aligning with the rule for planetary ring/sun damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Table\u202f5 damage #6 lists \"Annulus/ring gear, or sun pinion Scuffing and polishing, fretting corrosion\"."
+        },
+        {
+          "kind": "inference",
+          "text": "These failure modes correspond to the rule's failure_mode list."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 307,
+          "line_end": 309,
+          "excerpt": "6 Annulus/ring gear, or sun pinion Scuffing and polishing, fretting corrosion"
+        }
+      ]
+    },
+    "rule_planet_carrier_bearing": {
+      "summary": "Fretting corrosion was detected on the planet carrier upwind bearing, matching the rule for planetary carrier bearing damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Table\u202f5 damage #7 records \"Planet carrier upwind bearing Fretting corrosion\"."
+        },
+        {
+          "kind": "inference",
+          "text": "This satisfies rule_planet_carrier_bearing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 308,
+          "line_end": 310,
+          "excerpt": "7 Planet carrier upwind bearing Fretting corrosion"
+        }
+      ]
+    },
+    "rule_misalignment": {
+      "summary": "The source document does not explicitly mention misalignment; therefore no direct citation is available for this rule.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No statement of misalignment is found in the provided text."
+        }
+      ],
+      "source_citations": []
+    },
+    "rule_imbalance": {
+      "summary": "The source document does not explicitly mention imbalance; no citation can be provided.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No imbalance description appears in the text."
+        }
+      ],
+      "source_citations": []
+    },
+    "rule_non_torque_loads": {
+      "summary": "The document does not contain explicit evidence of non\u2011torque loads causing bearing or gear damage; no citation is available.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No mention of non\u2011torque load damage."
+        }
+      ],
+      "source_citations": []
+    },
+    "rule_bearing_false_brinnelling": {
+      "summary": "False brinelling is not referenced in the source; no citation can be supplied.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No false brinelling description found."
+        }
+      ],
+      "source_citations": []
+    },
+    "rule_bearing_electrical_erosion": {
+      "summary": "Electrical erosion is not discussed in the source document; no citation is available.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No electrical erosion mention."
+        }
+      ],
+      "source_citations": []
+    },
+    "rule_iso_zone_exceedance": {
+      "summary": "The source does not provide ISO zone exceedance information; no citation can be given.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No ISO zone exceedance data present."
+        }
+      ],
+      "source_citations": []
+    },
+    "rule_modulation_sidebands_gear": {
+      "summary": "Modulation sideband evidence is not explicitly presented in the document; no citation is available.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "No sideband analysis results described."
+        }
+      ],
+      "source_citations": []
+    }
+  }
+}

@@ -73,6 +73,11 @@ def evaluate_hypotheses(
                 source_ids=source_ids,
             )
             enrich_hypothesis(hypothesis, knowledge, rule_id=evaluation.rule_id)
+            from src.gearbox_analyst.capabilities.reasoning.reasoning_builder import (
+                attach_reasoning_to_hypothesis,
+            )
+
+            attach_reasoning_to_hypothesis(hypothesis, knowledge, evidence)
             hypotheses.append(hypothesis)
 
     hypotheses.sort(key=lambda item: item.score, reverse=True)

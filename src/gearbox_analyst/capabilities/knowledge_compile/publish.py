@@ -101,6 +101,7 @@ def run_publish(
     proposal_id: str,
     *,
     skip_eval: bool = False,
+    skip_tests: bool = False,
 ) -> PublishResult:
     messages: list[str] = []
     manifest = KnowledgeManifest.load()
@@ -151,15 +152,18 @@ def run_publish(
         )
     messages.append("Validation passed")
 
-    tests_ok, test_out = _run_pytest()
-    if not tests_ok:
-        copy_version_to_active(current_version)
-        return PublishResult(
-            False,
-            None,
-            ["pytest failed — rolled back active/", test_out[-2000:]],
-        )
-    messages.append("pytest passed")
+    if not skip_tests:
+        tests_ok, test_out = _run_pytest()
+        if not tests_ok:
+            copy_version_to_active(current_version)
+            return PublishResult(
+                False,
+                None,
+                ["pytest failed — rolled back active/", test_out[-2000:]],
+            )
+        messages.append("pytest passed")
+    else:
+        messages.append("pytest skipped")
 
     if not skip_eval:
         eval_ok, rate, eval_msg = _run_eval_gate(manifest)

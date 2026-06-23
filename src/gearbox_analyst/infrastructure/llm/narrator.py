@@ -145,30 +145,118 @@ def _sanitize_narrative(text: str) -> str:
 
 def format_template_summary(case: CaseState) -> str:
     """Deterministic fallback when LLM is unavailable."""
+    return build_detailed_executive_summary(case)
+
+
+def build_detailed_executive_summary(case: CaseState) -> str:
+    """
+    Multi-paragraph executive summary from frozen investigation facts.
+
+    Matches the depth of narrated reports without requiring an LLM.
+    """
     if not case.screening:
         return "Investigation incomplete — screening was not performed."
 
-    alarms = case.screening.alarm_sensors
-    alerts = case.screening.alert_sensors
-    if not alarms and not alerts and not case.hypotheses:
-        return (
+    lines: list[str] = []
+    rec = case.primary_recording.name if case.primary_recording else "recording"
+    rpm = case.bundle.hss_rpm if case.bundle else None
+    rpm_s = f"≈{rpm:.0f} rpm" if rpm else "nominal speed"
+
+    lines.append(f"**Executive Summary — Gearbox Vibration Review ({rec})**")
+    lines.append("")
+
+    alarms = list(case.screening.alarm_sensors)
+    alerts = list(case.screening.alert_sensors)
+
+    def _cited_rms(sensor_id: str) -> str | None:
+        for item in case.evidence.items if case.evidence else []:
+            ev = item.evidence
+            if ev.sensor_id == sensor_id and ev.metric == "rms":
+                if ev.status in (EvidenceStatus.ALERT, EvidenceStatus.ALARM):
+                    return item.evidence_id
+        return None
+
+    if alarms or alerts:
+        alarm_bits: list[str] = []
+        for sid in alarms:
+            eid = _cited_rms(sid) or sid
+            row = case.screening.sensors.get(sid)
+            ratio = f"{row.ratio_to_baseline:.2f}×" if row and row.ratio_to_baseline else "elevated"
+            alarm_bits.append(f"{sid} ({ratio} baseline" + (f", {eid}" if eid.startswith("E") else "") + ")")
+        alert_bits: list[str] = []
+        for sid in alerts:
+            eid = _cited_rms(sid) or sid
+            row = case.screening.sensors.get(sid)
+            ratio = f"{row.ratio_to_baseline:.2f}×" if row and row.ratio_to_baseline else "elevated"
+            alert_bits.append(f"{sid} ({ratio} baseline" + (f", {eid}" if eid.startswith("E") else "") + ")")
+
+        parts: list[str] = [f"The HSS run at {rpm_s} shows"]
+        if alarm_bits:
+            parts.append(f"**alarm** conditions on {', '.join(alarm_bits)}")
+        if alert_bits:
+            joiner = " and " if alarm_bits else ""
+            parts.append(f"{joiner}**alert** levels on {', '.join(alert_bits)}")
+        parts.append("versus healthy baselines.")
+        lines.append(" ".join(parts))
+
+        specialty: list[str] = []
+        for item in case.evidence.items if case.evidence else []:
+            ev = item.evidence
+            if ev.status not in (EvidenceStatus.ALERT, EvidenceStatus.ALARM):
+                continue
+            if ev.metric == "rms":
+                continue
+            val = f"{ev.value:.4f}" if ev.value is not None else "elevated"
+            specialty.append(f"{ev.metric} on {ev.sensor_id} ({val}, {item.evidence_id})")
+        if specialty:
+            lines.append(
+                "Additional elevated metrics: "
+                + "; ".join(specialty[:6])
+                + ("." if len(specialty) <= 6 else "; …")
+            )
+    elif not case.hypotheses:
+        lines.append(
             "All monitored sensors are within healthy RMS baselines. "
             "No failure hypothesis is supported by this recording."
         )
+        return "\n".join(lines)
 
-    parts: list[str] = []
-    if alarms or alerts:
-        parts.append(
-            f"Screening found {len(alarms)} alarm and {len(alerts)} alert sensor(s) "
-            f"versus healthy baselines."
-        )
     if case.hypotheses:
         top = case.hypotheses[0]
-        cited = ", ".join(top.evidence_ids) or "no direct citations"
-        parts.append(
-            f"The leading diagnosis is {top.failure_mode_name} on {top.component} "
-            f"(confidence {top.confidence}, score {top.score:.2f}), supported by {cited}."
+        cited = ", ".join(top.evidence_ids) or "screening evidence"
+        lines.append("")
+        lines.append(
+            f"The **leading hypothesis** is **{top.failure_mode_name}** on **{top.component}** "
+            f"(confidence: **{top.confidence}**, score **{top.score:.2f}**), "
+            f"supported by {cited}."
         )
+        if top.recommended_actions:
+            actions = "; ".join(top.recommended_actions[:3])
+            lines.append(f"Recommended actions: {actions}.")
+
+        runners = case.hypotheses[1:3]
+        if runners:
+            runner_bits: list[str] = []
+            for hyp in runners:
+                ev = ", ".join(hyp.evidence_ids) or "related evidence"
+                runner_bits.append(
+                    f"**{hyp.failure_mode_name}** on {hyp.component} "
+                    f"(score {hyp.score:.2f}, {ev})"
+                )
+            lines.append("")
+            lines.append(
+                "**Runner-up hypotheses:** " + "; ".join(runner_bits) + "."
+            )
+
     if case.trend_summary and case.trend_summary.get("notes"):
-        parts.append(case.trend_summary["notes"][0])
-    return " ".join(parts)
+        lines.append("")
+        lines.append(case.trend_summary["notes"][0])
+
+    if case.open_questions:
+        lines.append("")
+        lines.append(
+            f"The investigation recorded **{case.step_count}** steps; "
+            f"{len(case.open_questions)} open question(s) remain for follow-up."
+        )
+
+    return "\n".join(lines)

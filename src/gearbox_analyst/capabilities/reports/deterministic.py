@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from src.gearbox_analyst.domain.constants import REPORTS_DIR
+from src.gearbox_analyst.domain.case import CaseState
 from src.gearbox_analyst.domain.models import AnalysisResult, EvidenceStatus, Hypothesis, SignalBundle
 from src.gearbox_analyst.infrastructure.loaders.baseline_store import BaselineStore
 from src.gearbox_analyst.infrastructure.loaders.knowledge import KnowledgeStore
@@ -15,6 +16,7 @@ from src.gearbox_analyst.infrastructure.loaders.signal import load_mat_signal
 from src.gearbox_analyst.capabilities.diagnostics.execution import AnalysisPlan, build_analysis_plan, execute_analysis_plan
 from src.gearbox_analyst.capabilities.screening.screening import ScreeningResult, screen_recording
 from src.gearbox_analyst.capabilities.reasoning.evidence import EvidenceBundle, collect_evidence
+from src.gearbox_analyst.capabilities.reports.evidence_format import evaluation_proof_lines
 from src.gearbox_analyst.capabilities.reasoning.failure_knowledge import describe_failure_mode
 from src.gearbox_analyst.capabilities.reasoning.hypotheses import evaluate_hypotheses
 from src.gearbox_analyst.capabilities.reports.paths import (
@@ -202,6 +204,16 @@ def render_markdown_report(
                     "",
                 ]
             )
+            if hyp.reasoning_block:
+                lines.append("**Why this hypothesis:**")
+                lines.append("")
+                lines.append(hyp.reasoning_block)
+                lines.append("")
+            proof_lines = evaluation_proof_lines(hyp, CaseState(evidence=evidence), knowledge)
+            if proof_lines:
+                lines.append("**Evaluation proofs:**")
+                lines.extend(proof_lines)
+                lines.append("")
             description = describe_failure_mode(knowledge, hyp.failure_mode_id)
             if description:
                 lines.append(f"{description}")

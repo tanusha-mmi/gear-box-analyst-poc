@@ -39,6 +39,17 @@ def _merge_dict(target: dict[str, Any], updates: dict[str, Any]) -> None:
             target[key] = copy.deepcopy(val)
 
 
+def _merge_bearing_defect_frequencies(target: dict[str, Any], updates: dict[str, Any]) -> None:
+    """Only merge per-bearing dict entries; ignore scalar LLM mistakes like RPFO_hz."""
+    for bearing_id, entry in updates.items():
+        if not isinstance(entry, dict):
+            continue
+        if isinstance(target.get(bearing_id), dict):
+            _merge_dict(target[bearing_id], entry)
+        else:
+            target[bearing_id] = copy.deepcopy(entry)
+
+
 def _append_list_unique(target: list[Any], items: list[Any], *, key: str = "id") -> None:
     existing_ids = {
         item.get(key) for item in target if isinstance(item, dict) and key in item
@@ -51,6 +62,23 @@ def _append_list_unique(target: list[Any], items: list[Any], *, key: str = "id")
             existing_ids.add(item[key])
 
 
+def _ensure_path(doc: dict[str, Any], path: str, *, list_path: bool = False) -> None:
+    """Create intermediate dicts (or the target list) so merge/append can run."""
+    parts = path.split(".")
+    cur: Any = doc
+    for part in parts[:-1]:
+        nxt = cur.get(part)
+        if not isinstance(nxt, dict):
+            cur[part] = {}
+        cur = cur[part]
+    leaf = parts[-1]
+    if list_path:
+        if not isinstance(cur.get(leaf), list):
+            cur[leaf] = []
+    elif not isinstance(cur.get(leaf), dict):
+        cur[leaf] = {}
+
+
 def apply_operation(doc: dict[str, Any], operation: dict[str, Any]) -> None:
     op = operation["op"]
     path = operation["path"]
@@ -59,11 +87,16 @@ def apply_operation(doc: dict[str, Any], operation: dict[str, Any]) -> None:
     if op == "set":
         _set_path(doc, path, copy.deepcopy(value))
     elif op == "merge_dict":
+        _ensure_path(doc, path)
         target = _get_path(doc, path)
         if not isinstance(target, dict):
             raise ValueError(f"merge_dict requires dict at {path}")
-        _merge_dict(target, value)
+        if path == "bearing_defect_frequencies":
+            _merge_bearing_defect_frequencies(target, value)
+        else:
+            _merge_dict(target, value)
     elif op == "append_list":
+        _ensure_path(doc, path, list_path=True)
         target = _get_path(doc, path)
         if not isinstance(target, list):
             raise ValueError(f"append_list requires list at {path}")

@@ -1,0 +1,124 @@
+{
+  "version": "1.0",
+  "status": "computed_from_healthy_h1_h10",
+  "source": "Median metrics from 10 healthy recordings in Healthy/",
+  "operating_point": {
+    "main_shaft_rpm": 22.09,
+    "high_speed_shaft_rpm": 1800,
+    "electric_power_percent": 50
+  },
+  "instructions": "Run healthy gearbox recordings through analysis_tool_catalog tools and replace null values with computed statistics. Use median across H1\u2013H10 for robust baseline.",
+  "sensors": {
+    "AN3": {
+      "time_domain": {
+        "rms": 1.1325268606703833,
+        "kurtosis": -0.004972004649054007,
+        "crest_factor": 6.285625050941933,
+        "peak_to_peak": 13.234338236864524
+      },
+      "spectral_bands": {
+        "planetary_gmf_36_45_hz": 0.0,
+        "envelope_8_18_khz_energy": 2.7021390357171287
+      }
+    },
+    "AN4": {
+      "time_domain": {
+        "rms": 1.9150872538912902,
+        "kurtosis": -0.20876311051430108,
+        "crest_factor": 4.865618256668121,
+        "peak_to_peak": 18.295222023255008
+      },
+      "spectral_bands": {
+        "planetary_gmf_36_45_hz": 0.0,
+        "envelope_8_18_khz_energy": 4.331795783463512
+      }
+    },
+    "AN5": {
+      "time_domain": {
+        "rms": 1.7227811679422278,
+        "kurtosis": 0.002301080135177491,
+        "crest_factor": 4.918905921357837,
+        "peak_to_peak": 16.843183654355816
+      },
+      "shaft_orders": {
+        "1x_0_37_hz": 0.0,
+        "2x_0_74_hz": 0.0
+      },
+      "bearing_envelope": {
+        "LS-SH-A_BPFI": 0.0,
+        "LS-SH-B_BPFO": 0.0
+      }
+    },
+    "AN6": {
+      "time_domain": {
+        "rms": 2.821071354997061,
+        "kurtosis": 0.01492148815347627,
+        "crest_factor": 5.070036473684974,
+        "peak_to_peak": 28.088420456190264
+      },
+      "spectral_bands": {
+        "ims_gmf_172_5_hz": 0.015664052172009633,
+        "hss_gmf_660_hz": 0.18230295822360815
+      },
+      "bearing_envelope": {
+        "IMS-SH-A_BPFI": 0.0,
+        "IMS-SH-B_BPFO": 0.0
+      }
+    },
+    "AN7": {
+      "time_domain": {
+        "rms": 2.6199752553249853,
+        "kurtosis": 0.07849491032467615,
+        "crest_factor": 5.482223652191386,
+        "peak_to_peak": 28.240180810394975
+      },
+      "spectral_bands": {
+        "hss_gmf_660_hz": 0.1688983791255032,
+        "ser_at_hss_gmf": 1.8946025522302121
+      }
+    },
+    "AN8": {
+      "time_domain": {
+        "rms": 4.740629271988084,
+        "kurtosis": -0.30229185967426253,
+        "crest_factor": 4.462880218715682,
+        "peak_to_peak": 41.62355446674128
+      },
+      "bearing_envelope": {
+        "HS-SH-A_BPFI": 0.0,
+        "HS-SH-A_BPFO": 0.0
+      }
+    },
+    "AN9": {
+      "time_domain": {
+        "rms": 2.0654916491709527,
+        "kurtosis": -0.2482921091632213,
+        "crest_factor": 3.8212119292567683,
+        "peak_to_peak": 15.695913184899835
+      },
+      "bearing_envelope": {
+        "HS-SH-B_BPFI": 0.0008829780259319543,
+        "HS-SH-B_BPFO": 0.0
+      }
+    },
+    "AN10": {
+      "time_domain": {
+        "rms": 1.9100052050751364,
+        "kurtosis": 0.07028892056447789,
+        "crest_factor": 5.327243321497761,
+        "peak_to_peak": 19.357886194603957
+      },
+      "spectral_bands": {
+        "planetary_gmf_36_45_hz": 0.0
+      },
+      "bearing_envelope": {
+        "PLC-A_BPFI": 0.0
+      }
+    }
+  },
+  "alert_thresholds": {
+    "description": "Applied by baseline_comparison tool as multiplier on healthy baseline",
+    "alert_multiplier": 1.5,
+    "alarm_multiplier": 2.0
+  }
+}

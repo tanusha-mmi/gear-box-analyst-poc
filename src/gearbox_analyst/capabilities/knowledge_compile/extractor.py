@@ -10,8 +10,13 @@ from src.gearbox_analyst.capabilities.knowledge_compile.manifest import (
     ACTIVE_DIR,
     PATCHABLE_FILES,
 )
+from src.gearbox_analyst.capabilities.knowledge_compile.asset_schemas import (
+    ASSET_EXTRACTION_SCHEMA,
+    patches_from_asset_extractions,
+)
 from src.gearbox_analyst.capabilities.knowledge_compile.pdf_text import extract_pdf_text
 from src.gearbox_analyst.capabilities.knowledge_compile.proposal import ProposalPatch
+
 EXTRACTION_SCHEMA = """
 Return ONLY valid JSON with this shape (no markdown fences):
 {
@@ -53,9 +58,25 @@ Return ONLY valid JSON with this shape (no markdown fences):
       "favor_b": ["indicator"]
     }
   },
-  "rationale": "one paragraph citing the source document"
+  "graph_additions": {
+    "nodes": [{"id": "node_id", "type": "sensor|metric|failure_mode|component|source", "label": "string"}],
+    "edges": [{"id": "edge_id", "from": "node_id", "to": "node_id", "relation": "indicates|affects|monitors|supports", "rule_id": "optional"}]
+  },
+  "reasoning_additions": {
+    "rule_id": {
+      "summary": "conclusion logic paragraph",
+      "steps": [{"kind": "observation|condition_check|inference", "text": "string"}],
+      "source_citations": [
+        {"source_id": "id", "document": "filename", "line_start": 10, "line_end": 14, "excerpt": "quoted text"}
+      ]
+    }
+  },
+  "rationale": "one paragraph citing the source document with L{n} line references",
+""" + ASSET_EXTRACTION_SCHEMA + """
 }
 Only include keys with real changes. Do not invent sensor IDs outside AN3-AN10.
+Cite source lines using line_start/line_end from document_text L{n}: prefixes.
+Extract asset geometry, sensors, bearings, frequencies, and damage history when present in the source.
 """
 
 
@@ -107,15 +128,53 @@ def _load_compact_excerpts() -> dict[str, Any]:
 
     atc = full.get("analysis_tool_catalog.json", {})
     compact["analysis_tool_catalog.json"] = {
-        "deep_dive_triggers": atc.get("deep_dive_triggers"),
+        "tool_ids": list((atc.get("tools") or {}).keys())[:12],
         "screening_sequence": atc.get("screening_sequence"),
     }
 
-    fr = full.get("frequency_reference.json", {})
-    compact["frequency_reference.json"] = {
-        "envelope_bands_hz": fr.get("envelope_bands_hz"),
-        "note": "GMF/bearing tables omitted — add frequency patches only when source cites values",
+    if (ACTIVE_DIR / "knowledge_graph.json").is_file():
+        kg = json.loads((ACTIVE_DIR / "knowledge_graph.json").read_text(encoding="utf-8"))
+        compact["knowledge_graph.json"] = {
+            "node_count": len(kg.get("nodes", [])),
+            "edge_count": len(kg.get("edges", [])),
+        }
+
+    if (ACTIVE_DIR / "reasoning.json").is_file():
+        rs = json.loads((ACTIVE_DIR / "reasoning.json").read_text(encoding="utf-8"))
+        chains = rs.get("chains") or {}
+        compact["reasoning.json"] = {
+            "chain_ids": list(chains.keys())[:30],
+            "rules_needing_line_citations": [
+                rule_id
+                for rule_id, chain in chains.items()
+                if isinstance(chain, dict)
+                and any(
+                    isinstance(c, dict) and c.get("line_start") is None
+                    for c in (chain.get("source_citations") or [])
+                )
+            ][:30],
+        }
+
+    cr = full.get("component_registry.json", {})
+    compact["component_registry.json"] = {
+        "sensor_ids": list((cr.get("sensor_registry") or {}).keys()),
+        "stage_ids": list((cr.get("stages") or {}).keys()),
     }
+    sl = full.get("sensor_locations.json", {})
+    compact["sensor_locations.json"] = {
+        "sensor_ids": list((sl.get("sensors") or {}).keys())[:12],
+    }
+    dh = full.get("gearbox_damage_history.json", {})
+    compact["gearbox_damage_history.json"] = {
+        "damage_count": len(dh.get("nrel_table_5_damage") or []),
+    }
+    fr = full.get("frequency_reference.json", {})
+    if fr:
+        compact["frequency_reference.json"] = {
+            "envelope_bands_hz": fr.get("envelope_bands_hz"),
+            "gmf_stages": list((fr.get("gear_mesh_frequencies") or {}).keys()),
+            "bearing_ids": list((fr.get("bearing_defect_frequencies") or {}).keys())[:15],
+        }
 
     return compact
 
@@ -233,6 +292,34 @@ def _build_patches_from_extraction(
             )
         )
 
+    graph = extraction.get("graph_additions") or {}
+    if graph.get("nodes") or graph.get("edges"):
+        ops = []
+        if graph.get("nodes"):
+            ops.append({"op": "append_list", "path": "nodes", "value": graph["nodes"]})
+        if graph.get("edges"):
+            ops.append({"op": "append_list", "path": "edges", "value": graph["edges"]})
+        if ops:
+            patches.append(
+                ProposalPatch(
+                    file="knowledge_graph.json",
+                    operations=ops,
+                    rationale=rationale,
+                )
+            )
+
+    reasoning = extraction.get("reasoning_additions") or {}
+    if reasoning:
+        patches.append(
+            ProposalPatch(
+                file="reasoning.json",
+                operations=[{"op": "merge_dict", "path": "chains", "value": reasoning}],
+                rationale=rationale,
+            )
+        )
+
+    patches.extend(patches_from_asset_extractions(extraction, rationale=rationale))
+
     return patches
 
 
@@ -241,6 +328,7 @@ def load_inbox_document_text(
     *,
     max_chars: int | None = None,
     max_pdf_pages: int | None = None,
+    full_document: bool = False,
 ) -> tuple[str, str]:
     """Return (body_text, format_label) for an inbox .md or .pdf file."""
     from src.gearbox_analyst.capabilities.knowledge_compile.pdf_text import (
@@ -254,25 +342,84 @@ def load_inbox_document_text(
     suffix = path.suffix.lower()
     if suffix == ".md":
         text = path.read_text(encoding="utf-8")
-        if max_chars is not None:
+        from src.gearbox_analyst.capabilities.knowledge_compile.line_numbered_text import (
+            annotate_lines,
+        )
+
+        text = annotate_lines(text)
+        if not full_document and max_chars is not None:
             text = _truncate_document_text(text, max_chars)
-        return text, "markdown"
+        return text, "markdown_line_numbered"
 
     if suffix == ".pdf":
-        if max_chars is None or max_pdf_pages is None:
+        if full_document:
+            pdf_pages = None
+            pdf_chars = None
+        elif max_chars is None or max_pdf_pages is None:
             cfg = resolve_llm_config()
             if cfg.provider == "groq":
-                max_chars = max_chars or GROQ_MAX_PDF_CHARS
-                max_pdf_pages = max_pdf_pages or GROQ_MAX_PDF_PAGES
+                pdf_chars = max_chars or GROQ_MAX_PDF_CHARS
+                pdf_pages = max_pdf_pages or GROQ_MAX_PDF_PAGES
             else:
-                max_chars = max_chars or MAX_PDF_CHARS
-                max_pdf_pages = max_pdf_pages or MAX_PDF_PAGES
+                pdf_chars = max_chars or MAX_PDF_CHARS
+                pdf_pages = max_pdf_pages or MAX_PDF_PAGES
+        else:
+            pdf_chars = max_chars
+            pdf_pages = max_pdf_pages
         return (
-            extract_pdf_text(path, max_pages=max_pdf_pages, max_chars=max_chars),
+            extract_pdf_text(path, max_pages=pdf_pages, max_chars=pdf_chars),
             "pdf_text",
         )
 
     raise ValueError(f"Unsupported inbox document type: {path.name}")
+
+
+def _parse_llm_extraction(raw: str) -> dict[str, Any]:
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+    return json.loads(text)
+
+
+def _extract_patches_from_text(
+    doc_path: Path,
+    body_text: str,
+    format_label: str,
+    *,
+    client: Any,
+    chunk_note: str = "",
+) -> list[ProposalPatch]:
+    from src.gearbox_analyst.infrastructure.llm.config import compile_context_limits
+
+    max_doc_chars, max_prompt_chars = compile_context_limits()
+    excerpts = _load_compact_excerpts()
+    system = (
+        "You are an engineering knowledge curator for wind-turbine gearbox vibration analysis. "
+        "Extract ONLY factual updates supported by the source document. "
+        "When current_knowledge_excerpts lists rules_needing_line_citations, emit reasoning_additions "
+        "for those rule ids (exact keys from chain_ids) with source_citations using line_start/line_end "
+        "from document_text L{n}: prefixes, document filename, and excerpt quotes. "
+        "Do not invent new rule ids. "
+        "Output must match the JSON schema exactly."
+        + EXTRACTION_SCHEMA
+    )
+    if chunk_note:
+        system += f"\n\nDocument section: {chunk_note}"
+
+    user = _build_compile_user_message(
+        doc_path,
+        body_text,
+        format_label,
+        excerpts,
+        max_doc_chars=max_doc_chars,
+        max_prompt_chars=max_prompt_chars,
+    )
+    raw = client.complete(system, user, temperature=0.1)
+    if not raw:
+        raise RuntimeError(f"LLM returned no extraction for {doc_path.name}{chunk_note}")
+
+    extraction = _parse_llm_extraction(raw)
+    return _build_patches_from_extraction(extraction, source_doc=doc_path.name)
 
 
 def extract_patches_from_document(
@@ -280,6 +427,7 @@ def extract_patches_from_document(
     *,
     client: object | None = None,
     dry_run: bool = False,
+    full_document: bool = False,
 ) -> list[ProposalPatch]:
     """Run LLM extraction on one inbox markdown or PDF file."""
     if dry_run:
@@ -294,38 +442,44 @@ def extract_patches_from_document(
 
         raise RuntimeError(missing_llm_key_message())
 
+    from src.gearbox_analyst.capabilities.knowledge_compile.document_chunks import (
+        chunk_line_numbered_text,
+    )
+    from src.gearbox_analyst.capabilities.knowledge_compile.progress import log_compile
     from src.gearbox_analyst.infrastructure.llm.config import compile_context_limits
 
-    max_doc_chars, max_prompt_chars = compile_context_limits()
+    chunk_chars, _ = compile_context_limits(full_document=full_document)
     body_text, format_label = load_inbox_document_text(
         doc_path,
-        max_chars=max_doc_chars,
+        full_document=full_document,
+        max_chars=None if full_document else chunk_chars,
     )
-    excerpts = _load_compact_excerpts()
-    system = (
-        "You are an engineering knowledge curator for wind-turbine gearbox vibration analysis. "
-        "Extract ONLY factual updates supported by the source document. "
-        "Output must match the JSON schema exactly."
-        + EXTRACTION_SCHEMA
-    )
-    user = _build_compile_user_message(
-        doc_path,
-        body_text,
-        format_label,
-        excerpts,
-        max_doc_chars=max_doc_chars,
-        max_prompt_chars=max_prompt_chars,
-    )
-    raw = client.complete(system, user, temperature=0.1)
-    if not raw:
-        raise RuntimeError(f"LLM returned no extraction for {doc_path.name}")
 
-    text = raw.strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+    chunks = chunk_line_numbered_text(body_text, chunk_chars)
+    if len(chunks) > 1:
+        log_compile(
+            f"  full document: {len(body_text):,} chars -> {len(chunks)} LLM chunk(s)"
+        )
 
-    extraction = json.loads(text)
-    return _build_patches_from_extraction(extraction, source_doc=doc_path.name)
+    all_patches: list[ProposalPatch] = []
+    for chunk in chunks:
+        note = ""
+        if chunk.total > 1:
+            note = (
+                f" (chunk {chunk.index}/{chunk.total}, "
+                f"lines {chunk.line_start}-{chunk.line_end})"
+            )
+            log_compile(f"  chunk {chunk.index}/{chunk.total}: lines {chunk.line_start}-{chunk.line_end}")
+        all_patches.extend(
+            _extract_patches_from_text(
+                doc_path,
+                chunk.text,
+                format_label,
+                client=client,
+                chunk_note=note,
+            )
+        )
+    return all_patches
 
 
 def extract_patches_from_markdown(

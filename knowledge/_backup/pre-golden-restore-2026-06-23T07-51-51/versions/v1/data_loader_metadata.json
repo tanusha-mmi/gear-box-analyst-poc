@@ -1,0 +1,12 @@
+{
+  "source": "",
+  "file_format": "matlab_v7_mat",
+  "sample_rate_hz": null,
+  "units": "m/s^2",
+  "duration_seconds_per_file": 60,
+  "sensor_variable_names": [],
+  "healthy_files": {},
+  "damaged_files": {},
+  "operating_condition": {},
+  "condition_detection": {}
+}

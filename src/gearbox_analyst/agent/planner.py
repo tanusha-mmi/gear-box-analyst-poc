@@ -82,8 +82,8 @@ class HeuristicPlanner(Planner):
                     "Synthesize numbered evidence from analyses",
                 )
 
-        # Phase 3: hypotheses
-        if case.evidence is not None and not case.hypotheses:
+        # Phase 3: hypotheses (run once even if zero rules match)
+        if case.evidence is not None and not _executed(case, "evaluate_hypotheses"):
             return ToolCall(
                 "evaluate_hypotheses",
                 {},

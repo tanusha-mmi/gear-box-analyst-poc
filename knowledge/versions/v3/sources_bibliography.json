@@ -70,6 +70,69 @@
       "type": "report",
       "url": "",
       "notes": "Comprehensive SKF publication covering bearing failure mechanisms, inspection, troubleshooting and ISO classification."
+    },
+    "ISO_20816_1_2016": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 1: General guidelines",
+      "authors": [],
+      "year": 2016,
+      "type": "standard",
+      "url": "https://standards.iteh.ai/catalog/standards/sist/e1185587-ea9f-44a4-81d5-adab1b23b7de/iso-20816-1-2016"
+    },
+    "ISO_20816-2_2017": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 2: Land-based gas turbines, steam turbines and generators in excess of 40 MW, with fluid\u2011film bearings and rated speeds of 1\u202f500 r/min, 1\u202f800 r/min, 3\u202f000 r/min and 3\u202f600 r/min",
+      "authors": [
+        "ISO"
+      ],
+      "year": 2017,
+      "type": "standard"
+    },
+    "ISO-20816-3-2022": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 3: Industrial machinery with a power rating above 15 kW and operating speeds between 120 r/min and 30\u202f000 r/min",
+      "authors": [],
+      "year": 2022,
+      "type": "standard",
+      "notes": "First edition 2022\u201110; replaces ISO 7919\u20113 and ISO 10816\u20113"
+    },
+    "ISO_20816_4_2018": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibrations \u2014 Part 4: Gas turbines in excess of 3\u202fMW, with fluid\u2011film bearings",
+      "authors": [],
+      "year": 2018,
+      "type": "standard",
+      "url": null,
+      "notes": "Provides evaluation zones (A\u2011D) for RMS vibration of non\u2011rotating parts and shaft\u2011relative vibration, defines ALARM/TRIP limits, and introduces the \u201ctrip multiplier\u201d for transient operation."
+    },
+    "ISO_20816-9_2020": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 9: Gear units",
+      "authors": [],
+      "year": 2020,
+      "type": "standard",
+      "notes": "First edition of ISO 20816\u20119:2020, defines measurement methods, frequency ranges, permissible errors, evaluation zones (A\u2011D) and vibration rating tables for gear units."
+    },
+    "spectral_kurtosis_review_2015": {
+      "title": "Spectral Kurtosis Theory: A Review through Simulations",
+      "authors": [
+        "Venkata Krishna Rao M"
+      ],
+      "year": 2015,
+      "type": "journal",
+      "notes": "Provides analytical expressions and Monte\u2011Carlo validation of spectral kurtosis for stationary, non\u2011stationary and mixed signals; shows SK = 0 for stationary Gaussian, SK = \u20131 for constant\u2011amplitude sinusoid, SK = \u20130.2 for uniformly distributed random amplitude, SK = 1 for Gaussian random amplitude, and SK = 0 for Rayleigh random amplitude."
+    },
+    "toaz_vibration_analysis": {
+      "title": "Vibration Analysis: The Heart Beat of Your Equipment",
+      "authors": [
+        "Toaz"
+      ],
+      "year": 2026,
+      "type": "internal",
+      "url": "",
+      "notes": "General reference on vibration fundamentals, modulation effects, and sensor types."
+    },
+    "iso10816_21": {
+      "title": "ISO 10816-21: Onshore Wind Turbines With Gearbox",
+      "authors": [],
+      "year": 2020,
+      "type": "standard",
+      "notes": "Specifies measurement and evaluation of mechanical vibration for onshore wind turbines with gearbox, covering rated generator outputs >100\u202fkW and \u22643\u202fMW."
     }
   }
 }

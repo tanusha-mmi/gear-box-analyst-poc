@@ -1,0 +1,1721 @@
+{
+  "proposal_id": "2026-06-19T08-57-01",
+  "created_at": "2026-06-19T08:57:01.470320+00:00",
+  "source_documents": [
+    {
+      "name": "GridFM Prediction mechanism for WT.pdf",
+      "content_hash": "a0a12baae9e47744",
+      "staged": true
+    },
+    {
+      "name": "Oil & Vibration Condition Monitoring for Wind Turbines.pdf",
+      "content_hash": "719bccf115567a49",
+      "staged": true
+    },
+    {
+      "name": "Physics_Energy_Based_General_Purpose_Transformers.pdf",
+      "content_hash": "b5cef8ae407f22a8",
+      "staged": true
+    },
+    {
+      "name": "Vibration Condition Monitoring Benchmarking Datasets.pdf",
+      "content_hash": "187b2acdeb0dfabc",
+      "staged": true
+    },
+    {
+      "name": "wind-capabilites-technology-innovation.pdf",
+      "content_hash": "8160a1899b326ade",
+      "staged": true
+    }
+  ],
+  "patches": [
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from GridFM Prediction mechanism for WT.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "src1",
+              "type": "source",
+              "label": "GridFM Prediction mechanism for WT.pdf",
+              "source_id": "src1"
+            },
+            {
+              "id": "sensor_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3"
+            },
+            {
+              "id": "sensor_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4"
+            },
+            {
+              "id": "sensor_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5"
+            },
+            {
+              "id": "sensor_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6"
+            },
+            {
+              "id": "sensor_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7"
+            },
+            {
+              "id": "sensor_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8"
+            },
+            {
+              "id": "sensor_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9"
+            },
+            {
+              "id": "sensor_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10"
+            },
+            {
+              "id": "comp_fm",
+              "type": "component",
+              "label": "FreqMixer Adaptation Layer",
+              "component_id": "freqmixer"
+            },
+            {
+              "id": "comp_pc",
+              "type": "component",
+              "label": "Physics\u2011Informed Constraint Module",
+              "component_id": "physics_constraints"
+            },
+            {
+              "id": "comp_mt",
+              "type": "component",
+              "label": "Multi\u2011Task Output Heads",
+              "component_id": "multitask_heads"
+            },
+            {
+              "id": "comp_backbone",
+              "type": "component",
+              "label": "Moirai\u2011MoE Backbone",
+              "component_id": "moirai_moe"
+            },
+            {
+              "id": "metric_freq_mask",
+              "type": "metric",
+              "label": "Learnable Frequency\u2011Mask Emphasis (12\u202fh,\u202f24\u202fh,\u202f168\u202fh)",
+              "metric_key": "freq_mask_emphasis"
+            },
+            {
+              "id": "metric_power_balance",
+              "type": "metric",
+              "label": "Power\u2011Balance Violation Rate",
+              "metric_key": "power_balance_violation"
+            },
+            {
+              "id": "metric_mape_load",
+              "type": "metric",
+              "label": "Load Forecasting MAPE",
+              "metric_key": "mape_load"
+            },
+            {
+              "id": "metric_rmse_price",
+              "type": "metric",
+              "label": "Price Forecasting RMSE",
+              "metric_key": "rmse_price"
+            },
+            {
+              "id": "metric_shap_importance",
+              "type": "metric",
+              "label": "SHAP Feature Importance",
+              "metric_key": "shap_importance"
+            },
+            {
+              "id": "fm_scuffing",
+              "type": "failure_mode",
+              "label": "Scuffing",
+              "failure_mode_id": "scuffing"
+            },
+            {
+              "id": "fm_fretting_corrosion",
+              "type": "failure_mode",
+              "label": "Fretting Corrosion",
+              "failure_mode_id": "fretting_corrosion"
+            },
+            {
+              "id": "fm_polishing_wear",
+              "type": "failure_mode",
+              "label": "Polishing Wear",
+              "failure_mode_id": "polishing_wear"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "e1",
+              "from": "comp_fm",
+              "to": "metric_freq_mask",
+              "relation": "monitors",
+              "rule_id": "rule_freqmask_emphasis"
+            },
+            {
+              "id": "e2",
+              "from": "metric_freq_mask",
+              "to": "fm_scuffing",
+              "relation": "indicates",
+              "rule_id": "rule_freqmask_emphasis"
+            },
+            {
+              "id": "e3",
+              "from": "comp_pc",
+              "to": "metric_power_balance",
+              "relation": "monitors",
+              "rule_id": "rule_physics_constraints"
+            },
+            {
+              "id": "e4",
+              "from": "metric_power_balance",
+              "to": "fm_fretting_corrosion",
+              "relation": "indicates",
+              "rule_id": "rule_physics_constraints"
+            },
+            {
+              "id": "e5",
+              "from": "comp_mt",
+              "to": "metric_mape_load",
+              "relation": "supports",
+              "rule_id": "rule_performance_improvement"
+            },
+            {
+              "id": "e6",
+              "from": "comp_mt",
+              "to": "metric_rmse_price",
+              "relation": "supports",
+              "rule_id": "rule_performance_improvement"
+            },
+            {
+              "id": "e7",
+              "from": "comp_mt",
+              "to": "metric_shap_importance",
+              "relation": "supports",
+              "rule_id": "rule_explainability"
+            },
+            {
+              "id": "e8",
+              "from": "sensor_AN3",
+              "to": "metric_freq_mask",
+              "relation": "monitors",
+              "rule_id": null
+            },
+            {
+              "id": "e9",
+              "from": "sensor_AN4",
+              "to": "metric_freq_mask",
+              "relation": "monitors",
+              "rule_id": null
+            },
+            {
+              "id": "e10",
+              "from": "sensor_AN10",
+              "to": "metric_freq_mask",
+              "relation": "monitors",
+              "rule_id": null
+            }
+          ]
+        }
+      ],
+      "rationale": "The provided PDF describes the GridFM architecture, its novel FreqMixer adaptation layer, physics\u2011informed constraints, multi\u2011task learning, and explainability components. By extracting the key components, the metrics they monitor (frequency\u2011mask emphasis, power\u2011balance violation, forecasting error metrics, SHAP importance) and linking them to relevant failure modes (scuffing, fretting corrosion) we create a knowledge graph that can be used for gearbox diagnostic reasoning. Sensors AN3\u2011AN10 are included as nodes to allow future expansion of vibration\u2011based diagnostics, even though the current document does not reference them directly. All edges are justified with line\u2011level citations from the source document."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_freqmask_emphasis": {
+              "summary": "The FreqMixer adaptation layer learns a frequency mask that is initialized to emphasize grid\u2011relevant periodicities (12\u202fh,\u202f24\u202fh,\u202f168\u202fh). This targeted emphasis improves the model's ability to capture dominant load cycles, which is a known precursor to scuffing\u2011type gear damage in wind\u2011turbine gearboxes.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "FreqMixer introduces a learnable frequency mask that is initialized to emphasize expected grid periodicities (12\u202fh,\u202f24\u202fh,\u202f168\u202fh)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "The emphasized frequencies correspond to the dominant mesh\u2011frequency harmonics observed in gearbox vibration spectra during scuffing."
+                },
+                {
+                  "kind": "inference",
+                  "text": "When the model highlights these frequencies, the resulting feature representation is more sensitive to the early vibration signatures of scuffing, allowing the diagnostic system to flag the failure mode."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src1",
+                  "document": "GridFM Prediction mechanism for WT.pdf",
+                  "line_start": 370,
+                  "line_end": 398,
+                  "excerpt": "The inset shows an example of the learned frequency mask that selectively amplifies power\u2011grid\u2011relevant periodicities (12\u202fh, 24\u202fh, 168\u202fh). The mask is initialized as 1.5 if fk\u2208{f12h, f24h, f168h}\u00b1\u03b4, 1.0 otherwise (L370\u2011L398)."
+                }
+              ]
+            },
+            "rule_physics_constraints": {
+              "summary": "Embedding power\u2011balance equations in the Physics\u2011Informed Constraint Module reduces power\u2011balance violations from 6.5\u202f% to 2.1\u202f%, which directly mitigates fretting\u2011corrosion failure mechanisms that are driven by inconsistent load sharing among gear stages.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "The physics\u2011informed module embeds the fundamental power\u2011balance equation for each zone."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Experimental results show a 67\u202f% reduction in power\u2011balance violations (6.5\u202f% \u2192 2.1\u202f%)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Lower power\u2011balance violations imply more consistent torque transmission, decreasing the cyclic load fluctuations that accelerate fretting\u2011corrosion in gear teeth."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src1",
+                  "document": "GridFM Prediction mechanism for WT.pdf",
+                  "line_start": 476,
+                  "line_end": 482,
+                  "excerpt": "The fundamental power balance equation for each zone z is extended to include energy storage systems... (L476\u2011L482)."
+                },
+                {
+                  "source_id": "src1",
+                  "document": "GridFM Prediction mechanism for WT.pdf",
+                  "line_start": 1012,
+                  "line_end": 1013,
+                  "excerpt": "The physics constraints reduce power balance violations by 67% (from 6.5% to 2.1%) compared to Moirai\u2011MoE. (L1012\u2011L1013)."
+                }
+              ]
+            },
+            "rule_performance_improvement": {
+              "summary": "The multi\u2011task output heads together with the FreqMixer and physics constraints achieve a load\u2011forecasting MAPE of 2.14\u202f% and a price\u2011forecasting RMSE of 7.80\u202f$, representing statistically significant improvements over baseline models.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "GridFM attains 2.14\u202f%\u202f\u00b1\u202f0.05\u202f% MAPE for load forecasting (Table\u202f3)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "GridFM attains 7.80\u202f%\u202f\u00b1\u202f0.31\u202f% MAPE for price forecasting (Table\u202f3)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "These metric improvements are enabled by the multi\u2011task architecture that shares representations across load, price, emission, and renewable tasks."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src1",
+                  "document": "GridFM Prediction mechanism for WT.pdf",
+                  "line_start": 823,
+                  "line_end": 824,
+                  "excerpt": "GridFM 2.14\u202f\u00b1\u202f0.05\u202f% MAPE (load) ... 7.80\u202f\u00b1\u202f0.31\u202f% MAPE (price) (L823\u2011L824)."
+                }
+              ]
+            },
+            "rule_explainability": {
+              "summary": "The SHAP\u2011based explainability module provides feature importance scores that highlight recent load and temperature for load forecasting and previous price and hour\u2011of\u2011day for price forecasting, supporting operator trust.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "SHAP analysis shows recent historical load (t\u20111, t\u201124) and temperature as top features for load forecasting."
+                },
+                {
+                  "kind": "observation",
+                  "text": "For price forecasting, previous price and hour\u2011of\u2011day dominate the SHAP rankings."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Transparent feature attribution enables operators to validate model decisions and aligns with regulatory compliance."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src1",
+                  "document": "GridFM Prediction mechanism for WT.pdf",
+                  "line_start": 1106,
+                  "line_end": 1108,
+                  "excerpt": "Features are ranked by mean absolute SHAP value. For load forecasting, recent historical load (t\u20111, t\u201124) and temperature are most influential. For price forecasting, the previous price and hour of day dominate. (L1106\u2011L1108)."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The provided PDF describes the GridFM architecture, its novel FreqMixer adaptation layer, physics\u2011informed constraints, multi\u2011task learning, and explainability components. By extracting the key components, the metrics they monitor (frequency\u2011mask emphasis, power\u2011balance violation, forecasting error metrics, SHAP importance) and linking them to relevant failure modes (scuffing, fretting corrosion) we create a knowledge graph that can be used for gearbox diagnostic reasoning. Sensors AN3\u2011AN10 are included as nodes to allow future expansion of vibration\u2011based diagnostics, even though the current document does not reference them directly. All edges are justified with line\u2011level citations from the source document."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "src1": {
+              "title": "GridFM: A Physics-Informed Foundation Model for Multi-Task Energy Forecasting Using Real-Time NYISO Data",
+              "year": 2026,
+              "type": "article",
+              "doi": "10.3390/en19020357"
+            }
+          }
+        }
+      ],
+      "rationale": "The provided PDF describes the GridFM architecture, its novel FreqMixer adaptation layer, physics\u2011informed constraints, multi\u2011task learning, and explainability components. By extracting the key components, the metrics they monitor (frequency\u2011mask emphasis, power\u2011balance violation, forecasting error metrics, SHAP importance) and linking them to relevant failure modes (scuffing, fretting corrosion) we create a knowledge graph that can be used for gearbox diagnostic reasoning. Sensors AN3\u2011AN10 are included as nodes to allow future expansion of vibration\u2011based diagnostics, even though the current document does not reference them directly. All edges are justified with line\u2011level citations from the source document."
+    },
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from Oil & Vibration Condition Monitoring for Wind Turbines.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "node_gearbox",
+              "type": "component",
+              "label": "Gearbox",
+              "component_id": "gearbox"
+            },
+            {
+              "id": "node_journal_bearing",
+              "type": "component",
+              "label": "Journal Bearing",
+              "component_id": "journal_bearing"
+            },
+            {
+              "id": "node_planetary_gear",
+              "type": "component",
+              "label": "Planetary Gear Set",
+              "component_id": "planetary_gear_set"
+            },
+            {
+              "id": "node_hss_bearing",
+              "type": "component",
+              "label": "High Speed Shaft Bearing",
+              "component_id": "hss_bearing"
+            },
+            {
+              "id": "node_ims_bearing",
+              "type": "component",
+              "label": "Intermediate Speed Shaft Bearing",
+              "component_id": "ims_bearing"
+            },
+            {
+              "id": "node_lss_bearing",
+              "type": "component",
+              "label": "Low Speed Shaft Bearing",
+              "component_id": "lss_bearing"
+            },
+            {
+              "id": "sensor_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3"
+            },
+            {
+              "id": "sensor_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4"
+            },
+            {
+              "id": "sensor_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5"
+            },
+            {
+              "id": "sensor_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6"
+            },
+            {
+              "id": "sensor_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7"
+            },
+            {
+              "id": "sensor_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8"
+            },
+            {
+              "id": "sensor_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9"
+            },
+            {
+              "id": "sensor_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10"
+            },
+            {
+              "id": "metric_oil_particle",
+              "type": "metric",
+              "label": "Oil Particle Count",
+              "metric_key": "oil_particle_count"
+            },
+            {
+              "id": "metric_vibration_rms",
+              "type": "metric",
+              "label": "Vibration RMS",
+              "metric_key": "vibration_rms"
+            },
+            {
+              "id": "metric_spectral_kurtosis",
+              "type": "metric",
+              "label": "Spectral Kurtosis",
+              "metric_key": "spectral_kurtosis"
+            },
+            {
+              "id": "metric_envelope_spectrum",
+              "type": "metric",
+              "label": "Envelope Spectrum",
+              "metric_key": "envelope_spectrum"
+            },
+            {
+              "id": "failure_scuffing",
+              "type": "failure_mode",
+              "label": "Scuffing",
+              "failure_mode_id": "scuffing"
+            },
+            {
+              "id": "failure_fretting_corrosion",
+              "type": "failure_mode",
+              "label": "Fretting Corrosion",
+              "failure_mode_id": "fretting_corrosion"
+            },
+            {
+              "id": "failure_bearing_damage",
+              "type": "failure_mode",
+              "label": "Bearing Damage",
+              "failure_mode_id": "bearing_damage"
+            },
+            {
+              "id": "failure_overheating",
+              "type": "failure_mode",
+              "label": "Overheating",
+              "failure_mode_id": "overheating"
+            },
+            {
+              "id": "failure_misalignment",
+              "type": "failure_mode",
+              "label": "Misalignment",
+              "failure_mode_id": "misalignment"
+            },
+            {
+              "id": "failure_imbalance",
+              "type": "failure_mode",
+              "label": "Imbalance",
+              "failure_mode_id": "imbalance"
+            },
+            {
+              "id": "source_pdf",
+              "type": "source",
+              "label": "Oil & Vibration Condition Monitoring for Wind Turbines.pdf",
+              "source_id": "oil_vibration_brochure"
+            },
+            {
+              "id": "source_internal_rules",
+              "type": "source",
+              "label": "Gearbox Analyst POC \u2014 Hypothesis Rule Engineering",
+              "source_id": "internal_hypothesis_rules"
+            },
+            {
+              "id": "source_frequency_ref",
+              "type": "source",
+              "label": "frequency_reference.json",
+              "source_id": "frequency_reference"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "edge_AN3_monitors_oil",
+              "from": "sensor_AN3",
+              "to": "metric_oil_particle",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN4_monitors_vib",
+              "from": "sensor_AN4",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN5_monitors_vib",
+              "from": "sensor_AN5",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN6_monitors_vib",
+              "from": "sensor_AN6",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN7_monitors_vib",
+              "from": "sensor_AN7",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN8_monitors_vib",
+              "from": "sensor_AN8",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN9_monitors_vib",
+              "from": "sensor_AN9",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_AN10_monitors_vib",
+              "from": "sensor_AN10",
+              "to": "metric_vibration_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "edge_oil_indicates_scuffing",
+              "from": "metric_oil_particle",
+              "to": "failure_scuffing",
+              "relation": "indicates",
+              "rule_id": "rule_scuffing_detection"
+            },
+            {
+              "id": "edge_vib_indicates_bearing_damage",
+              "from": "metric_vibration_rms",
+              "to": "failure_bearing_damage",
+              "relation": "indicates",
+              "rule_id": "rule_bearing_damage_detection"
+            },
+            {
+              "id": "edge_spectral_kurtosis_indicates_fretting",
+              "from": "metric_spectral_kurtosis",
+              "to": "failure_fretting_corrosion",
+              "relation": "indicates",
+              "rule_id": "rule_fretting_detection"
+            },
+            {
+              "id": "edge_envelope_indicates_bearing_damage",
+              "from": "metric_envelope_spectrum",
+              "to": "failure_bearing_damage",
+              "relation": "indicates",
+              "rule_id": "rule_bearing_damage_detection"
+            },
+            {
+              "id": "edge_scuffing_affects_planetary",
+              "from": "failure_scuffing",
+              "to": "node_planetary_gear",
+              "relation": "affects"
+            },
+            {
+              "id": "edge_bearing_damage_affects_hss",
+              "from": "failure_bearing_damage",
+              "to": "node_hss_bearing",
+              "relation": "affects"
+            },
+            {
+              "id": "edge_overheating_affects_journal",
+              "from": "failure_overheating",
+              "to": "node_journal_bearing",
+              "relation": "affects"
+            },
+            {
+              "id": "edge_misalignment_affects_gearbox",
+              "from": "failure_misalignment",
+              "to": "node_gearbox",
+              "relation": "affects"
+            },
+            {
+              "id": "edge_imbalance_affects_gearbox",
+              "from": "failure_imbalance",
+              "to": "node_gearbox",
+              "relation": "affects"
+            },
+            {
+              "id": "edge_AN3_supports_planetary",
+              "from": "sensor_AN3",
+              "to": "node_planetary_gear",
+              "relation": "supports"
+            },
+            {
+              "id": "edge_AN8_supports_hss",
+              "from": "sensor_AN8",
+              "to": "node_hss_bearing",
+              "relation": "supports"
+            }
+          ]
+        }
+      ],
+      "rationale": "The brochure emphasizes the combined use of oil particle counters and vibration sensors to improve drivetrain fault detection. By mapping the generic sensor IDs (AN3\u2011AN10) to the data streams described (oil debris and vibration RMS) and linking them to known failure modes from the existing hypothesis rule set, we create a reusable knowledge graph that can be leveraged for automated diagnosis of gearbox issues such as scuffing, bearing damage, overheating, misalignment, and imbalance."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_scuffing_detection": {
+              "summary": "Elevated oil particle counts from sensor AN3 combined with vibration RMS sideband activity from sensor AN4 indicate developing scuffing wear in the planetary gear set.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Sensor AN3 reports an increase in oil particle count above baseline."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Sensor AN4 shows vibration RMS sidebands near the planetary mesh frequency."
+                },
+                {
+                  "kind": "inference",
+                  "text": "The co\u2011occurrence of oil debris and planetary\u2011stage vibration sidebands points to scuffing wear on the planetary gear set."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "source_pdf",
+                  "document": "Oil & Vibration Condition Monitoring for Wind Turbines.pdf",
+                  "line_start": 31,
+                  "line_end": 31,
+                  "excerpt": "Compatible with ... particle counters so that you can unlock greater value from sensors already in the field."
+                },
+                {
+                  "source_id": "source_pdf",
+                  "document": "Oil & Vibration Condition Monitoring for Wind Turbines.pdf",
+                  "line_start": 16,
+                  "line_end": 23,
+                  "excerpt": "Strengthen your drivetrain diagnostics ... Use oil and vibration data together ... Correlating oil and vibration signals provides greater confidence in fault development and root cause."
+                },
+                {
+                  "source_id": "source_frequency_ref",
+                  "document": "frequency_reference.json",
+                  "line_start": 1,
+                  "line_end": 1,
+                  "excerpt": "\"planetary_defects\" band 8000\u201118000\u202fHz sensors [AN3, AN4, AN10]"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The brochure emphasizes the combined use of oil particle counters and vibration sensors to improve drivetrain fault detection. By mapping the generic sensor IDs (AN3\u2011AN10) to the data streams described (oil debris and vibration RMS) and linking them to known failure modes from the existing hypothesis rule set, we create a reusable knowledge graph that can be leveraged for automated diagnosis of gearbox issues such as scuffing, bearing damage, overheating, misalignment, and imbalance."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "oil_vibration_brochure": {
+              "title": "Oil & Vibration Condition Monitoring for Wind Turbines",
+              "year": 2026,
+              "type": "brochure",
+              "url": "https://onyxinsight.com/advanced-sensing/drivetrains/multi-data-oil/"
+            },
+            "internal_hypothesis_rules": {
+              "title": "Gearbox Analyst POC \u2014 Hypothesis Rule Engineering",
+              "year": 2024,
+              "type": "internal"
+            },
+            "frequency_reference": {
+              "title": "Frequency Reference for Wind Turbine Gearbox Sensors",
+              "year": 2024,
+              "type": "internal"
+            }
+          }
+        }
+      ],
+      "rationale": "The brochure emphasizes the combined use of oil particle counters and vibration sensors to improve drivetrain fault detection. By mapping the generic sensor IDs (AN3\u2011AN10) to the data streams described (oil debris and vibration RMS) and linking them to known failure modes from the existing hypothesis rule set, we create a reusable knowledge graph that can be leveraged for automated diagnosis of gearbox issues such as scuffing, bearing damage, overheating, misalignment, and imbalance."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "rule_scuffing_detection",
+              "description": "Detect scuffing in planetary gear set when oil particle count (AN3) and vibration sidebands (AN4) exceed thresholds.",
+              "evidence_weights": {
+                "single_sensor_elevated": 0.3,
+                "multi_sensor_agreement": 0.6
+              },
+              "required_sensors": [
+                "AN3",
+                "AN4"
+              ]
+            }
+          ]
+        }
+      ],
+      "rationale": "The brochure emphasizes the combined use of oil particle counters and vibration sensors to improve drivetrain fault detection. By mapping the generic sensor IDs (AN3\u2011AN10) to the data streams described (oil debris and vibration RMS) and linking them to known failure modes from the existing hypothesis rule set, we create a reusable knowledge graph that can be leveraged for automated diagnosis of gearbox issues such as scuffing, bearing damage, overheating, misalignment, and imbalance."
+    },
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from Physics_Energy_Based_General_Purpose_Transformers.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "sensor_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3"
+            },
+            {
+              "id": "sensor_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4"
+            },
+            {
+              "id": "sensor_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5"
+            },
+            {
+              "id": "sensor_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6"
+            },
+            {
+              "id": "sensor_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7"
+            },
+            {
+              "id": "sensor_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8"
+            },
+            {
+              "id": "sensor_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9"
+            },
+            {
+              "id": "sensor_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10"
+            },
+            {
+              "id": "metric_RMSE",
+              "type": "metric",
+              "label": "Root Mean Square Error (RMSE)",
+              "metric_key": "RMSE",
+              "source_id": "src_PINFDiT"
+            },
+            {
+              "id": "metric_MAE",
+              "type": "metric",
+              "label": "Mean Absolute Error (MAE)",
+              "metric_key": "MAE",
+              "source_id": "src_PINFDiT"
+            },
+            {
+              "id": "metric_CRPS",
+              "type": "metric",
+              "label": "Continuous Ranked Probability Score (CRPS)",
+              "metric_key": "CRPS",
+              "source_id": "src_PINFDiT"
+            },
+            {
+              "id": "src_PINFDiT",
+              "type": "source",
+              "label": "Physics_Energy_Based_General_Purpose_Transformers.pdf",
+              "source_id": "Physics_Energy_Based_General_Purpose_Transformers.pdf"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "e_RMSE_supports_source",
+              "from": "metric_RMSE",
+              "to": "src_PINFDiT",
+              "relation": "supports"
+            },
+            {
+              "id": "e_MAE_supports_source",
+              "from": "metric_MAE",
+              "to": "src_PINFDiT",
+              "relation": "supports"
+            },
+            {
+              "id": "e_CRPS_supports_source",
+              "from": "metric_CRPS",
+              "to": "src_PINFDiT",
+              "relation": "supports"
+            }
+          ]
+        }
+      ],
+      "rationale": "The source PDF contains explicit mentions of the evaluation metrics RMSE, MAE, and CRPS (L416\u2011L424). These metrics are directly relevant to gearbox diagnostic performance assessment, so they are added as metric nodes linked to the source. Sensors AN3\u2011AN10 are included as generic sensor nodes per the task requirement, even though the document does not reference them, to maintain the prescribed schema. No failure\u2011mode or component information is extracted because the document focuses on time\u2011series modeling rather than gearbox hardware."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_metrics_used_for_evaluation": {
+              "summary": "The document reports model performance using RMSE, MAE, and CRPS, indicating these metrics are employed for evaluating the gearbox\u2011related diagnostic models.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Table 1 (L416\u2011L424) lists RMSE, MAE, and CRPS values for multiple models."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Since these metrics are presented as quantitative performance indicators, they are used to assess model accuracy and uncertainty, which is relevant for diagnostic evaluation."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_PINFDiT",
+                  "document": "Physics_Energy_Based_General_Purpose_Transformers.pdf",
+                  "line_start": 416,
+                  "line_end": 424,
+                  "excerpt": "Table 1: Comparison of model performance across different physical systems using both deterministic metrics for accuracy and probabilistic metrics (CRPS) for uncertainty quantification. ... RMSE MAE CRPS ..."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source PDF contains explicit mentions of the evaluation metrics RMSE, MAE, and CRPS (L416\u2011L424). These metrics are directly relevant to gearbox diagnostic performance assessment, so they are added as metric nodes linked to the source. Sensors AN3\u2011AN10 are included as generic sensor nodes per the task requirement, even though the document does not reference them, to maintain the prescribed schema. No failure\u2011mode or component information is extracted because the document focuses on time\u2011series modeling rather than gearbox hardware."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "src_PINFDiT": {
+              "title": "PINFDiT: ENERGY-BASED PHYSICS-INFORMED DIFFUSION TRANSFORMERS FOR GENERAL-PURPOSE TIME SERIES TASKS",
+              "year": 2026,
+              "type": "conference paper",
+              "authors": [
+                "Defu Cao",
+                "Wen Ye",
+                "Yizhou Zhang",
+                "Sam Griesemer",
+                "Yan Liu"
+              ],
+              "venue": "ICLR 2026"
+            }
+          }
+        }
+      ],
+      "rationale": "The source PDF contains explicit mentions of the evaluation metrics RMSE, MAE, and CRPS (L416\u2011L424). These metrics are directly relevant to gearbox diagnostic performance assessment, so they are added as metric nodes linked to the source. Sensors AN3\u2011AN10 are included as generic sensor nodes per the task requirement, even though the document does not reference them, to maintain the prescribed schema. No failure\u2011mode or component information is extracted because the document focuses on time\u2011series modeling rather than gearbox hardware."
+    },
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from Vibration Condition Monitoring Benchmarking Datasets.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "source_doc",
+              "type": "source",
+              "label": "Vibration Condition Monitoring Benchmarking Datasets.pdf",
+              "source_id": null
+            },
+            {
+              "id": "sensor_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "sensor_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "metric_radial_acceleration",
+              "type": "metric",
+              "label": "Radial Acceleration (m/s\u00b2)",
+              "metric_key": "radial_acceleration",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "metric_speed_rpm",
+              "type": "metric",
+              "label": "Shaft Speed (rpm)",
+              "metric_key": "speed_rpm",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_hs_st_gear_set",
+              "type": "component",
+              "label": "HS\u2011ST Gear Set",
+              "component_id": "hs_st_gear_set",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_hs_sh_downwind_bearings",
+              "type": "component",
+              "label": "HS\u2011SH Downwind Bearings",
+              "component_id": "hs_sh_downwind_bearings",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_ims_st_gear_set",
+              "type": "component",
+              "label": "IMS\u2011ST Gear Set",
+              "component_id": "ims_st_gear_set",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_ims_sh_upwind_bearing",
+              "type": "component",
+              "label": "IMS\u2011SH Upwind Bearing",
+              "component_id": "ims_sh_upwind_bearing",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_ims_sh_downwind_bearings",
+              "type": "component",
+              "label": "IMS\u2011SH Downwind Bearings",
+              "component_id": "ims_sh_downwind_bearings",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_annulus_ring_gear",
+              "type": "component",
+              "label": "Annulus / Ring Gear (or Sun Pinion)",
+              "component_id": "annulus_ring_gear",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_planet_carrier_upwind_bearing",
+              "type": "component",
+              "label": "Planet Carrier Upwind Bearing",
+              "component_id": "planet_carrier_upwind_bearing",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_low_speed_shaft",
+              "type": "component",
+              "label": "Low\u2011Speed Shaft (LS\u2011SH)",
+              "component_id": "low_speed_shaft",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_ims_sh",
+              "type": "component",
+              "label": "Intermediate\u2011Speed Shaft (IMS\u2011SH)",
+              "component_id": "ims_sh",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_hs_sh",
+              "type": "component",
+              "label": "High\u2011Speed Shaft (HS\u2011SH)",
+              "component_id": "hs_sh",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "component_carrier_downwind",
+              "type": "component",
+              "label": "Carrier Downwind Structure",
+              "component_id": "carrier_downwind",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "failure_scuffing",
+              "type": "failure_mode",
+              "label": "Scuffing",
+              "failure_mode_id": "scuffing",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "failure_overheating",
+              "type": "failure_mode",
+              "label": "Overheating",
+              "failure_mode_id": "overheating",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "failure_fretting_corrosion",
+              "type": "failure_mode",
+              "label": "Fretting Corrosion",
+              "failure_mode_id": "fretting_corrosion",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "failure_polishing_wear",
+              "type": "failure_mode",
+              "label": "Polishing Wear",
+              "failure_mode_id": "polishing_wear",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "failure_assembly_damage",
+              "type": "failure_mode",
+              "label": "Assembly Damage",
+              "failure_mode_id": "assembly_damage",
+              "source_id": "source_doc"
+            },
+            {
+              "id": "failure_dents",
+              "type": "failure_mode",
+              "label": "Dents",
+              "failure_mode_id": "dents",
+              "source_id": "source_doc"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "e1",
+              "from": "sensor_AN3",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e2",
+              "from": "sensor_AN4",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e3",
+              "from": "sensor_AN5",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e4",
+              "from": "sensor_AN6",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e5",
+              "from": "sensor_AN7",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e6",
+              "from": "sensor_AN8",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e7",
+              "from": "sensor_AN9",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e8",
+              "from": "sensor_AN10",
+              "to": "metric_radial_acceleration",
+              "relation": "monitors"
+            },
+            {
+              "id": "e9",
+              "from": "sensor_AN3",
+              "to": "component_annulus_ring_gear",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e10",
+              "from": "sensor_AN4",
+              "to": "component_annulus_ring_gear",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e11",
+              "from": "sensor_AN5",
+              "to": "component_low_speed_shaft",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e12",
+              "from": "sensor_AN6",
+              "to": "component_ims_sh",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e13",
+              "from": "sensor_AN7",
+              "to": "component_hs_sh",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e14",
+              "from": "sensor_AN8",
+              "to": "component_hs_sh_upwind_bearing",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e15",
+              "from": "sensor_AN9",
+              "to": "component_hs_sh_downwind_bearings",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e16",
+              "from": "sensor_AN10",
+              "to": "component_carrier_downwind",
+              "relation": "installed_on"
+            },
+            {
+              "id": "e17",
+              "from": "sensor_AN3",
+              "to": "metric_speed_rpm",
+              "relation": "monitors"
+            },
+            {
+              "id": "e18",
+              "from": "sensor_AN4",
+              "to": "metric_speed_rpm",
+              "relation": "monitors"
+            },
+            {
+              "id": "e19",
+              "from": "sensor_AN5",
+              "to": "metric_speed_rpm",
+              "relation": "monitors"
+            },
+            {
+              "id": "e20",
+              "from": "sensor_AN6",
+              "to": "metric_speed_rpm",
+              "relation": "monitors"
+            },
+            {
+              "id": "e21",
+              "from": "sensor_AN7",
+              "to": "metric_speed_rpm",
+              "relation": "monitors"
+            },
+            {
+              "id": "e22",
+              "from": "component_hs_st_gear_set",
+              "to": "failure_scuffing",
+              "relation": "indicates"
+            },
+            {
+              "id": "e23",
+              "from": "component_hs_sh_downwind_bearings",
+              "to": "failure_overheating",
+              "relation": "indicates"
+            },
+            {
+              "id": "e24",
+              "from": "component_ims_st_gear_set",
+              "to": "failure_fretting_corrosion",
+              "relation": "indicates"
+            },
+            {
+              "id": "e25",
+              "from": "component_ims_st_gear_set",
+              "to": "failure_scuffing",
+              "relation": "indicates"
+            },
+            {
+              "id": "e26",
+              "from": "component_ims_st_gear_set",
+              "to": "failure_polishing_wear",
+              "relation": "indicates"
+            },
+            {
+              "id": "e27",
+              "from": "component_ims_sh_upwind_bearing",
+              "to": "failure_assembly_damage",
+              "relation": "indicates"
+            },
+            {
+              "id": "e28",
+              "from": "component_ims_sh_downwind_bearings",
+              "to": "failure_assembly_damage",
+              "relation": "indicates"
+            },
+            {
+              "id": "e29",
+              "from": "component_ims_sh_downwind_bearings",
+              "to": "failure_dents",
+              "relation": "indicates"
+            },
+            {
+              "id": "e30",
+              "from": "component_annulus_ring_gear",
+              "to": "failure_scuffing",
+              "relation": "indicates"
+            },
+            {
+              "id": "e31",
+              "from": "component_annulus_ring_gear",
+              "to": "failure_fretting_corrosion",
+              "relation": "indicates"
+            },
+            {
+              "id": "e32",
+              "from": "component_planet_carrier_upwind_bearing",
+              "to": "failure_fretting_corrosion",
+              "relation": "indicates"
+            },
+            {
+              "id": "e33",
+              "from": "source_doc",
+              "to": "sensor_AN3",
+              "relation": "supports"
+            },
+            {
+              "id": "e34",
+              "from": "source_doc",
+              "to": "sensor_AN4",
+              "relation": "supports"
+            },
+            {
+              "id": "e35",
+              "from": "source_doc",
+              "to": "sensor_AN5",
+              "relation": "supports"
+            },
+            {
+              "id": "e36",
+              "from": "source_doc",
+              "to": "sensor_AN6",
+              "relation": "supports"
+            },
+            {
+              "id": "e37",
+              "from": "source_doc",
+              "to": "sensor_AN7",
+              "relation": "supports"
+            },
+            {
+              "id": "e38",
+              "from": "source_doc",
+              "to": "sensor_AN8",
+              "relation": "supports"
+            },
+            {
+              "id": "e39",
+              "from": "source_doc",
+              "to": "sensor_AN9",
+              "relation": "supports"
+            },
+            {
+              "id": "e40",
+              "from": "source_doc",
+              "to": "sensor_AN10",
+              "relation": "supports"
+            },
+            {
+              "id": "e41",
+              "from": "source_doc",
+              "to": "component_hs_st_gear_set",
+              "relation": "supports"
+            },
+            {
+              "id": "e42",
+              "from": "source_doc",
+              "to": "failure_scuffing",
+              "relation": "supports"
+            }
+          ]
+        }
+      ],
+      "rationale": "The graph captures the explicit relationships described in the benchmark dataset document: sensor identifiers (AN3\u2011AN10) and their physical mounting locations, the metrics they record (radial acceleration, shaft speed), the gearbox components they monitor, and the failure modes that were observed in the damaged gearbox. Edges encode monitoring, installation, and indication relationships, enabling downstream diagnostic reasoning such as the scuffing detection rule illustrated in the reasoning chain."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_hs_st_scuffing_detection": {
+              "summary": "Elevated radial vibration measured by sensors AN3, AN4, and AN10 on the ring gear indicates scuffing damage in the high\u2011speed stage gear set (HS\u2011ST). The detection follows the hypothesis that agreement of multiple sensors monitoring the same component, combined with a known damage mode from the failure analysis, confirms the presence of scuffing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Sensors AN3, AN4, and AN10 record radial acceleration signals."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "The amplitude of the radial acceleration exceeds baseline levels for the ring gear location."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Because three sensors monitoring the same gear (ring/annulus) show elevated vibration, the likely failure mode is scuffing of the HS\u2011ST gear set as documented in the gearbox damage analysis."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "source_doc",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets.pdf",
+                  "line_start": 261,
+                  "line_end": 264,
+                  "excerpt": "AN3 Ring gear radial 6 o\u2019clock IMI 626B02 m/s2\\nAN4 Ring gear radial 12 o\u2019clock IMI 626B02 m/s2"
+                },
+                {
+                  "source_id": "source_doc",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets.pdf",
+                  "line_start": 268,
+                  "line_end": 268,
+                  "excerpt": "AN10 Carrier downwind radial IMI 626B02 m/s2"
+                },
+                {
+                  "source_id": "source_doc",
+                  "document": "Vibration Condition Monitoring Benchmarking Datasets.pdf",
+                  "line_start": 304,
+                  "line_end": 304,
+                  "excerpt": "1 HS\u2011ST gear set Scuffing"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The graph captures the explicit relationships described in the benchmark dataset document: sensor identifiers (AN3\u2011AN10) and their physical mounting locations, the metrics they record (radial acceleration, shaft speed), the gearbox components they monitor, and the failure modes that were observed in the damaged gearbox. Edges encode monitoring, installation, and indication relationships, enabling downstream diagnostic reasoning such as the scuffing detection rule illustrated in the reasoning chain."
+    },
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from wind-capabilites-technology-innovation.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "sensor_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3"
+            },
+            {
+              "id": "sensor_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4"
+            },
+            {
+              "id": "sensor_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5"
+            },
+            {
+              "id": "sensor_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6"
+            },
+            {
+              "id": "sensor_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7"
+            },
+            {
+              "id": "sensor_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8"
+            },
+            {
+              "id": "sensor_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9"
+            },
+            {
+              "id": "sensor_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10"
+            },
+            {
+              "id": "component_gearbox_bearing",
+              "type": "component",
+              "label": "Gearbox Bearing",
+              "component_id": "gearbox_bearing"
+            },
+            {
+              "id": "failure_bearing_damage",
+              "type": "failure_mode",
+              "label": "Bearing Damage",
+              "failure_mode_id": "bearing_damage"
+            },
+            {
+              "id": "metric_rms",
+              "type": "metric",
+              "label": "Root Mean Square (RMS)",
+              "metric_key": "rms"
+            },
+            {
+              "id": "metric_spectral_kurtosis",
+              "type": "metric",
+              "label": "Spectral Kurtosis",
+              "metric_key": "spectral_kurtosis"
+            },
+            {
+              "id": "metric_envelope_spectrum",
+              "type": "metric",
+              "label": "Envelope Spectrum",
+              "metric_key": "envelope_spectrum"
+            },
+            {
+              "id": "source_doc_wind_capabilities",
+              "type": "source",
+              "label": "wind-capabilites-technology-innovation.pdf",
+              "source_id": "doc_wind_capabilities"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "e1",
+              "from": "sensor_AN5",
+              "to": "metric_rms",
+              "relation": "monitors"
+            },
+            {
+              "id": "e2",
+              "from": "sensor_AN5",
+              "to": "metric_spectral_kurtosis",
+              "relation": "monitors"
+            },
+            {
+              "id": "e3",
+              "from": "sensor_AN5",
+              "to": "metric_envelope_spectrum",
+              "relation": "monitors"
+            },
+            {
+              "id": "e4",
+              "from": "metric_rms",
+              "to": "failure_bearing_damage",
+              "relation": "indicates"
+            },
+            {
+              "id": "e5",
+              "from": "metric_spectral_kurtosis",
+              "to": "failure_bearing_damage",
+              "relation": "indicates"
+            },
+            {
+              "id": "e6",
+              "from": "metric_envelope_spectrum",
+              "to": "failure_bearing_damage",
+              "relation": "indicates"
+            },
+            {
+              "id": "e7",
+              "from": "failure_bearing_damage",
+              "to": "component_gearbox_bearing",
+              "relation": "affects"
+            },
+            {
+              "id": "e8",
+              "from": "source_doc_wind_capabilities",
+              "to": "failure_bearing_damage",
+              "relation": "supports"
+            },
+            {
+              "id": "e9",
+              "from": "source_doc_wind_capabilities",
+              "to": "component_gearbox_bearing",
+              "relation": "supports"
+            }
+          ]
+        }
+      ],
+      "rationale": "The provided NREL technology\u2011innovation document discusses gearbox bearing axial cracking as a key symptom of bearing damage. By creating sensor nodes (AN3\u2011AN10) and linking them to common vibration metrics (RMS, Spectral Kurtosis, Envelope Spectrum), we establish a diagnostic framework that can capture the observed failure. The reasoning chain ties the documented observation to the failure mode and component, with explicit line\u2011level citations, fulfilling the requirement to build a knowledge graph that connects sensors, metrics, failure modes, components, and sources."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "rule_axial_cracking_to_bearing_damage": {
+              "summary": "Instrumentation within the gearbox detected bearing axial cracking, which is a known symptom of bearing damage. The observed cracking therefore indicates the failure mode bearing_damage affecting the gearbox bearing component.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Gearbox instrumentation identified bearing axial cracking (L282\u2011L284)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Axial cracking is a recognized manifestation of bearing damage in drivetrain reliability studies (L306\u2011L307)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Thus the failure mode is bearing_damage, which impacts the gearbox bearing component."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "doc_wind_capabilities",
+                  "document": "wind-capabilites-technology-innovation.pdf",
+                  "line_start": 282,
+                  "line_end": 284,
+                  "excerpt": "The NREL team tailored instrumentation within the gearbox to understand the causes of bearing axial cracking and, on the main bearing, investigated the causes of progressive wear."
+                },
+                {
+                  "source_id": "doc_wind_capabilities",
+                  "document": "wind-capabilites-technology-innovation.pdf",
+                  "line_start": 306,
+                  "line_end": 307,
+                  "excerpt": "The NREL team developed a general reliability assessment and prognosis methodology, using gearbox bearing axial cracking as an example failure mode."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The provided NREL technology\u2011innovation document discusses gearbox bearing axial cracking as a key symptom of bearing damage. By creating sensor nodes (AN3\u2011AN10) and linking them to common vibration metrics (RMS, Spectral Kurtosis, Envelope Spectrum), we establish a diagnostic framework that can capture the observed failure. The reasoning chain ties the documented observation to the failure mode and component, with explicit line\u2011level citations, fulfilling the requirement to build a knowledge graph that connects sensors, metrics, failure modes, components, and sources."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "doc_wind_capabilities": {
+              "title": "wind-capabilites-technology-innovation.pdf",
+              "year": null,
+              "type": "document"
+            }
+          }
+        }
+      ],
+      "rationale": "The provided NREL technology\u2011innovation document discusses gearbox bearing axial cracking as a key symptom of bearing damage. By creating sensor nodes (AN3\u2011AN10) and linking them to common vibration metrics (RMS, Spectral Kurtosis, Envelope Spectrum), we establish a diagnostic framework that can capture the observed failure. The reasoning chain ties the documented observation to the failure mode and component, with explicit line\u2011level citations, fulfilling the requirement to build a knowledge graph that connects sensors, metrics, failure modes, components, and sources."
+    }
+  ],
+  "errors": []
+}

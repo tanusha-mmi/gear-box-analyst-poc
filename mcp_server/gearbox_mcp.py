@@ -76,7 +76,7 @@ def _load_knowledge():
         _knowledge = KnowledgeStore()
         _baselines = load_baselines()
     except Exception as e:
-        raise RuntimeError(f"Failed to load knowledge/baselines. Run 'python -m src build-baselines' first. Error: {e}")
+        raise RuntimeError(f"Failed to load knowledge/baselines. Run 'py -m src build-baselines' first. Error: {e}")
 
 
 @server.tool()

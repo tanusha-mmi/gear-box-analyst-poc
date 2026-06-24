@@ -31,8 +31,8 @@ dir reports\
 
 For missing cases, run investigation:
 ```bash
-python -m src.gearbox_analyst investigate data/Damaged/D1.mat --output reports/
-python -m src.gearbox_analyst investigate data/Damaged/D2.mat --output reports/
+py -m src.gearbox_analyst investigate data/Damaged/D1.mat --output reports/
+py -m src.gearbox_analyst investigate data/Damaged/D2.mat --output reports/
 # ... continue for all needed cases
 ```
 

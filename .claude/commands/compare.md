@@ -13,13 +13,13 @@ Parse the two recording IDs from the arguments (e.g., "D1 D9").
 
 1. **Investigate first recording:**
    ```bash
-   python -m src.gearbox_analyst investigate data/Damaged/D[ID1].mat --output reports/
+   py -m src.gearbox_analyst investigate data/Damaged/D[ID1].mat --output reports/
    ```
    Load results from case_store.
 
 2. **Investigate second recording:**
    ```bash
-   python -m src.gearbox_analyst investigate data/Damaged/D[ID2].mat --output reports/
+   py -m src.gearbox_analyst investigate data/Damaged/D[ID2].mat --output reports/
    ```
    Load results from case_store.
 

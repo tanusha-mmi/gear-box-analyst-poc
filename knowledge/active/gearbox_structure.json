@@ -148,15 +148,5 @@
     "common_failure_modes": "verified_from_dataset_table_5",
     "reasoning_rules": "engineering_inference"
   },
-  "external_knowledge_files": {
-    "component_registry": "component_registry.json",
-    "frequency_reference": "frequency_reference.json",
-    "bearing_catalog": "bearing_catalog.json",
-    "sensor_locations": "sensor_locations.json",
-    "gear_failures": "gear_failures.json",
-    "gearbox_damage_history": "gearbox_damage_history.json",
-    "analysis_tool_catalog": "analysis_tool_catalog.json",
-    "hypothesis_rules": "hypothesis_rules.json",
-    "baselines": "baselines.json"
-  }
+  "external_knowledge_files": []
 }

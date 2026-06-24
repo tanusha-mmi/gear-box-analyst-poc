@@ -14,11 +14,6 @@ from src.gearbox_analyst.capabilities.knowledge_compile.manifest import (
     ensure_versioned_layout,
 )
 from src.gearbox_analyst.capabilities.knowledge_compile.publish import run_publish, run_rollback
-from src.gearbox_analyst.capabilities.knowledge_compile.golden_kit import (
-    export_golden_kit,
-    restore_golden_kit,
-    verify_golden_prerequisites,
-)
 from src.gearbox_analyst.capabilities.knowledge_compile.reset_for_compile import (
     reset_knowledge_for_compile,
 )
@@ -107,38 +102,6 @@ def build_parser() -> argparse.ArgumentParser:
     rollback_p = sub.add_parser("rollback", help="Restore active/ from a saved version")
     rollback_p.add_argument("--version", required=True, help="e.g. v1")
     rollback_p.add_argument("--skip-eval", action="store_true")
-
-    golden_p = sub.add_parser(
-        "golden",
-        help="Frozen golden kits — export, verify, or restore exact knowledge snapshots",
-    )
-    golden_sub = golden_p.add_subparsers(dest="golden_cmd", required=True)
-
-    golden_export = golden_sub.add_parser("export", help="Freeze knowledge/versions/v5 into golden_knowledge/v5/")
-    golden_export.add_argument("--version", default="v5", help="Knowledge version to freeze (default: v5)")
-
-    golden_verify = golden_sub.add_parser(
-        "verify",
-        help="Verify PDFs, data, sensor assets, and golden checksums before restore",
-    )
-    golden_verify.add_argument("--version", default="v5")
-
-    golden_restore = golden_sub.add_parser(
-        "restore",
-        help="Rebuild knowledge/ from golden_knowledge/v5/ (backs up existing knowledge/ first)",
-    )
-    golden_restore.add_argument("--version", default="v5")
-    golden_restore.add_argument("--skip-eval", action="store_true", help="Skip D1–D10 eval gate after restore")
-    golden_restore.add_argument(
-        "--yes",
-        action="store_true",
-        help="Confirm restore (required unless --verify-only)",
-    )
-    golden_restore.add_argument(
-        "--verify-only",
-        action="store_true",
-        help="Only run prerequisite checks; do not modify knowledge/",
-    )
 
     return parser
 
@@ -278,39 +241,6 @@ def cmd_rollback(args: argparse.Namespace) -> int:
     return 0 if result.success else 1
 
 
-def cmd_golden_export(args: argparse.Namespace) -> int:
-    result = export_golden_kit(version=args.version)
-    for msg in result.messages:
-        print(msg)
-    return 0 if result.success else 1
-
-
-def cmd_golden_verify(args: argparse.Namespace) -> int:
-    result = verify_golden_prerequisites(version=args.version)
-    for msg in result.messages:
-        print(msg)
-    for warning in result.warnings:
-        print(f"Warning: {warning}")
-    if result.errors:
-        print("Errors:")
-        for err in result.errors:
-            print(f"  - {err}")
-    return 0 if result.ok else 1
-
-
-def cmd_golden_restore(args: argparse.Namespace) -> int:
-    if args.verify_only:
-        return cmd_golden_verify(args)
-    if not args.yes:
-        print("Refusing to restore without --yes (or use --verify-only to check inputs only).")
-        print("This backs up knowledge/ then replaces it from golden_knowledge/v5/.")
-        return 1
-    result = restore_golden_kit(version=args.version, skip_eval=args.skip_eval)
-    for msg in result.messages:
-        print(msg)
-    return 0 if result.success else 1
-
-
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.knowledge_cmd == "status":
@@ -325,13 +255,6 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_publish(args)
     if args.knowledge_cmd == "rollback":
         return cmd_rollback(args)
-    if args.knowledge_cmd == "golden":
-        if args.golden_cmd == "export":
-            return cmd_golden_export(args)
-        if args.golden_cmd == "verify":
-            return cmd_golden_verify(args)
-        if args.golden_cmd == "restore":
-            return cmd_golden_restore(args)
     return 1
 
 

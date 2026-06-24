@@ -241,24 +241,6 @@ Typical next step: `knowledge compile --bootstrap-graph --full-document`
 
 ---
 
-### `knowledge golden`
-
-Frozen golden kits — export, verify, or restore exact knowledge snapshots (`golden_knowledge/v5/`).
-
-```bash
-py -m src.gearbox_analyst knowledge golden export
-py -m src.gearbox_analyst knowledge golden verify
-py -m src.gearbox_analyst knowledge golden restore --yes
-```
-
-| Subcommand | Flags | What it does |
-|------------|-------|----------------|
-| `export` | `--version v5` (default) | Freeze `knowledge/versions/v5/` + manifest + checksums into `golden_knowledge/v5/` |
-| `verify` | `--version v5` | Check PDFs, vibration data, sensor assets, and golden checksums |
-| `restore` | `--yes`, `--verify-only`, `--skip-eval` | Rebuild `knowledge/` from golden kit (backs up existing first) |
-
----
-
 ## Deterministic pipeline (Phase 1)
 
 Fixed one-shot pipeline (no agent loop). Useful for comparison and baselines.
@@ -325,7 +307,7 @@ py -m src dev <subcommand>
 
 | Command | What it does |
 |---------|----------------|
-| `py -m pytest tests/ -v` | Golden investigations, knowledge compile, golden kit, sensor diagram, reasoning schema |
+| `py -m pytest tests/ -v` | Investigation behavior, knowledge compile, sensor diagram, reasoning schema |
 | `py knowledge/_validate_consistency.py` | Validate JSON consistency in `knowledge/active/` |
 | `py knowledge/_validate_consistency.py knowledge/versions/v1` | Validate a specific version snapshot |
 
@@ -393,7 +375,6 @@ py -m src.gearbox_analyst investigate data/Damaged/D1.mat --planner llm
 | `docs/research/staged/` | Compiled sources awaiting `knowledge publish` |
 | `docs/research/integrated/` | Published sources (in `knowledge/active/`) |
 | `docs/research/*.md` | Published research corpus (RAG for `--narrate --rag`) |
-| `golden_knowledge/v5/` | Frozen knowledge kit (export/restore) |
 | `docs/assets/nrel_grc_sensors/` | Sensor diagram assets for report maps |
 
 ---

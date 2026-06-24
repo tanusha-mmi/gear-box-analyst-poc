@@ -75,6 +75,140 @@
       ],
       "detectable_by_vibration": true,
       "damage_location_id": "damage_7"
+    },
+    {
+      "damage_number": 1,
+      "component": "hss_gear_set",
+      "failure_modes": [
+        "scuffing"
+      ],
+      "damage_location_id": "damage_1"
+    },
+    {
+      "damage_number": 2,
+      "component": "hss_downwind_bearing",
+      "failure_modes": [
+        "overheating"
+      ],
+      "damage_location_id": "damage_2"
+    },
+    {
+      "damage_number": 3,
+      "component": "iss_gear_set",
+      "failure_modes": [
+        "fretting_corrosion",
+        "scuffing",
+        "polishing_wear"
+      ],
+      "damage_location_id": "damage_3"
+    },
+    {
+      "damage_number": 1,
+      "component": "",
+      "failure_modes": [],
+      "damage_location_id": "damage_1"
+    },
+    {
+      "damage_number": 1,
+      "component": "HSS pinion",
+      "failure_modes": [
+        "fm_1"
+      ],
+      "damage_location_id": "damage_1"
+    },
+    {
+      "damage_number": 2,
+      "component": "HSS downwind bearing",
+      "failure_modes": [
+        "fm_2"
+      ],
+      "damage_location_id": "damage_2"
+    },
+    {
+      "damage_number": 3,
+      "component": "ISS gear",
+      "failure_modes": [
+        "fm_3"
+      ],
+      "damage_location_id": "damage_3"
+    },
+    {
+      "damage_number": 4,
+      "component": "ISS upwind bearing",
+      "failure_modes": [
+        "fm_4"
+      ],
+      "damage_location_id": "damage_4"
+    },
+    {
+      "damage_number": 5,
+      "component": "ISS downwind bearing",
+      "failure_modes": [
+        "fm_5"
+      ],
+      "damage_location_id": "damage_5"
+    },
+    {
+      "damage_number": 1,
+      "component": "HS-ST gear set",
+      "failure_modes": [
+        "Scuffing"
+      ],
+      "damage_location_id": "damage_1"
+    },
+    {
+      "damage_number": 2,
+      "component": "HS-SH downwind bearings",
+      "failure_modes": [
+        "Overheating"
+      ],
+      "damage_location_id": "damage_2"
+    },
+    {
+      "damage_number": 3,
+      "component": "IMS-ST gear set",
+      "failure_modes": [
+        "Fretting corrosion",
+        "Scuffing",
+        "Polishing wear"
+      ],
+      "damage_location_id": "damage_3"
+    },
+    {
+      "damage_number": 4,
+      "component": "IMS-SH upwind bearing",
+      "failure_modes": [
+        "Assembly damage",
+        "Scuffing",
+        "Dents"
+      ],
+      "damage_location_id": "damage_4"
+    },
+    {
+      "damage_number": 5,
+      "component": "IMS-SH downwind bearings",
+      "failure_modes": [
+        "Assembly damage",
+        "Dents"
+      ],
+      "damage_location_id": "damage_5"
+    },
+    {
+      "damage_number": 6,
+      "component": "Annulus/ring gear or sun pinion",
+      "failure_modes": [
+        "Scuffing and polishing",
+        "Fretting corrosion"
+      ],
+      "damage_location_id": "damage_6"
+    },
+    {
+      "damage_number": 7,
+      "component": "Planet carrier upwind bearing",
+      "failure_modes": [
+        "Fretting corrosion"
+      ],
+      "damage_location_id": "damage_7"
     }
   ],
   "observed_damage": {

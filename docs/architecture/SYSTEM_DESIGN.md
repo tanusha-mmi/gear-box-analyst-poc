@@ -129,8 +129,8 @@ Scorecard JSON comparing top hypothesis vs NREL ground truth for D1–D10 and he
 | **1 — Deterministic pipeline** | Done | `analyze`, screening, analysis plan, evidence, hypotheses |
 | **2 — Agentic loop** | Done | Orchestrator, heuristic planner, policy, tool registry, reports |
 | **3 — LLM assistance** | Optional | LLM planner (gated), narrator (`--narrate`), RAG (`--rag`) |
-| **4 — Knowledge versioning** | Done | Compile, publish, rollback, golden kit |
-| **5 — Evaluation harness** | Done | `eval`, `planner-gate`, golden investigation tests |
+| **4 — Knowledge versioning** | Done | Compile, publish, rollback |
+| **5 — Evaluation harness** | Done | `eval`, `planner-gate`, investigation behavior tests |
 
 ---
 

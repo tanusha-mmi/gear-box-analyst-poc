@@ -1,0 +1,58 @@
+{
+  "source": "NREL Vibration Condition Monitoring Benchmarking Datasets; inspected H1.mat and D1.mat",
+  "file_format": "matlab_v7_mat",
+  "sample_rate_hz": 40000,
+  "units": "m/s^2",
+  "duration_seconds_per_file": 60,
+  "samples_per_channel": 2400000,
+  "sensor_variable_names": [
+    "AN3",
+    "AN4",
+    "AN5",
+    "AN6",
+    "AN7",
+    "AN8",
+    "AN9",
+    "AN10"
+  ],
+  "healthy_files": {
+    "directory": "data/Healthy",
+    "naming_pattern": "H{n}.mat",
+    "count": 10,
+    "extra_channels": [
+      "Speed"
+    ],
+    "speed_channel": {
+      "variable_name": "Speed",
+      "interpretation": "not_hss_rpm",
+      "note": "NREL PDF section 3.3: healthy Speed format differs from damaged. Values roughly -0.4 to 5.3 \u2014 do not use as RPM.",
+      "use_nominal_hss_rpm": 1800
+    }
+  },
+  "damaged_files": {
+    "directory": "data/Damaged",
+    "naming_pattern": "D{n}.mat",
+    "count": 10,
+    "extra_channels": [
+      "Speed",
+      "Torque"
+    ],
+    "speed_channel": {
+      "variable_name": "Speed",
+      "interpretation": "hss_rpm",
+      "derivation": "mean_of_speed_array"
+    }
+  },
+  "operating_condition": {
+    "main_shaft_rpm": 22.09,
+    "nominal_hss_rpm": 1800,
+    "electric_power_percent": 50,
+    "high_speed_shaft_rpm": 1800
+  },
+  "condition_detection": {
+    "by_path_substring": {
+      "Healthy": "healthy",
+      "Damaged": "damaged"
+    }
+  }
+}

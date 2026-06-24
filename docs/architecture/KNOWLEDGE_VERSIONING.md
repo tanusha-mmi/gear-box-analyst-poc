@@ -16,8 +16,6 @@ knowledge/
     REVIEW.md
     sources/
 
-golden_knowledge/v5/         # frozen export (checksums, manifest, sources.json)
-
 docs/research/
   inbox/                     # new .md / .pdf awaiting compile
   staged/{proposal_id}/      # compiled, awaiting publish
@@ -88,9 +86,6 @@ docs/research/integrated/
 | `knowledge publish --proposal ID --skip-eval` | Dev only — skip eval gate |
 | `knowledge publish --proposal ID --skip-tests` | Dev only — skip pytest |
 | `knowledge rollback --version vN` | Restore a saved version |
-| `knowledge golden export` | Freeze `versions/v5` → `golden_knowledge/v5/` |
-| `knowledge golden verify` | Check prerequisites and checksums |
-| `knowledge golden restore --yes` | Rebuild `knowledge/` from golden kit |
 
 ## What compile can change
 
@@ -111,18 +106,6 @@ All files in `PATCHABLE_FILES` (everything except `baselines.json`):
 3. Benchmark `eval` — damaged pass rate must not regress vs `manifest.last_eval_pass_rate`
 
 Failed publish rolls back `active/` to the pre-publish snapshot.
-
-## Golden kit
-
-For reproducible environments or disaster recovery:
-
-```bash
-py -m src.gearbox_analyst knowledge golden export --version v5
-py -m src.gearbox_analyst knowledge golden verify
-py -m src.gearbox_analyst knowledge golden restore --yes
-```
-
-Golden restore backs up existing `knowledge/`, copies all 15 JSON files to `active/` and `versions/v5/`, restores manifest, and runs eval gate (unless `--skip-eval`).
 
 ## Rollback
 

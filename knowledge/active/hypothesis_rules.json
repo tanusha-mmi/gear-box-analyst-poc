@@ -419,6 +419,127 @@
         ]
       },
       "note": "Based on description of modulation in gearboxes where gear mesh frequency is modulated by rotor speed, producing sidebands."
+    },
+    {
+      "id": "bearing_inner_race_peak_ims_upwind_1800",
+      "failure_mode": "inner race spall",
+      "component": "intermediate speed shaft upwind bearing",
+      "source_ids": [
+        "1048981.pdf"
+      ],
+      "confidence_if_matched": "high",
+      "evidence_pattern": {
+        "sensors": [
+          "AN6"
+        ],
+        "analyses": [
+          "envelope"
+        ],
+        "conditions": []
+      },
+      "note": "Envelope spectrum for AN6 shows a peak at 73\u202fHz corresponding to the inner\u2011race ball pass frequency (BPFI) of the intermediate speed shaft up\u2011wind bearing."
+    },
+    {
+      "id": "bearing_inner_race_peak_hss_downwind_1800",
+      "failure_mode": "inner race spall",
+      "component": "high speed shaft downwind bearing",
+      "source_ids": [
+        "1048981.pdf"
+      ],
+      "confidence_if_matched": "high",
+      "evidence_pattern": {
+        "sensors": [
+          "AN6",
+          "AN7"
+        ],
+        "analyses": [
+          "envelope"
+        ],
+        "conditions": []
+      },
+      "note": "Envelope spectra for AN6 and AN7 show peaks at ~345\u202fHz matching the calculated BPFI of the high\u2011speed shaft down\u2011wind bearing."
+    },
+    {
+      "id": "envelope_bearing_peak_detection",
+      "failure_mode": "bearing_defect",
+      "component": "bearing",
+      "source_ids": [
+        "envelope_analysis.pdf"
+      ],
+      "confidence_if_matched": "high",
+      "evidence_pattern": {
+        "sensors": [],
+        "analyses": [
+          "envelope"
+        ],
+        "conditions": [
+          "peaks at bearing characteristic frequencies in envelope spectrum"
+        ]
+      },
+      "note": "Envelope analysis reveals peaks at RPFO, BPFI, BSF, and FTF indicating bearing faults."
+    },
+    {
+      "id": "ims_weak_signature_rule",
+      "failure_mode": "intermediate_stage_gear_damage",
+      "component": "intermediate_stage",
+      "source_ids": [
+        "nrel_grc_benchmark"
+      ],
+      "confidence_if_matched": "medium",
+      "evidence_pattern": {
+        "sensors": [
+          "AN6"
+        ],
+        "analyses": [
+          "trend_analysis"
+        ],
+        "conditions": [
+          "RMS screening normal"
+        ]
+      },
+      "note": "Weak single-file vibration signatures on AN6 indicate IMS gear damage."
+    },
+    {
+      "id": "high_speed_scuffing_rule",
+      "failure_mode": "high_speed_stage_scuffing",
+      "component": "high_speed_stage",
+      "source_ids": [
+        "nrel_grc_benchmark"
+      ],
+      "confidence_if_matched": "high",
+      "evidence_pattern": {
+        "sensors": [
+          "AN7"
+        ],
+        "analyses": [
+          "spectral_harmonic"
+        ],
+        "conditions": [
+          "elevated_harmonic_near_660Hz"
+        ]
+      },
+      "note": "Elevated gear mesh harmonics near 660\u202fHz on AN7 indicate HS\u2011ST scuffing."
+    },
+    {
+      "id": "bearing_defect_envelope_rule",
+      "failure_mode": "bearing_defect",
+      "component": "high_speed_shaft",
+      "source_ids": [
+        "nrel_grc_benchmark"
+      ],
+      "confidence_if_matched": "high",
+      "evidence_pattern": {
+        "sensors": [
+          "AN9"
+        ],
+        "analyses": [
+          "envelope"
+        ],
+        "conditions": [
+          "bearing_defect_implicated"
+        ]
+      },
+      "note": "Envelope analysis on AN9 supports bearing defect discrimination (BPFI/BPFO)."
     }
   ],
   "disambiguation_matrix": {

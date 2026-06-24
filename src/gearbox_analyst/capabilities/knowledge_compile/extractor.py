@@ -14,8 +14,16 @@ from src.gearbox_analyst.capabilities.knowledge_compile.asset_schemas import (
     ASSET_EXTRACTION_SCHEMA,
     patches_from_asset_extractions,
 )
+from src.gearbox_analyst.capabilities.knowledge_compile.extraction_contract import (
+    CANONICAL_FORMAT_RULES,
+    format_retry_feedback,
+    normalize_extraction,
+    validate_extraction,
+)
 from src.gearbox_analyst.capabilities.knowledge_compile.pdf_text import extract_pdf_text
 from src.gearbox_analyst.capabilities.knowledge_compile.proposal import ProposalPatch
+
+MAX_EXTRACTION_ATTEMPTS = 3
 
 EXTRACTION_SCHEMA = """
 Return ONLY valid JSON with this shape (no markdown fences):
@@ -223,6 +231,7 @@ def _build_patches_from_extraction(
     *,
     source_doc: str,
 ) -> list[ProposalPatch]:
+    extraction = normalize_extraction(extraction)
     patches: list[ProposalPatch] = []
     rationale = extraction.get("rationale", f"Derived from {source_doc}")
 
@@ -400,8 +409,9 @@ def _extract_patches_from_text(
         "for those rule ids (exact keys from chain_ids) with source_citations using line_start/line_end "
         "from document_text L{n}: prefixes, document filename, and excerpt quotes. "
         "Do not invent new rule ids. "
-        "Output must match the JSON schema exactly."
+        "Output must match the JSON schema exactly — use canonical IDs and nested hz_at_1800/hz_at_1200 objects."
         + EXTRACTION_SCHEMA
+        + CANONICAL_FORMAT_RULES
     )
     if chunk_note:
         system += f"\n\nDocument section: {chunk_note}"
@@ -414,11 +424,39 @@ def _extract_patches_from_text(
         max_doc_chars=max_doc_chars,
         max_prompt_chars=max_prompt_chars,
     )
-    raw = client.complete(system, user, temperature=0.1)
-    if not raw:
-        raise RuntimeError(f"LLM returned no extraction for {doc_path.name}{chunk_note}")
 
-    extraction = _parse_llm_extraction(raw)
+    extraction: dict[str, Any] | None = None
+    last_errors: list[str] = []
+    for attempt in range(1, MAX_EXTRACTION_ATTEMPTS + 1):
+        attempt_user = user
+        if last_errors:
+            attempt_user = user + "\n\n" + format_retry_feedback(last_errors)
+
+        raw = client.complete(system, attempt_user, temperature=0.1)
+        if not raw:
+            raise RuntimeError(f"LLM returned no extraction for {doc_path.name}{chunk_note}")
+
+        candidate = normalize_extraction(_parse_llm_extraction(raw))
+        errors = validate_extraction(candidate)
+        if not errors:
+            extraction = candidate
+            break
+        last_errors = errors
+        from src.gearbox_analyst.capabilities.knowledge_compile.progress import log_compile
+
+        log_compile(
+            f"  extraction validation failed (attempt {attempt}/{MAX_EXTRACTION_ATTEMPTS}): "
+            f"{errors[0]}"
+            + (f" (+{len(errors) - 1} more)" if len(errors) > 1 else "")
+        )
+
+    if extraction is None:
+        detail = "; ".join(last_errors[:5])
+        raise RuntimeError(
+            f"Extraction for {doc_path.name}{chunk_note} failed validation after "
+            f"{MAX_EXTRACTION_ATTEMPTS} attempts: {detail}"
+        )
+
     return _build_patches_from_extraction(extraction, source_doc=doc_path.name)
 
 

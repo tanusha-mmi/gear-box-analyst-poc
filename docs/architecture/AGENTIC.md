@@ -89,7 +89,7 @@ src/gearbox_analyst/
     reports/            Agentic + deterministic markdown, sensor diagram
     evaluation/         Benchmark harness, planner gate
     trend/              Multi-recording RMS drift (D1–D10)
-    knowledge_compile/  LLM extract, publish, golden kit
+    knowledge_compile/  LLM extract, publish, rollback
   infrastructure/     loaders, persistence, llm, observability, env
   interfaces/cli/     app.py (router), agentic.py, deterministic.py, knowledge.py
 ```
@@ -178,7 +178,7 @@ Agentic reports (`write_investigation_report`) include:
 | `eval` | Score D1–D10 failure-mode hits + H1–H10 healthy sanity |
 | `planner-gate` | Compare heuristic vs LLM on full benchmark; writes `reports/planner_gate.json` |
 
-Golden tests in `tests/test_golden_investigations.py` lock expected behavior for D1, D2, H1.
+Behavior tests in `tests/test_golden_investigations.py` lock expected behavior for D1, D2, H1.
 
 ---
 
@@ -200,7 +200,7 @@ py -m src.gearbox_analyst investigate-batch
 py -m src.gearbox_analyst knowledge status
 py -m src.gearbox_analyst knowledge compile
 py -m src.gearbox_analyst knowledge publish --proposal {id}
-py -m src.gearbox_analyst knowledge golden restore --yes
+py -m src.gearbox_analyst knowledge rollback --version v5
 
 # Benchmark + LLM planner gate
 py -m src.gearbox_analyst eval

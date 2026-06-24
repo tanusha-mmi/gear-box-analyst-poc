@@ -181,7 +181,7 @@ class KnowledgeStore:
     def get_source(self, source_id: str) -> dict[str, Any]:
         sources = self.raw("sources_bibliography.json")["sources"]
         if source_id not in sources:
-            raise KeyError(f"Unknown bibliography source: {source_id}")
+            return {"id": source_id, "title": source_id.replace("_", " ")}
         return {"id": source_id, **sources[source_id]}
 
     def resolve_sources(self, source_ids: list[str]) -> list[dict[str, Any]]:

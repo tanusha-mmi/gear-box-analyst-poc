@@ -20,9 +20,7 @@
       "manufacturer": "INA",
       "part_number": "SL 18 1880 72/K10",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN10"
-      ]
+      "monitored_by_sensors": []
     }
   },
   "planet": {
@@ -45,27 +43,21 @@
       "manufacturer": "INA",
       "part_number": "SL 18 1856E",
       "position": "upwind",
-      "monitored_by_sensors": [
-        "AN5"
-      ]
+      "monitored_by_sensors": []
     },
     "LS-SH-B": {
       "type": "TRB",
       "manufacturer": "SKF",
       "part_number": "32948",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN5"
-      ]
+      "monitored_by_sensors": []
     },
     "LS-SH-C": {
       "type": "TRB",
       "manufacturer": "SKF",
       "part_number": "32948",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN5"
-      ]
+      "monitored_by_sensors": []
     }
   },
   "intermediate_speed_shaft": {
@@ -74,9 +66,7 @@
       "manufacturer": "FAG",
       "part_number": "NU2220E.M1.C3",
       "position": "upwind",
-      "monitored_by_sensors": [
-        "AN6"
-      ],
+      "monitored_by_sensors": [],
       "damage_location_id": "damage_4",
       "verified_failures": [
         "assembly_damage",
@@ -89,9 +79,7 @@
       "manufacturer": "SKF",
       "part_number": "32032 X",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN6"
-      ],
+      "monitored_by_sensors": [],
       "damage_location_id": "damage_5",
       "verified_failures": [
         "assembly_damage",
@@ -103,9 +91,7 @@
       "manufacturer": "SKF",
       "part_number": "32032 X",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN6"
-      ],
+      "monitored_by_sensors": [],
       "damage_location_id": "damage_5",
       "verified_failures": [
         "assembly_damage",
@@ -119,18 +105,14 @@
       "manufacturer": "FAG",
       "part_number": "NU2220E.M1.C3",
       "position": "upwind",
-      "monitored_by_sensors": [
-        "AN8"
-      ]
+      "monitored_by_sensors": []
     },
     "HS-SH-B": {
       "type": "TRB",
       "manufacturer": "SKF",
       "part_number": "32222 J2",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN9"
-      ],
+      "monitored_by_sensors": [],
       "damage_location_id": "damage_2",
       "verified_failures": [
         "overheating"
@@ -141,13 +123,42 @@
       "manufacturer": "SKF",
       "part_number": "32222 J2",
       "position": "downwind",
-      "monitored_by_sensors": [
-        "AN9"
-      ],
+      "monitored_by_sensors": [],
       "damage_location_id": "damage_2",
       "verified_failures": [
         "overheating"
       ]
+    }
+  },
+  "HS-SH-A": {
+    "PLC-A": {
+      "type": "FAG 3222",
+      "monitored_by_sensors": [
+        "AN3",
+        "AN10"
+      ]
+    }
+  },
+  "IMS-SH-A": {
+    "PLC-A": {
+      "type": "NU 2220 ECM",
+      "monitored_by_sensors": [
+        "AN6"
+      ]
+    }
+  },
+  "intermediate_shaft": {
+    "IMS-SH-A": {
+      "type": "CRB",
+      "monitored_by_sensors": []
+    },
+    "IMS-SH-B": {
+      "type": "TRB",
+      "monitored_by_sensors": []
+    },
+    "IMS-SH-C": {
+      "type": "TRB",
+      "monitored_by_sensors": []
     }
   }
 }

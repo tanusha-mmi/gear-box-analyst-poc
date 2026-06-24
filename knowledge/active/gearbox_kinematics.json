@@ -359,5 +359,6 @@
     "analysis_tool_catalog": "analysis_tool_catalog.json",
     "hypothesis_rules": "hypothesis_rules.json",
     "baselines": "baselines.json"
-  }
+  },
+  "reasoning_priority": {}
 }

@@ -1,0 +1,475 @@
+{
+  "version": "1.0",
+  "provenance": "LLM bootstrap from 1048981.pdf",
+  "nodes": [
+    {
+      "id": "src_1048981",
+      "type": "source",
+      "label": "1048981.pdf",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN3",
+      "type": "sensor",
+      "label": "AN3",
+      "sensor_id": "AN3",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN4",
+      "type": "sensor",
+      "label": "AN4",
+      "sensor_id": "AN4",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN5",
+      "type": "sensor",
+      "label": "AN5",
+      "sensor_id": "AN5",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN6",
+      "type": "sensor",
+      "label": "AN6",
+      "sensor_id": "AN6",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN7",
+      "type": "sensor",
+      "label": "AN7",
+      "sensor_id": "AN7",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN8",
+      "type": "sensor",
+      "label": "AN8",
+      "sensor_id": "AN8",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN9",
+      "type": "sensor",
+      "label": "AN9",
+      "sensor_id": "AN9",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "s_AN10",
+      "type": "sensor",
+      "label": "AN10",
+      "sensor_id": "AN10",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_ring_gear",
+      "type": "component",
+      "label": "Ring Gear",
+      "component_id": "ring_gear",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_low_speed_shaft",
+      "type": "component",
+      "label": "Low Speed Shaft (LSS)",
+      "component_id": "low_speed_shaft",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_intermediate_shaft",
+      "type": "component",
+      "label": "Intermediate Speed Shaft (ISS)",
+      "component_id": "intermediate_shaft",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_high_speed_shaft",
+      "type": "component",
+      "label": "High Speed Shaft (HSS)",
+      "component_id": "high_speed_shaft",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_planet_carrier",
+      "type": "component",
+      "label": "Planet Carrier (PLC)",
+      "component_id": "planet_carrier",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_hss_upwind_bearing",
+      "type": "component",
+      "label": "HSS Upwind Bearing",
+      "component_id": "hss_upwind_bearing",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_hss_downwind_bearing",
+      "type": "component",
+      "label": "HSS Downwind Bearing",
+      "component_id": "hss_downwind_bearing",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_iss_upwind_bearing",
+      "type": "component",
+      "label": "ISS Upwind Bearing",
+      "component_id": "iss_upwind_bearing",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_iss_downwind_bearing",
+      "type": "component",
+      "label": "ISS Downwind Bearing",
+      "component_id": "iss_downwind_bearing",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_lss_downwind_bearing",
+      "type": "component",
+      "label": "LSS Downwind Bearing",
+      "component_id": "lss_downwind_bearing",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_hss_gear_set",
+      "type": "component",
+      "label": "High Speed Stage Gear Set",
+      "component_id": "hss_gear_set",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_iss_gear_set",
+      "type": "component",
+      "label": "Intermediate Speed Gear Set",
+      "component_id": "iss_gear_set",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_annulus_gear",
+      "type": "component",
+      "label": "Annulus / Ring Gear",
+      "component_id": "annulus_gear",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_sun_pinion",
+      "type": "component",
+      "label": "Sun Pinion",
+      "component_id": "sun_pinion",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_oil_transfer_ring",
+      "type": "component",
+      "label": "Oil Transfer Ring (Planet Carrier)",
+      "component_id": "oil_transfer_ring",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_lss_seal_plate",
+      "type": "component",
+      "label": "LSS Seal Plate",
+      "component_id": "lss_seal_plate",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "c_hss_shaft",
+      "type": "component",
+      "label": "HSS Shaft",
+      "component_id": "hss_shaft",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_scuffing",
+      "type": "failure_mode",
+      "label": "Scuffing",
+      "failure_mode_id": "scuffing",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_overheating",
+      "type": "failure_mode",
+      "label": "Overheating",
+      "failure_mode_id": "overheating",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_fretting_corrosion",
+      "type": "failure_mode",
+      "label": "Fretting Corrosion",
+      "failure_mode_id": "fretting_corrosion",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_polishing_wear",
+      "type": "failure_mode",
+      "label": "Polishing Wear",
+      "failure_mode_id": "polishing_wear",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_plastic_deformation",
+      "type": "failure_mode",
+      "label": "Plastic Deformation",
+      "failure_mode_id": "plastic_deformation",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_false_brinnelling",
+      "type": "failure_mode",
+      "label": "False Brinelling",
+      "failure_mode_id": "false_brinnelling",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_debris_dents",
+      "type": "failure_mode",
+      "label": "Debris Dents",
+      "failure_mode_id": "debris_dents",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_contact_corrosion",
+      "type": "failure_mode",
+      "label": "Contact Corrosion",
+      "failure_mode_id": "contact_corrosion",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_abrasion",
+      "type": "failure_mode",
+      "label": "Abrasion",
+      "failure_mode_id": "abrasion",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_misalignment",
+      "type": "failure_mode",
+      "label": "Misalignment",
+      "failure_mode_id": "misalignment",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "fm_adhesive_wear",
+      "type": "failure_mode",
+      "label": "Adhesive Wear",
+      "failure_mode_id": "adhesive_wear",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "m_ser",
+      "type": "metric",
+      "label": "Sideband Energy Ratio (SER)",
+      "metric_key": "ser",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "m_envelope",
+      "type": "metric",
+      "label": "Acceleration Envelope (BPFI/BPFO)",
+      "metric_key": "envelope",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "m_rms",
+      "type": "metric",
+      "label": "Root Mean Square (RMS)",
+      "metric_key": "rms",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "m_crest_factor",
+      "type": "metric",
+      "label": "Crest Factor (CF)",
+      "metric_key": "crest_factor",
+      "source_id": "src_1048981"
+    },
+    {
+      "id": "m_kurtosis",
+      "type": "metric",
+      "label": "Kurtosis",
+      "metric_key": "kurtosis",
+      "source_id": "src_1048981"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "s_AN3",
+      "to": "c_ring_gear",
+      "relation": "monitors"
+    },
+    {
+      "id": "e2",
+      "from": "s_AN4",
+      "to": "c_ring_gear",
+      "relation": "monitors"
+    },
+    {
+      "id": "e3",
+      "from": "s_AN5",
+      "to": "c_low_speed_shaft",
+      "relation": "monitors"
+    },
+    {
+      "id": "e4",
+      "from": "s_AN6",
+      "to": "c_intermediate_shaft",
+      "relation": "monitors"
+    },
+    {
+      "id": "e5",
+      "from": "s_AN7",
+      "to": "c_high_speed_shaft",
+      "relation": "monitors"
+    },
+    {
+      "id": "e6",
+      "from": "s_AN8",
+      "to": "c_hss_upwind_bearing",
+      "relation": "monitors"
+    },
+    {
+      "id": "e7",
+      "from": "s_AN9",
+      "to": "c_hss_downwind_bearing",
+      "relation": "monitors"
+    },
+    {
+      "id": "e8",
+      "from": "s_AN10",
+      "to": "c_planet_carrier",
+      "relation": "monitors"
+    },
+    {
+      "id": "e9",
+      "from": "s_AN3",
+      "to": "m_ser",
+      "relation": "supports"
+    },
+    {
+      "id": "e10",
+      "from": "s_AN4",
+      "to": "m_ser",
+      "relation": "supports"
+    },
+    {
+      "id": "e11",
+      "from": "s_AN7",
+      "to": "m_ser",
+      "relation": "supports"
+    },
+    {
+      "id": "e12",
+      "from": "s_AN6",
+      "to": "m_envelope",
+      "relation": "supports"
+    },
+    {
+      "id": "e13",
+      "from": "s_AN7",
+      "to": "m_envelope",
+      "relation": "supports"
+    },
+    {
+      "id": "e14",
+      "from": "s_AN8",
+      "to": "m_envelope",
+      "relation": "supports"
+    },
+    {
+      "id": "e15",
+      "from": "s_AN9",
+      "to": "m_envelope",
+      "relation": "supports"
+    },
+    {
+      "id": "e16",
+      "from": "m_ser",
+      "to": "fm_scuffing",
+      "relation": "indicates"
+    },
+    {
+      "id": "e17",
+      "from": "m_envelope",
+      "to": "fm_fretting_corrosion",
+      "relation": "indicates"
+    },
+    {
+      "id": "e18",
+      "from": "m_envelope",
+      "to": "fm_overheating",
+      "relation": "indicates"
+    },
+    {
+      "id": "e19",
+      "from": "c_hss_gear_set",
+      "to": "fm_scuffing",
+      "relation": "affects"
+    },
+    {
+      "id": "e20",
+      "from": "c_hss_downwind_bearing",
+      "to": "fm_overheating",
+      "relation": "affects"
+    },
+    {
+      "id": "e21",
+      "from": "c_iss_gear_set",
+      "to": "fm_fretting_corrosion",
+      "relation": "affects"
+    },
+    {
+      "id": "e22",
+      "from": "c_iss_upwind_bearing",
+      "to": "fm_plastic_deformation",
+      "relation": "affects"
+    },
+    {
+      "id": "e23",
+      "from": "c_iss_upwind_bearing",
+      "to": "fm_false_brinnelling",
+      "relation": "affects"
+    },
+    {
+      "id": "e24",
+      "from": "c_iss_upwind_bearing",
+      "to": "fm_debris_dents",
+      "relation": "affects"
+    },
+    {
+      "id": "e25",
+      "from": "c_iss_upwind_bearing",
+      "to": "fm_contact_corrosion",
+      "relation": "affects"
+    },
+    {
+      "id": "e26",
+      "from": "c_lss_downwind_bearing",
+      "to": "fm_abrasion",
+      "relation": "affects"
+    },
+    {
+      "id": "e27",
+      "from": "c_hss_shaft",
+      "to": "fm_misalignment",
+      "relation": "affects"
+    },
+    {
+      "id": "e28",
+      "from": "c_sun_thrust_ring",
+      "to": "fm_fretting_corrosion",
+      "relation": "affects"
+    },
+    {
+      "id": "e29",
+      "from": "c_sun_thrust_ring",
+      "to": "fm_adhesive_wear",
+      "relation": "affects"
+    }
+  ]
+}

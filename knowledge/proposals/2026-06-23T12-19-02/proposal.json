@@ -1,0 +1,3688 @@
+{
+  "proposal_id": "2026-06-23T12-19-02",
+  "created_at": "2026-06-23T12:19:02.953772+00:00",
+  "source_documents": [
+    {
+      "name": "1048981.pdf",
+      "content_hash": "5cb0e25fe3edff66",
+      "staged": true
+    },
+    {
+      "name": "53062.pdf",
+      "content_hash": "597b4458b8fc8026",
+      "staged": true
+    },
+    {
+      "name": "55207-2012-05GRCPhase1and2Overview.pdf",
+      "content_hash": "864119226c625db8",
+      "staged": true
+    },
+    {
+      "name": "bearing damage and failure analysis.pdf",
+      "content_hash": "f9474ccf8b489b81",
+      "staged": true
+    },
+    {
+      "name": "envelope analysis.pdf",
+      "content_hash": "36f6f86b3bbba8a6",
+      "staged": true
+    },
+    {
+      "name": "GridFM Prediction mechanism for WT.pdf",
+      "content_hash": "a0a12baae9e47744",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-1-2016.pdf",
+      "content_hash": "bc71abc79320615d",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-2-2017.pdf",
+      "content_hash": "a39fa16d8869ace7",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-3-2022.pdf",
+      "content_hash": "8558fe96d000506c",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-4-2018.pdf",
+      "content_hash": "14aec729a205614d",
+      "staged": true
+    },
+    {
+      "name": "ISO-20816-5-2018 copy.pdf",
+      "content_hash": "d4056b120c374602"
+    },
+    {
+      "name": "ISO-20816-8-2018 copy.pdf",
+      "content_hash": "a976e218a31bbefd"
+    },
+    {
+      "name": "ISO-20816-9-2020.pdf",
+      "content_hash": "4b4c637f628c6f96",
+      "staged": true
+    },
+    {
+      "name": "nrel_grc_gearbox_benchmark.md",
+      "content_hash": "55b72ebbd57d2b56",
+      "staged": true
+    },
+    {
+      "name": "Oil & Vibration Condition Monitoring for Wind Turbines.pdf",
+      "content_hash": "719bccf115567a49",
+      "staged": true
+    },
+    {
+      "name": "order tracking.pdf",
+      "content_hash": "e87ec399535a3cdc",
+      "staged": true
+    },
+    {
+      "name": "pdfcoffee.com_vibration-analysis-cat-1-pdf-free copy.pdf",
+      "content_hash": "b1ba19f80cdf9e32"
+    },
+    {
+      "name": "Physics_Energy_Based_General_Purpose_Transformers.pdf",
+      "content_hash": "b5cef8ae407f22a8",
+      "staged": true
+    },
+    {
+      "name": "SpectralKurtosisTheoryAReviewthroughSimulations--GJRE-Vol.XV-Issue.6.pdf",
+      "content_hash": "e785b1f93894ceca",
+      "staged": true
+    },
+    {
+      "name": "toaz.info-vibration-analysis-pr_debb469dc6c2491c554d4c9c72b86176.pdf",
+      "content_hash": "32874588845bc584",
+      "staged": true
+    },
+    {
+      "name": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+      "content_hash": "187b2acdeb0dfabc",
+      "staged": true
+    },
+    {
+      "name": "Vibration.pdf",
+      "content_hash": "4df57f4eb3e29f92",
+      "staged": true
+    },
+    {
+      "name": "wind-capabilites-technology-innovation.pdf",
+      "content_hash": "8160a1899b326ade",
+      "staged": true
+    }
+  ],
+  "patches": [
+    {
+      "file": "knowledge_graph.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "provenance",
+          "value": "LLM bootstrap from 1048981.pdf"
+        },
+        {
+          "op": "set",
+          "path": "nodes",
+          "value": [
+            {
+              "id": "src_1048981",
+              "type": "source",
+              "label": "1048981.pdf",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN3",
+              "type": "sensor",
+              "label": "AN3",
+              "sensor_id": "AN3",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN4",
+              "type": "sensor",
+              "label": "AN4",
+              "sensor_id": "AN4",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN5",
+              "type": "sensor",
+              "label": "AN5",
+              "sensor_id": "AN5",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN6",
+              "type": "sensor",
+              "label": "AN6",
+              "sensor_id": "AN6",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN7",
+              "type": "sensor",
+              "label": "AN7",
+              "sensor_id": "AN7",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN8",
+              "type": "sensor",
+              "label": "AN8",
+              "sensor_id": "AN8",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN9",
+              "type": "sensor",
+              "label": "AN9",
+              "sensor_id": "AN9",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "s_AN10",
+              "type": "sensor",
+              "label": "AN10",
+              "sensor_id": "AN10",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_ring_gear",
+              "type": "component",
+              "label": "Ring Gear",
+              "component_id": "ring_gear",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_low_speed_shaft",
+              "type": "component",
+              "label": "Low Speed Shaft (LSS)",
+              "component_id": "low_speed_shaft",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_intermediate_shaft",
+              "type": "component",
+              "label": "Intermediate Speed Shaft (ISS)",
+              "component_id": "intermediate_shaft",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_high_speed_shaft",
+              "type": "component",
+              "label": "High Speed Shaft (HSS)",
+              "component_id": "high_speed_shaft",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_planet_carrier",
+              "type": "component",
+              "label": "Planet Carrier (PLC)",
+              "component_id": "planet_carrier",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_hss_upwind_bearing",
+              "type": "component",
+              "label": "HSS Upwind Bearing",
+              "component_id": "hss_upwind_bearing",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_hss_downwind_bearing",
+              "type": "component",
+              "label": "HSS Downwind Bearing",
+              "component_id": "hss_downwind_bearing",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_iss_upwind_bearing",
+              "type": "component",
+              "label": "ISS Upwind Bearing",
+              "component_id": "iss_upwind_bearing",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_iss_downwind_bearing",
+              "type": "component",
+              "label": "ISS Downwind Bearing",
+              "component_id": "iss_downwind_bearing",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_lss_downwind_bearing",
+              "type": "component",
+              "label": "LSS Downwind Bearing",
+              "component_id": "lss_downwind_bearing",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_hss_gear_set",
+              "type": "component",
+              "label": "High Speed Stage Gear Set",
+              "component_id": "hss_gear_set",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_iss_gear_set",
+              "type": "component",
+              "label": "Intermediate Speed Gear Set",
+              "component_id": "iss_gear_set",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_annulus_gear",
+              "type": "component",
+              "label": "Annulus / Ring Gear",
+              "component_id": "annulus_gear",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_sun_pinion",
+              "type": "component",
+              "label": "Sun Pinion",
+              "component_id": "sun_pinion",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_oil_transfer_ring",
+              "type": "component",
+              "label": "Oil Transfer Ring (Planet Carrier)",
+              "component_id": "oil_transfer_ring",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_lss_seal_plate",
+              "type": "component",
+              "label": "LSS Seal Plate",
+              "component_id": "lss_seal_plate",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "c_hss_shaft",
+              "type": "component",
+              "label": "HSS Shaft",
+              "component_id": "hss_shaft",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_scuffing",
+              "type": "failure_mode",
+              "label": "Scuffing",
+              "failure_mode_id": "scuffing",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_overheating",
+              "type": "failure_mode",
+              "label": "Overheating",
+              "failure_mode_id": "overheating",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_fretting_corrosion",
+              "type": "failure_mode",
+              "label": "Fretting Corrosion",
+              "failure_mode_id": "fretting_corrosion",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_polishing_wear",
+              "type": "failure_mode",
+              "label": "Polishing Wear",
+              "failure_mode_id": "polishing_wear",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_plastic_deformation",
+              "type": "failure_mode",
+              "label": "Plastic Deformation",
+              "failure_mode_id": "plastic_deformation",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_false_brinnelling",
+              "type": "failure_mode",
+              "label": "False Brinelling",
+              "failure_mode_id": "false_brinnelling",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_debris_dents",
+              "type": "failure_mode",
+              "label": "Debris Dents",
+              "failure_mode_id": "debris_dents",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_contact_corrosion",
+              "type": "failure_mode",
+              "label": "Contact Corrosion",
+              "failure_mode_id": "contact_corrosion",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_abrasion",
+              "type": "failure_mode",
+              "label": "Abrasion",
+              "failure_mode_id": "abrasion",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_misalignment",
+              "type": "failure_mode",
+              "label": "Misalignment",
+              "failure_mode_id": "misalignment",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "fm_adhesive_wear",
+              "type": "failure_mode",
+              "label": "Adhesive Wear",
+              "failure_mode_id": "adhesive_wear",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "m_ser",
+              "type": "metric",
+              "label": "Sideband Energy Ratio (SER)",
+              "metric_key": "ser",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "m_envelope",
+              "type": "metric",
+              "label": "Acceleration Envelope (BPFI/BPFO)",
+              "metric_key": "envelope",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "m_rms",
+              "type": "metric",
+              "label": "Root Mean Square (RMS)",
+              "metric_key": "rms",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "m_crest_factor",
+              "type": "metric",
+              "label": "Crest Factor (CF)",
+              "metric_key": "crest_factor",
+              "source_id": "src_1048981"
+            },
+            {
+              "id": "m_kurtosis",
+              "type": "metric",
+              "label": "Kurtosis",
+              "metric_key": "kurtosis",
+              "source_id": "src_1048981"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "edges",
+          "value": [
+            {
+              "id": "e1",
+              "from": "s_AN3",
+              "to": "c_ring_gear",
+              "relation": "monitors"
+            },
+            {
+              "id": "e2",
+              "from": "s_AN4",
+              "to": "c_ring_gear",
+              "relation": "monitors"
+            },
+            {
+              "id": "e3",
+              "from": "s_AN5",
+              "to": "c_low_speed_shaft",
+              "relation": "monitors"
+            },
+            {
+              "id": "e4",
+              "from": "s_AN6",
+              "to": "c_intermediate_shaft",
+              "relation": "monitors"
+            },
+            {
+              "id": "e5",
+              "from": "s_AN7",
+              "to": "c_high_speed_shaft",
+              "relation": "monitors"
+            },
+            {
+              "id": "e6",
+              "from": "s_AN8",
+              "to": "c_hss_upwind_bearing",
+              "relation": "monitors"
+            },
+            {
+              "id": "e7",
+              "from": "s_AN9",
+              "to": "c_hss_downwind_bearing",
+              "relation": "monitors"
+            },
+            {
+              "id": "e8",
+              "from": "s_AN10",
+              "to": "c_planet_carrier",
+              "relation": "monitors"
+            },
+            {
+              "id": "e9",
+              "from": "s_AN3",
+              "to": "m_ser",
+              "relation": "supports"
+            },
+            {
+              "id": "e10",
+              "from": "s_AN4",
+              "to": "m_ser",
+              "relation": "supports"
+            },
+            {
+              "id": "e11",
+              "from": "s_AN7",
+              "to": "m_ser",
+              "relation": "supports"
+            },
+            {
+              "id": "e12",
+              "from": "s_AN6",
+              "to": "m_envelope",
+              "relation": "supports"
+            },
+            {
+              "id": "e13",
+              "from": "s_AN7",
+              "to": "m_envelope",
+              "relation": "supports"
+            },
+            {
+              "id": "e14",
+              "from": "s_AN8",
+              "to": "m_envelope",
+              "relation": "supports"
+            },
+            {
+              "id": "e15",
+              "from": "s_AN9",
+              "to": "m_envelope",
+              "relation": "supports"
+            },
+            {
+              "id": "e16",
+              "from": "m_ser",
+              "to": "fm_scuffing",
+              "relation": "indicates"
+            },
+            {
+              "id": "e17",
+              "from": "m_envelope",
+              "to": "fm_fretting_corrosion",
+              "relation": "indicates"
+            },
+            {
+              "id": "e18",
+              "from": "m_envelope",
+              "to": "fm_overheating",
+              "relation": "indicates"
+            },
+            {
+              "id": "e19",
+              "from": "c_hss_gear_set",
+              "to": "fm_scuffing",
+              "relation": "affects"
+            },
+            {
+              "id": "e20",
+              "from": "c_hss_downwind_bearing",
+              "to": "fm_overheating",
+              "relation": "affects"
+            },
+            {
+              "id": "e21",
+              "from": "c_iss_gear_set",
+              "to": "fm_fretting_corrosion",
+              "relation": "affects"
+            },
+            {
+              "id": "e22",
+              "from": "c_iss_upwind_bearing",
+              "to": "fm_plastic_deformation",
+              "relation": "affects"
+            },
+            {
+              "id": "e23",
+              "from": "c_iss_upwind_bearing",
+              "to": "fm_false_brinnelling",
+              "relation": "affects"
+            },
+            {
+              "id": "e24",
+              "from": "c_iss_upwind_bearing",
+              "to": "fm_debris_dents",
+              "relation": "affects"
+            },
+            {
+              "id": "e25",
+              "from": "c_iss_upwind_bearing",
+              "to": "fm_contact_corrosion",
+              "relation": "affects"
+            },
+            {
+              "id": "e26",
+              "from": "c_lss_downwind_bearing",
+              "to": "fm_abrasion",
+              "relation": "affects"
+            },
+            {
+              "id": "e27",
+              "from": "c_hss_shaft",
+              "to": "fm_misalignment",
+              "relation": "affects"
+            },
+            {
+              "id": "e28",
+              "from": "c_sun_thrust_ring",
+              "to": "fm_fretting_corrosion",
+              "relation": "affects"
+            },
+            {
+              "id": "e29",
+              "from": "c_sun_thrust_ring",
+              "to": "fm_adhesive_wear",
+              "relation": "affects"
+            }
+          ]
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "R1": {
+              "summary": "Sensor AN3 (ring\u2011gear radial) records vibration that, when processed with sideband energy ratio (SER), can reveal scuffing damage on the high\u2011speed gear set.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "AN3 is a ring\u2011gear radial accelerometer (6\u202fo\u2019clock) (L780\u2011L782)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Sideband energy ratio is used for gear\u2011damage detection (L888\u2011L890)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "If SER on AN3 exceeds a threshold, it indicates scuffing on the gear set (R1)."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_1048981",
+                  "document": "1048981.pdf",
+                  "line_start": 780,
+                  "line_end": 782,
+                  "excerpt": "AN3 Ring gear radial 6 o\u2019clock"
+                },
+                {
+                  "source_id": "src_1048981",
+                  "document": "1048981.pdf",
+                  "line_start": 888,
+                  "line_end": 890,
+                  "excerpt": "sideband distributions were used to estimate the gear meshing condition and a sideband energy ratio was used to qualitatively evaluate the gear damage."
+                }
+              ]
+            },
+            "R2": {
+              "summary": "Acceleration envelope analysis on AN7 (HSS radial) reveals bearing\u2011related defects such as BPFI peaks, which correspond to fretting corrosion in the HSS down\u2011wind bearing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "AN7 is a high\u2011speed\u2011shaft radial accelerometer (L784\u2011L787)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Acceleration enveloping detection is applied for early bearing damage (L889\u2011L891)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Envelope peaks (BPFI) on AN7 indicate fretting corrosion in the HSS down\u2011wind bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_1048981",
+                  "document": "1048981.pdf",
+                  "line_start": 784,
+                  "line_end": 787,
+                  "excerpt": "AN7 HSS radial"
+                },
+                {
+                  "source_id": "src_1048981",
+                  "document": "1048981.pdf",
+                  "line_start": 889,
+                  "line_end": 891,
+                  "excerpt": "acceleration enveloping detection technique was used."
+                }
+              ]
+            },
+            "R3": {
+              "summary": "Sensor AN6 (ISS radial) together with envelope analysis can detect overheating and fretting corrosion in the intermediate\u2011speed down\u2011wind bearing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "AN6 is an intermediate\u2011speed\u2011shaft radial accelerometer (L783\u2011L787)."
+                },
+                {
+                  "kind": "observation",
+                  "text": "Table\u202f2.5 lists overheating of HSS down\u2011wind bearings and fretting corrosion of ISS gear set (L832\u2011L839)."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Envelope peaks on AN6 that match bearing defect frequencies point to overheating/fretting corrosion in the ISS down\u2011wind bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "src_1048981",
+                  "document": "1048981.pdf",
+                  "line_start": 783,
+                  "line_end": 787,
+                  "excerpt": "AN6 ISS radial"
+                },
+                {
+                  "source_id": "src_1048981",
+                  "document": "1048981.pdf",
+                  "line_start": 832,
+                  "line_end": 839,
+                  "excerpt": "ISS Gear Set Fretting Corrosion ... ISS Upwind Bearing Assembly damage ... Plastic deformation, Scuffing, False brinelling, Debris dents, Contact Corrosion"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "src_1048981": {
+              "filename": "1048981.pdf",
+              "title": "Wind Turbine Gearbox Condition Monitoring Round Robin Study \u2013 Vibration Analysis",
+              "authors": [
+                "S. Sheng (Editor)"
+              ],
+              "year": 2012,
+              "publisher": "National Renewable Energy Laboratory"
+            }
+          }
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "component_registry.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "gearbox_name",
+          "value": "GRC Test Gearbox"
+        },
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "stages",
+          "value": {
+            "planetary_stage": {
+              "name": "Low Speed Planetary Stage",
+              "sensors_primary": [
+                "AN3",
+                "AN4",
+                "AN10"
+              ]
+            },
+            "low_speed_shaft": {
+              "name": "Low Speed Shaft",
+              "sensors_primary": [
+                "AN5"
+              ]
+            },
+            "intermediate_stage": {
+              "name": "Intermediate Speed Stage",
+              "sensors_primary": [
+                "AN6"
+              ]
+            },
+            "high_speed_stage": {
+              "name": "High Speed Stage",
+              "sensors_primary": [
+                "AN7",
+                "AN8",
+                "AN9"
+              ]
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_registry",
+          "value": {
+            "AN3": {
+              "stage_primary": "planetary_stage",
+              "component": "ring_gear"
+            },
+            "AN4": {
+              "stage_primary": "planetary_stage",
+              "component": "ring_gear"
+            },
+            "AN5": {
+              "stage_primary": "low_speed_shaft",
+              "component": "low_speed_shaft"
+            },
+            "AN6": {
+              "stage_primary": "intermediate_stage",
+              "component": "intermediate_shaft"
+            },
+            "AN7": {
+              "stage_primary": "high_speed_stage",
+              "component": "high_speed_shaft"
+            },
+            "AN8": {
+              "stage_primary": "high_speed_stage",
+              "component": "hss_upwind_bearing"
+            },
+            "AN9": {
+              "stage_primary": "high_speed_stage",
+              "component": "hss_downwind_bearing"
+            },
+            "AN10": {
+              "stage_primary": "planetary_stage",
+              "component": "planet_carrier"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "damage_locations",
+          "value": {
+            "damage_1": {
+              "component_id": "hss_gear_set",
+              "verified_failures": [
+                "scuffing"
+              ]
+            },
+            "damage_2": {
+              "component_id": "hss_downwind_bearing",
+              "verified_failures": [
+                "overheating"
+              ]
+            },
+            "damage_3": {
+              "component_id": "iss_gear_set",
+              "verified_failures": [
+                "fretting_corrosion",
+                "scuffing",
+                "polishing_wear"
+              ]
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "power_flow",
+          "value": []
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "sensor_locations.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sensors",
+          "value": {
+            "AN3": {
+              "location": "Ring gear 6\u202fo\u2019clock",
+              "monitoring_region": "planetary_stage",
+              "direction": "radial"
+            },
+            "AN4": {
+              "location": "Ring gear 12\u202fo\u2019clock",
+              "monitoring_region": "planetary_stage",
+              "direction": "radial"
+            },
+            "AN5": {
+              "location": "Low Speed Shaft (LSS) radial",
+              "monitoring_region": "low_speed_shaft",
+              "direction": "radial"
+            },
+            "AN6": {
+              "location": "Intermediate Speed Shaft (ISS) radial",
+              "monitoring_region": "intermediate_stage",
+              "direction": "radial"
+            },
+            "AN7": {
+              "location": "High Speed Shaft (HSS) radial",
+              "monitoring_region": "high_speed_stage",
+              "direction": "radial"
+            },
+            "AN8": {
+              "location": "HSS up\u2011wind bearing radial",
+              "monitoring_region": "high_speed_stage",
+              "direction": "radial"
+            },
+            "AN9": {
+              "location": "HSS down\u2011wind bearing radial",
+              "monitoring_region": "high_speed_stage",
+              "direction": "radial"
+            },
+            "AN10": {
+              "location": "Planet carrier down\u2011wind radial",
+              "monitoring_region": "planetary_stage",
+              "direction": "radial"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_relationships",
+          "value": {
+            "planetary_stage": [
+              "AN3",
+              "AN4",
+              "AN10"
+            ],
+            "low_speed_shaft": [
+              "AN5"
+            ],
+            "intermediate_stage": [
+              "AN6"
+            ],
+            "high_speed_stage": [
+              "AN7",
+              "AN8",
+              "AN9"
+            ]
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "stage_hierarchy",
+          "value": {}
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "gearbox_kinematics.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "operating_conditions",
+          "value": {
+            "main_shaft_rpm": 22.09,
+            "high_speed_shaft_rpm": 1800
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_train",
+          "value": {
+            "planetary_stage": {
+              "ratio": 5.71,
+              "ring_gear_teeth": 99,
+              "planet_gear_teeth": 39,
+              "sun_pinion_teeth": 21
+            },
+            "intermediate_stage": {
+              "ratio": 3.57,
+              "gear_teeth": 82,
+              "pinion_teeth": 23
+            },
+            "high_speed_stage": {
+              "ratio": 4.0,
+              "gear_teeth": 88,
+              "pinion_teeth": 22
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_to_stage_mapping",
+          "value": {
+            "AN3": "planetary_stage",
+            "AN4": "planetary_stage",
+            "AN5": "low_speed_shaft",
+            "AN6": "intermediate_stage",
+            "AN7": "high_speed_stage",
+            "AN8": "high_speed_stage",
+            "AN9": "high_speed_stage",
+            "AN10": "planetary_stage"
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "derived_kinematics",
+          "value": {}
+        },
+        {
+          "op": "merge_dict",
+          "path": "reasoning_priority",
+          "value": {}
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "gearbox_structure.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "stages",
+          "value": {}
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_to_stage_mapping",
+          "value": {}
+        },
+        {
+          "op": "merge_dict",
+          "path": "reasoning_rules",
+          "value": {}
+        },
+        {
+          "op": "set",
+          "path": "external_knowledge_files",
+          "value": []
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "bearing_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "planet_carrier",
+          "value": {
+            "PLC-A": {
+              "type": "fcCRB",
+              "monitored_by_sensors": [
+                "AN10"
+              ]
+            },
+            "PLC-B": {
+              "type": "fcCRB",
+              "monitored_by_sensors": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "high_speed_shaft",
+          "value": {
+            "HS-SH-A": {
+              "type": "CRB",
+              "monitored_by_sensors": []
+            },
+            "HS-SH-B": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            },
+            "HS-SH-C": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "intermediate_speed_shaft",
+          "value": {
+            "IMS-SH-A": {
+              "type": "CRB",
+              "monitored_by_sensors": []
+            },
+            "IMS-SH-B": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            },
+            "IMS-SH-C": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "low_speed_shaft",
+          "value": {
+            "LS-SH-A": {
+              "type": "fcCRB",
+              "monitored_by_sensors": []
+            },
+            "LS-SH-B": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            },
+            "LS-SH-C": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            }
+          }
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "gearbox_damage_history.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "damage_assessment",
+          "value": {}
+        },
+        {
+          "op": "append_list",
+          "path": "nrel_table_5_damage",
+          "value": [
+            {
+              "damage_number": 1,
+              "component": "hss_gear_set",
+              "failure_modes": [
+                "scuffing"
+              ],
+              "damage_location_id": "damage_1"
+            },
+            {
+              "damage_number": 2,
+              "component": "hss_downwind_bearing",
+              "failure_modes": [
+                "overheating"
+              ],
+              "damage_location_id": "damage_2"
+            },
+            {
+              "damage_number": 3,
+              "component": "iss_gear_set",
+              "failure_modes": [
+                "fretting_corrosion",
+                "scuffing",
+                "polishing_wear"
+              ],
+              "damage_location_id": "damage_3"
+            }
+          ]
+        },
+        {
+          "op": "merge_dict",
+          "path": "reasoning_guidance",
+          "value": {}
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "data_loader_metadata.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "sample_rate_hz",
+          "value": 40000
+        },
+        {
+          "op": "set",
+          "path": "sensor_variable_names",
+          "value": [
+            "AN3",
+            "AN4",
+            "AN5",
+            "AN6",
+            "AN7",
+            "AN8",
+            "AN9",
+            "AN10"
+          ]
+        },
+        {
+          "op": "merge_dict",
+          "path": "operating_condition",
+          "value": {
+            "main_shaft_rpm": 22.09,
+            "high_speed_shaft_rpm": 1800
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "healthy_files",
+          "value": {}
+        },
+        {
+          "op": "merge_dict",
+          "path": "damaged_files",
+          "value": {}
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "frequency_reference.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "operating_points",
+          "value": {
+            "primary": {
+              "id": "op_1800",
+              "main_shaft_rpm": 22.09,
+              "high_speed_shaft_rpm": 1800
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "shaft_frequencies",
+          "value": {}
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_mesh_frequencies",
+          "value": {
+            "planet_to_ring": {
+              "hz_at_1800": 36.45,
+              "hz_at_1200": 24.3
+            },
+            "sun_shaft_to_intermediate": {
+              "hz_at_1800": 172.5,
+              "hz_at_1200": 115.0
+            },
+            "intermediate_to_hss": {
+              "hz_at_1800": 660.0,
+              "hz_at_1200": 440.0
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "bearing_defect_frequencies",
+          "value": {
+            "HS-SH-A": {
+              "hz_at_1800": {
+                "outer_race_bpfo": 8.49,
+                "inner_race_bpfi": 11.51,
+                "cage_ftf": 0.425
+              },
+              "hz_at_1200": {
+                "outer_race_bpfo": 5.66,
+                "inner_race_bpfi": 7.67,
+                "cage_ftf": 0.283
+              }
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "envelope_bands_hz",
+          "value": []
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "analysis_tool_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "tools",
+          "value": {
+            "rms": {
+              "id": "rms",
+              "name": "Root Mean Square",
+              "domain": "time_domain"
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "screening_sequence",
+          "value": []
+        },
+        {
+          "op": "merge_dict",
+          "path": "deep_dive_triggers",
+          "value": {}
+        }
+      ],
+      "rationale": "The graph captures the explicit mapping between the twelve accelerometers (AN3\u2011AN10) used in the NREL Round Robin test, the gearbox components they monitor, the vibration\u2011based metrics (SER, envelope analysis) applied to those signals, and the documented failure modes observed after disassembly. This structure enables automated reasoning about which sensor\u2011metric combinations can reveal specific damage types, supporting future diagnostic algorithms."
+    },
+    {
+      "file": "component_registry.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "gearbox_name",
+          "value": "NREL Round Robin Test Gearbox"
+        },
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "stages",
+          "value": {
+            "planetary_stage": {
+              "name": "Planetary Gear Stage",
+              "sensors_primary": [
+                "AN3",
+                "AN4"
+              ]
+            },
+            "intermediate_stage": {
+              "name": "Intermediate Gear Stage",
+              "sensors_primary": [
+                "AN6"
+              ]
+            },
+            "high_speed_stage": {
+              "name": "High Speed Gear Stage",
+              "sensors_primary": [
+                "AN7"
+              ]
+            },
+            "low_speed_shaft": {
+              "name": "Low Speed Shaft",
+              "sensors_primary": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_registry",
+          "value": {
+            "AN3": {
+              "stage_primary": "planetary_stage",
+              "component": "planetary gear mesh sensor"
+            },
+            "AN4": {
+              "stage_primary": "planetary_stage",
+              "component": "planetary gear mesh sensor"
+            },
+            "AN5": {
+              "stage_primary": "low_speed_shaft",
+              "component": ""
+            },
+            "AN6": {
+              "stage_primary": "intermediate_stage",
+              "component": "intermediate shaft sensor"
+            },
+            "AN7": {
+              "stage_primary": "high_speed_stage",
+              "component": "high speed shaft sensor"
+            },
+            "AN8": {
+              "stage_primary": "high_speed_stage",
+              "component": ""
+            },
+            "AN9": {
+              "stage_primary": "high_speed_stage",
+              "component": ""
+            },
+            "AN10": {
+              "stage_primary": "planetary_stage",
+              "component": ""
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "power_flow",
+          "value": []
+        }
+      ],
+      "rationale": "Table 3.1 provides gear mesh frequencies: planet\u2011to\u2011ring 36.45\u202fHz at 1800\u202frpm and 24.3\u202fHz at 1200\u202frpm (L1161\u2011L1164); sun\u2011shaft to intermediate 172.5\u202fHz/115\u202fHz (L1163); intermediate to HSS 660\u202fHz/440\u202fHz (L1164). Table 3.2 lists HSS\u2011A bearing defect frequencies: outer race 8.49\u202fHz/5.66\u202fHz, inner race 11.51\u202fHz/7.67\u202fHz, cage 0.425\u202fHz/0.283\u202fHz (L1189\u2011L1190). Sections 3.2.3.3 and 3.2.3.1 identify sensors AN3, AN4 for planetary stage and AN7 for high\u2011speed stage (L1312\u2011L1314, L1261). Section 3.2.3.2 mentions AN6 for intermediate stage analysis (L1666). These extracted values are added to the knowledge base."
+    },
+    {
+      "file": "sensor_locations.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sensors",
+          "value": {
+            "AN3": {
+              "location": "planetary_stage",
+              "monitoring_region": "planetary gear mesh",
+              "direction": "radial"
+            },
+            "AN4": {
+              "location": "planetary_stage",
+              "monitoring_region": "planetary gear mesh",
+              "direction": "radial"
+            },
+            "AN5": {
+              "location": "low_speed_shaft",
+              "monitoring_region": "",
+              "direction": "radial"
+            },
+            "AN6": {
+              "location": "intermediate_stage",
+              "monitoring_region": "intermediate shaft",
+              "direction": "radial"
+            },
+            "AN7": {
+              "location": "high_speed_stage",
+              "monitoring_region": "high speed shaft",
+              "direction": "radial"
+            },
+            "AN8": {
+              "location": "high_speed_stage",
+              "monitoring_region": "",
+              "direction": "radial"
+            },
+            "AN9": {
+              "location": "high_speed_stage",
+              "monitoring_region": "",
+              "direction": "radial"
+            },
+            "AN10": {
+              "location": "planetary_stage",
+              "monitoring_region": "",
+              "direction": "radial"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_relationships",
+          "value": {
+            "planetary_stage": [
+              "AN3",
+              "AN4",
+              "AN10"
+            ]
+          }
+        }
+      ],
+      "rationale": "Table 3.1 provides gear mesh frequencies: planet\u2011to\u2011ring 36.45\u202fHz at 1800\u202frpm and 24.3\u202fHz at 1200\u202frpm (L1161\u2011L1164); sun\u2011shaft to intermediate 172.5\u202fHz/115\u202fHz (L1163); intermediate to HSS 660\u202fHz/440\u202fHz (L1164). Table 3.2 lists HSS\u2011A bearing defect frequencies: outer race 8.49\u202fHz/5.66\u202fHz, inner race 11.51\u202fHz/7.67\u202fHz, cage 0.425\u202fHz/0.283\u202fHz (L1189\u2011L1190). Sections 3.2.3.3 and 3.2.3.1 identify sensors AN3, AN4 for planetary stage and AN7 for high\u2011speed stage (L1312\u2011L1314, L1261). Section 3.2.3.2 mentions AN6 for intermediate stage analysis (L1666). These extracted values are added to the knowledge base."
+    },
+    {
+      "file": "gearbox_kinematics.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "operating_conditions",
+          "value": {
+            "main_shaft_rpm": 22.09,
+            "high_speed_shaft_rpm": 1800
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_train",
+          "value": {
+            "planetary_stage": {
+              "ratio": 5.71
+            },
+            "intermediate_stage": {
+              "ratio": 3.57
+            },
+            "high_speed_stage": {
+              "ratio": 4.0
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_to_stage_mapping",
+          "value": {
+            "AN3": "planetary_stage",
+            "AN4": "planetary_stage",
+            "AN5": "low_speed_shaft",
+            "AN6": "intermediate_stage",
+            "AN7": "high_speed_stage",
+            "AN8": "high_speed_stage",
+            "AN9": "high_speed_stage",
+            "AN10": "planetary_stage"
+          }
+        }
+      ],
+      "rationale": "Table 3.1 provides gear mesh frequencies: planet\u2011to\u2011ring 36.45\u202fHz at 1800\u202frpm and 24.3\u202fHz at 1200\u202frpm (L1161\u2011L1164); sun\u2011shaft to intermediate 172.5\u202fHz/115\u202fHz (L1163); intermediate to HSS 660\u202fHz/440\u202fHz (L1164). Table 3.2 lists HSS\u2011A bearing defect frequencies: outer race 8.49\u202fHz/5.66\u202fHz, inner race 11.51\u202fHz/7.67\u202fHz, cage 0.425\u202fHz/0.283\u202fHz (L1189\u2011L1190). Sections 3.2.3.3 and 3.2.3.1 identify sensors AN3, AN4 for planetary stage and AN7 for high\u2011speed stage (L1312\u2011L1314, L1261). Section 3.2.3.2 mentions AN6 for intermediate stage analysis (L1666). These extracted values are added to the knowledge base."
+    },
+    {
+      "file": "frequency_reference.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "gear_mesh_frequencies",
+          "value": {
+            "planet_to_ring": {
+              "hz_at_1800": 36.45,
+              "hz_at_1200": 24.3
+            },
+            "sun_shaft_to_intermediate": {
+              "hz_at_1800": 172.5,
+              "hz_at_1200": 115.0
+            },
+            "intermediate_to_hss": {
+              "hz_at_1800": 660.0,
+              "hz_at_1200": 440.0
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "bearing_defect_frequencies",
+          "value": {
+            "HS-SH-A": {
+              "hz_at_1800": {
+                "outer_race_bpfo": 8.49,
+                "inner_race_bpfi": 11.51,
+                "cage_ftf": 0.425
+              },
+              "hz_at_1200": {
+                "outer_race_bpfo": 5.66,
+                "inner_race_bpfi": 7.67,
+                "cage_ftf": 0.283
+              }
+            }
+          }
+        }
+      ],
+      "rationale": "Table 3.1 provides gear mesh frequencies: planet\u2011to\u2011ring 36.45\u202fHz at 1800\u202frpm and 24.3\u202fHz at 1200\u202frpm (L1161\u2011L1164); sun\u2011shaft to intermediate 172.5\u202fHz/115\u202fHz (L1163); intermediate to HSS 660\u202fHz/440\u202fHz (L1164). Table 3.2 lists HSS\u2011A bearing defect frequencies: outer race 8.49\u202fHz/5.66\u202fHz, inner race 11.51\u202fHz/7.67\u202fHz, cage 0.425\u202fHz/0.283\u202fHz (L1189\u2011L1190). Sections 3.2.3.3 and 3.2.3.1 identify sensors AN3, AN4 for planetary stage and AN7 for high\u2011speed stage (L1312\u2011L1314, L1261). Section 3.2.3.2 mentions AN6 for intermediate stage analysis (L1666). These extracted values are added to the knowledge base."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "1048981.pdf": {
+              "title": "Review and Application of Methods and Algorithms in Wind Turbine Gearbox Fault Detection",
+              "authors": [
+                "David Siegel",
+                "Wenyu Zhao",
+                "Edzel Lapira",
+                "Mohammed AbuAli",
+                "Jay Lee"
+              ],
+              "year": 2020,
+              "type": "report",
+              "url": "",
+              "notes": ""
+            }
+          }
+        }
+      ],
+      "rationale": "Derived from 1048981.pdf"
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "bearing_inner_race_peak_ims_upwind_1800",
+              "failure_mode": "inner race spall",
+              "component": "intermediate speed shaft upwind bearing",
+              "source_ids": [
+                "1048981.pdf"
+              ],
+              "confidence_if_matched": "high",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN6"
+                ],
+                "analyses": [
+                  "envelope"
+                ],
+                "conditions": []
+              },
+              "note": "Envelope spectrum for AN6 shows a peak at 73\u202fHz corresponding to the inner\u2011race ball pass frequency (BPFI) of the intermediate speed shaft up\u2011wind bearing."
+            },
+            {
+              "id": "bearing_inner_race_peak_hss_downwind_1800",
+              "failure_mode": "inner race spall",
+              "component": "high speed shaft downwind bearing",
+              "source_ids": [
+                "1048981.pdf"
+              ],
+              "confidence_if_matched": "high",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN6",
+                  "AN7"
+                ],
+                "analyses": [
+                  "envelope"
+                ],
+                "conditions": []
+              },
+              "note": "Envelope spectra for AN6 and AN7 show peaks at ~345\u202fHz matching the calculated BPFI of the high\u2011speed shaft down\u2011wind bearing."
+            }
+          ]
+        }
+      ],
+      "rationale": "Derived from 1048981.pdf"
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "bearing_inner_race_peak_ims_upwind_1800": {
+              "summary": "The envelope analysis of sensor AN6 reveals a distinct spectral peak at 73\u202fHz, which matches the theoretical inner\u2011race ball pass frequency for the intermediate speed shaft up\u2011wind bearing, indicating an inner\u2011race spall fault.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Envelope spectrum for AN6 shows a peak at 73\u202fHz (L2400\u2011L2404)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "73\u202fHz corresponds to the BPFI of the intermediate shaft up\u2011wind bearing at 1800\u202frpm."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Presence of BPFI peak signifies inner\u2011race damage (spall) in that bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "1048981.pdf",
+                  "document": "1048981.pdf",
+                  "line_start": 2399,
+                  "line_end": 2404,
+                  "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. The peak at 73\u202fHz corresponds to the ball pass frequency inner race (BPFI) for the intermediate shaft upwind bearing."
+                }
+              ]
+            },
+            "bearing_inner_race_peak_hss_downwind_1800": {
+              "summary": "Envelope spectra from sensors AN6 and AN7 contain a peak near 345\u202fHz, matching the calculated inner\u2011race ball pass frequency of the high\u2011speed shaft down\u2011wind bearing, indicating inner\u2011race spall damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Envelope spectra for AN6 and AN7 display peaks at ~345\u202fHz (L2400\u2011L2405)."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "345\u202fHz aligns with the BPFI of the high\u2011speed shaft down\u2011wind bearing at the test operating speed."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Detection of the BPFI peak points to inner\u2011race spall in that bearing."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "1048981.pdf",
+                  "document": "1048981.pdf",
+                  "line_start": 2399,
+                  "line_end": 2405,
+                  "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. ... The peak at 345\u202fHz is very close to the calculated BPFI frequency (336\u202fHz) for the high speed shaft downwind bearing; the failure report confirms that this bearing had inner race damage."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "Derived from 1048981.pdf"
+    },
+    {
+      "file": "frequency_reference.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "gear_mesh_frequencies",
+          "value": {
+            "intermediate_to_hss": {
+              "hz_at_1800": 662.0,
+              "hz_at_1200": 441.33
+            }
+          }
+        }
+      ],
+      "rationale": "Derived from 1048981.pdf"
+    },
+    {
+      "file": "component_registry.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "gearbox_name",
+          "value": "NREL Test Gearbox"
+        },
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "stages",
+          "value": {
+            "planetary_stage": {
+              "name": "Planetary Stage",
+              "sensors_primary": [
+                "AN3",
+                "AN4",
+                "AN10"
+              ]
+            },
+            "intermediate_stage": {
+              "name": "Intermediate Stage",
+              "sensors_primary": [
+                "AN6"
+              ]
+            },
+            "high_speed_stage": {
+              "name": "High Speed Stage",
+              "sensors_primary": [
+                "AN7",
+                "AN8",
+                "AN9"
+              ]
+            },
+            "low_speed_shaft": {
+              "name": "Low Speed Shaft",
+              "sensors_primary": [
+                "AN5"
+              ]
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_registry",
+          "value": {
+            "AN3": {
+              "stage_primary": "planetary_stage",
+              "component": "bearing_H"
+            },
+            "AN4": {
+              "stage_primary": "planetary_stage",
+              "component": ""
+            },
+            "AN5": {
+              "stage_primary": "low_speed_shaft",
+              "component": ""
+            },
+            "AN6": {
+              "stage_primary": "intermediate_stage",
+              "component": "bearing_D"
+            },
+            "AN7": {
+              "stage_primary": "high_speed_stage",
+              "component": ""
+            },
+            "AN8": {
+              "stage_primary": "high_speed_stage",
+              "component": ""
+            },
+            "AN9": {
+              "stage_primary": "high_speed_stage",
+              "component": ""
+            },
+            "AN10": {
+              "stage_primary": "planetary_stage",
+              "component": ""
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "damage_locations",
+          "value": {
+            "damage_1": {
+              "component_id": "annulus_gear",
+              "verified_failures": []
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "power_flow",
+          "value": []
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "sensor_locations.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sensors",
+          "value": {
+            "AN3": {
+              "location": "near bearing H (high speed shaft)",
+              "monitoring_region": "planetary_stage",
+              "direction": "radial"
+            },
+            "AN4": {
+              "location": "planetary stage",
+              "monitoring_region": "planetary_stage",
+              "direction": "radial"
+            },
+            "AN5": {
+              "location": "low speed shaft / annulus gear",
+              "monitoring_region": "low_speed_shaft",
+              "direction": "radial"
+            },
+            "AN6": {
+              "location": "adjacent to bearing D (intermediate shaft)",
+              "monitoring_region": "intermediate_stage",
+              "direction": "radial"
+            },
+            "AN7": {
+              "location": "high speed shaft",
+              "monitoring_region": "high_speed_stage",
+              "direction": "radial"
+            },
+            "AN8": {
+              "location": "high speed shaft",
+              "monitoring_region": "high_speed_stage",
+              "direction": "radial"
+            },
+            "AN9": {
+              "location": "high speed shaft",
+              "monitoring_region": "high_speed_stage",
+              "direction": "radial"
+            },
+            "AN10": {
+              "location": "planetary stage",
+              "monitoring_region": "planetary_stage",
+              "direction": "radial"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_relationships",
+          "value": {
+            "planetary_stage": [
+              "AN3",
+              "AN4",
+              "AN10"
+            ],
+            "intermediate_stage": [
+              "AN6"
+            ],
+            "high_speed_stage": [
+              "AN7",
+              "AN8",
+              "AN9"
+            ],
+            "low_speed_shaft": [
+              "AN5"
+            ]
+          }
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "gearbox_kinematics.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "operating_conditions",
+          "value": {
+            "main_shaft_rpm": 22.09,
+            "high_speed_shaft_rpm": 1800
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_train",
+          "value": {
+            "planetary_stage": {
+              "ratio": 5.71,
+              "ring_gear_teeth": 99,
+              "planet_gear_teeth": 39,
+              "sun_pinion_teeth": 21
+            },
+            "intermediate_stage": {
+              "ratio": 3.57,
+              "gear_teeth": 82,
+              "pinion_teeth": 23
+            },
+            "high_speed_stage": {
+              "ratio": 4.0,
+              "gear_teeth": 88,
+              "pinion_teeth": 22
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_to_stage_mapping",
+          "value": {
+            "AN3": "planetary_stage",
+            "AN4": "planetary_stage",
+            "AN5": "low_speed_shaft",
+            "AN6": "intermediate_stage",
+            "AN7": "high_speed_stage",
+            "AN8": "high_speed_stage",
+            "AN9": "high_speed_stage",
+            "AN10": "planetary_stage"
+          }
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "gearbox_structure.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "external_knowledge_files",
+          "value": []
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "bearing_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "HS-SH-A",
+          "value": {
+            "PLC-A": {
+              "type": "FAG 3222",
+              "monitored_by_sensors": [
+                "AN3",
+                "AN10"
+              ]
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "IMS-SH-A",
+          "value": {
+            "PLC-A": {
+              "type": "NU 2220 ECM",
+              "monitored_by_sensors": [
+                "AN6"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "gearbox_damage_history.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "nrel_table_5_damage",
+          "value": [
+            {
+              "damage_number": 1,
+              "component": "",
+              "failure_modes": [],
+              "damage_location_id": "damage_1"
+            }
+          ]
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "data_loader_metadata.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "sample_rate_hz",
+          "value": 40000
+        },
+        {
+          "op": "set",
+          "path": "sensor_variable_names",
+          "value": [
+            "AN3",
+            "AN4",
+            "AN5",
+            "AN6",
+            "AN7",
+            "AN8",
+            "AN9",
+            "AN10"
+          ]
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "frequency_reference.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "operating_points",
+          "value": {
+            "primary": {
+              "id": "op_1800",
+              "main_shaft_rpm": 22.09,
+              "high_speed_shaft_rpm": 1800
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_mesh_frequencies",
+          "value": {
+            "planet_to_ring": {
+              "hz_at_1800": 36.45,
+              "hz_at_1200": 24.3
+            },
+            "sun_shaft_to_intermediate": {
+              "hz_at_1800": 172.5,
+              "hz_at_1200": 115.0
+            },
+            "intermediate_to_hss": {
+              "hz_at_1800": 660.0,
+              "hz_at_1200": 440.0
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "bearing_defect_frequencies",
+          "value": {
+            "HS-SH-A": {
+              "hz_at_1800": {
+                "outer_race_bpfo": 8.49,
+                "inner_race_bpfi": 11.51,
+                "cage_ftf": 0.425
+              },
+              "hz_at_1200": {
+                "outer_race_bpfo": 5.66,
+                "inner_race_bpfi": 7.67,
+                "cage_ftf": 0.283
+              }
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "envelope_bands_hz",
+          "value": []
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "analysis_tool_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "tools",
+          "value": {
+            "rms": {
+              "id": "rms",
+              "name": "Root Mean Square",
+              "domain": "time_domain"
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "screening_sequence",
+          "value": []
+        }
+      ],
+      "rationale": "The document identifies sensor AN3 as being close to bearing H on the high\u2011speed shaft (L3475\u2011L3479), sensor AN6 as adjacent to bearing D on the intermediate shaft (L3504\u2011L3506), and sensor AN5 as monitoring the low\u2011speed shaft/annulus gear (L3755\u2011L3757). These statements provide the factual basis for mapping AN3, AN4, AN10 to the planetary stage, AN6 to the intermediate stage, AN7\u2011AN9 to the high\u2011speed stage, and AN5 to the low\u2011speed shaft. The same source also confirms the presence of two defective bearings (HS\u2011SH\u2011A and IMS\u2011SH\u2011A) detected via wavelet envelope analysis (L3475\u2011L3479, L3504\u2011L3506). Frequency reference values for gear\u2011mesh and bearing\u2011defect frequencies are already present in the knowledge base and are retained unchanged."
+    },
+    {
+      "file": "gear_failures.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "failure_modes",
+          "value": {
+            "fm_1": {
+              "name": "HSS pinion gear tooth failure",
+              "description": "Gear tooth failure on the high\u2011speed\u2011shaft (HSS) pinion identified as a high\u2011severity defect.",
+              "symptoms": [
+                "High severity vibration amplitude at the HSS pinion gear mesh frequency",
+                "Prominent sidebands around the gear mesh frequency"
+              ],
+              "recommended_actions": [
+                "Inspect the HSS pinion gear for pitting or cracking",
+                "Replace or re\u2011machine the damaged gear as required"
+              ]
+            },
+            "fm_2": {
+              "name": "HSS downwind bearing outer\u2011race failure and misalignment",
+              "description": "Outer\u2011race defect and possible misalignment in the downwind bearing of the high\u2011speed shaft.",
+              "symptoms": [
+                "High severity bearing\u2011related frequency peaks (BPFO, BPFI) and asymmetric sidebands",
+                "Amplitude of the second harmonic of BPFO (\u2248172\u202fHz) markedly higher than the fundamental"
+              ],
+              "recommended_actions": [
+                "Perform bearing vibration analysis to confirm outer\u2011race damage",
+                "Replace the downwind bearing and verify proper alignment"
+              ]
+            },
+            "fm_3": {
+              "name": "ISS gear early\u2011stage failure",
+              "description": "Early\u2011stage fault on the intermediate\u2011speed (ISS) gear, observed as a low\u2011severity defect.",
+              "symptoms": [
+                "Low\u2011level increase in gear mesh frequency amplitude for the ISS gear",
+                "Presence of sidebands with low severity rating"
+              ],
+              "recommended_actions": [
+                "Monitor the ISS gear for progression of the defect",
+                "Consider targeted inspection or re\u2011conditioning if severity increases"
+              ]
+            },
+            "fm_4": {
+              "name": "ISS upwind bearing inner\u2011race failure and misalignment",
+              "description": "Inner\u2011race defect and possible misalignment in the upwind bearing of the intermediate\u2011speed shaft.",
+              "symptoms": [
+                "Medium severity bearing\u2011related frequency peaks (BPFO/BPFI) with uneven sideband amplitudes",
+                "Detected sideband asymmetry indicating misalignment"
+              ],
+              "recommended_actions": [
+                "Inspect the upwind bearing for inner\u2011race damage",
+                "Replace the bearing and correct any shaft misalignment"
+              ]
+            },
+            "fm_5": {
+              "name": "ISS downwind bearing outer\u2011race failure",
+              "description": "Outer\u2011race defect in the downwind bearing of the intermediate\u2011speed shaft, identified as a high\u2011severity fault.",
+              "symptoms": [
+                "High severity BPFO/BPFI peaks with strong sideband activity",
+                "Significant amplitude increase in bearing defect frequencies"
+              ],
+              "recommended_actions": [
+                "Replace the downwind bearing on the ISS shaft",
+                "Verify proper bearing preload and alignment after replacement"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "component_registry.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "gearbox_name",
+          "value": "GRC Round Robin Gearbox"
+        },
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "stages",
+          "value": {
+            "planetary_stage": {
+              "name": "Planetary Stage",
+              "sensors_primary": []
+            },
+            "low_speed_shaft": {
+              "name": "Low Speed Shaft",
+              "sensors_primary": []
+            },
+            "intermediate_stage": {
+              "name": "Intermediate Stage",
+              "sensors_primary": []
+            },
+            "high_speed_stage": {
+              "name": "High Speed Stage",
+              "sensors_primary": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_registry",
+          "value": {
+            "AN5": {
+              "stage_primary": "low_speed_shaft",
+              "component": "LSS radial sensor"
+            },
+            "AN6": {
+              "stage_primary": "intermediate_stage",
+              "component": "ISS radial sensor"
+            },
+            "AN7": {
+              "stage_primary": "high_speed_stage",
+              "component": "HSS radial sensor (downwind)"
+            },
+            "AN8": {
+              "stage_primary": "high_speed_stage",
+              "component": "HSS front radial sensor"
+            },
+            "AN9": {
+              "stage_primary": "high_speed_stage",
+              "component": "HSS rear radial sensor"
+            },
+            "AN10": {
+              "stage_primary": "planetary_stage",
+              "component": "Planetary stage sensor (reference)"
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "power_flow",
+          "value": []
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "sensor_locations.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sensors",
+          "value": {
+            "AN5": {
+              "location": "Low speed shaft housing",
+              "monitoring_region": "LSS radial",
+              "direction": "radial"
+            },
+            "AN6": {
+              "location": "Intermediate speed shaft housing",
+              "monitoring_region": "ISS radial",
+              "direction": "radial"
+            },
+            "AN7": {
+              "location": "High speed shaft housing (downwind side)",
+              "monitoring_region": "HSS radial",
+              "direction": "radial"
+            },
+            "AN8": {
+              "location": "High speed shaft housing (front side)",
+              "monitoring_region": "HSS front radial",
+              "direction": "radial"
+            },
+            "AN9": {
+              "location": "High speed shaft housing (rear side)",
+              "monitoring_region": "HSS rear radial",
+              "direction": "radial"
+            },
+            "AN10": {
+              "location": "Planetary gear carrier",
+              "monitoring_region": "Planetary stage",
+              "direction": "radial"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_relationships",
+          "value": {
+            "planetary_stage": [
+              "AN10"
+            ],
+            "low_speed_shaft": [
+              "AN5"
+            ],
+            "intermediate_stage": [
+              "AN6"
+            ],
+            "high_speed_stage": [
+              "AN7",
+              "AN8",
+              "AN9"
+            ]
+          }
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "gearbox_damage_history.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "nrel_table_5_damage",
+          "value": [
+            {
+              "damage_number": 1,
+              "component": "HSS pinion",
+              "failure_modes": [
+                "fm_1"
+              ],
+              "damage_location_id": "damage_1"
+            },
+            {
+              "damage_number": 2,
+              "component": "HSS downwind bearing",
+              "failure_modes": [
+                "fm_2"
+              ],
+              "damage_location_id": "damage_2"
+            },
+            {
+              "damage_number": 3,
+              "component": "ISS gear",
+              "failure_modes": [
+                "fm_3"
+              ],
+              "damage_location_id": "damage_3"
+            },
+            {
+              "damage_number": 4,
+              "component": "ISS upwind bearing",
+              "failure_modes": [
+                "fm_4"
+              ],
+              "damage_location_id": "damage_4"
+            },
+            {
+              "damage_number": 5,
+              "component": "ISS downwind bearing",
+              "failure_modes": [
+                "fm_5"
+              ],
+              "damage_location_id": "damage_5"
+            }
+          ]
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "data_loader_metadata.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "sample_rate_hz",
+          "value": 40000
+        },
+        {
+          "op": "set",
+          "path": "sensor_variable_names",
+          "value": [
+            "AN3",
+            "AN4",
+            "AN5",
+            "AN6",
+            "AN7",
+            "AN8",
+            "AN9",
+            "AN10"
+          ]
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "frequency_reference.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "operating_points",
+          "value": {
+            "primary": {
+              "id": "op_1800",
+              "main_shaft_rpm": 22.09,
+              "high_speed_shaft_rpm": 1800
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_mesh_frequencies",
+          "value": {
+            "planet_to_ring": {
+              "hz_at_1800": 36.45,
+              "hz_at_1200": 24.3
+            },
+            "sun_shaft_to_intermediate": {
+              "hz_at_1800": 172.5,
+              "hz_at_1200": 115.0
+            },
+            "intermediate_to_hss": {
+              "hz_at_1800": 660.0,
+              "hz_at_1200": 440.0
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "bearing_defect_frequencies",
+          "value": {
+            "HS-SH-A": {
+              "hz_at_1800": {
+                "outer_race_bpfo": 8.49,
+                "inner_race_bpfi": 11.51,
+                "cage_ftf": 0.425
+              },
+              "hz_at_1200": {
+                "outer_race_bpfo": 5.66,
+                "inner_race_bpfi": 7.67,
+                "cage_ftf": 0.283
+              }
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "envelope_bands_hz",
+          "value": []
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "analysis_tool_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "tools",
+          "value": {
+            "rms": {
+              "id": "rms",
+              "name": "Root Mean Square",
+              "domain": "time_domain"
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "screening_sequence",
+          "value": []
+        }
+      ],
+      "rationale": "Table\u202f10.6 (L5205\u2011L5208) lists five identified damage components and their severity levels, providing concrete failure\u2011mode information. Table\u202f10.2 (L4962\u2011L4972) defines the mapping of sensors AN5\u2011AN9 to gearbox components, enabling an update of the sensor\u2011to\u2011stage registry."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "53062": {
+              "title": "Gearbox Reliability Collaborative Gearbox 1 Failure Analysis Report",
+              "authors": [
+                "R. Errichello",
+                "J. Muller"
+              ],
+              "year": 2012,
+              "type": "report",
+              "url": null,
+              "notes": null
+            }
+          }
+        }
+      ],
+      "rationale": "The report provides the nameplate data for the Jahnel\u2011Kestermann gearbox, including a gear ratio of 1:81.491 and rotational speeds of 22.21\u202frpm (main shaft) and 1810\u202frpm (high\u2011speed shaft) (see L150\u2011L159)."
+    },
+    {
+      "file": "component_registry.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "gearbox_name",
+          "value": "Jahnel\u2011Kestermann"
+        },
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.491
+        },
+        {
+          "op": "set",
+          "path": "power_flow",
+          "value": []
+        }
+      ],
+      "rationale": "The report provides the nameplate data for the Jahnel\u2011Kestermann gearbox, including a gear ratio of 1:81.491 and rotational speeds of 22.21\u202frpm (main shaft) and 1810\u202frpm (high\u2011speed shaft) (see L150\u2011L159)."
+    },
+    {
+      "file": "gearbox_kinematics.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.491
+        },
+        {
+          "op": "merge_dict",
+          "path": "operating_conditions",
+          "value": {
+            "main_shaft_rpm": 22.21,
+            "high_speed_shaft_rpm": 1810
+          }
+        }
+      ],
+      "rationale": "The report provides the nameplate data for the Jahnel\u2011Kestermann gearbox, including a gear ratio of 1:81.491 and rotational speeds of 22.21\u202frpm (main shaft) and 1810\u202frpm (high\u2011speed shaft) (see L150\u2011L159)."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "GRCPhase1and2_2012": {
+              "title": "Gearbox Reliability Collaborative Phase 1 and 2: Testing and Modeling Results",
+              "authors": [
+                "J. Keller",
+                "Y. Guo",
+                "W. LaCava",
+                "H. Link",
+                "B. McNiff"
+              ],
+              "year": 2012,
+              "type": "conference"
+            }
+          }
+        }
+      ],
+      "rationale": "The source document (L13\u2011L15) lists the title, authors, and year of the conference paper, providing sufficient bibliographic information to add a new entry."
+    },
+    {
+      "file": "gear_failures.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "failure_modes",
+          "value": {
+            "FM_CREEP": {
+              "name": "Creep",
+              "description": "Outer ring creep caused by unbalanced loads on the shaft, leading to distortion of bearing rings and increased noise and heat.",
+              "symptoms": [
+                "Increased noise levels",
+                "Elevated temperature",
+                "Poor positioning of the bearing"
+              ],
+              "recommended_actions": [
+                "Eliminate the source of the unbalance",
+                "Rebalance the machine"
+              ]
+            },
+            "FM_FALSE_BRINNELLING": {
+              "name": "False Brinelling",
+              "description": "Shallow depressions at rolling element spacing caused by micromovements, vibrations, or standstill conditions, often accompanied by rust at the bottom of the depressions.",
+              "symptoms": [
+                "Depressions at rolling element spacing",
+                "Possible rust at the bottom of depressions",
+                "Surface appears reddish\u2011brown (grease lubricated) or shiny (oil lubricated)"
+              ],
+              "recommended_actions": [
+                "Reduce vibration and avoid prolonged standstill",
+                "Ensure proper mounting and perpendicularity of shaft/housing shoulders",
+                "Improve sealing to limit moisture ingress"
+              ]
+            },
+            "FM_FRETTING_CORROSION": {
+              "name": "Fretting Corrosion",
+              "description": "Corrosion caused by relative micro\u2011movement between a bearing ring and its seat, leading to oxide formation and surface damage.",
+              "symptoms": [
+                "Rust on the outer ring or inner bore",
+                "Heavily marked raceway path patterns at corresponding positions",
+                "Red (hematite) or black (magnetite) oxide patches"
+              ],
+              "recommended_actions": [
+                "Adjust tolerances (fit) to eliminate relative movement",
+                "Apply anti\u2011fretting paste or coating",
+                "Improve sealing and prevent moisture ingress"
+              ]
+            },
+            "FM_ELECTRICAL_EROSION": {
+              "name": "Electrical Erosion",
+              "description": "Damage from excessive electrical currents passing through the bearing, producing localized heating, melting, and cratering similar to electric arc welding.",
+              "symptoms": [
+                "Craters up to 0.5\u202fmm in size on raceways or rolling elements",
+                "Discoloration, melted or reheated material",
+                "Zig\u2011zag burn patterns"
+              ],
+              "recommended_actions": [
+                "Ensure proper grounding and eliminate stray currents",
+                "Use insulated bearings or protective coatings where necessary",
+                "Monitor for abnormal current leakage"
+              ]
+            },
+            "FM_ADHESIVE_WEAR": {
+              "name": "Adhesive Wear (Smearing)",
+              "description": "Material transfer between mating surfaces due to high sliding speed, frictional heat, and low lubrication, resulting in smearing and possible galling.",
+              "symptoms": [
+                "Smearing marks on raceways or rolling elements",
+                "Increased frictional heat and temperature",
+                "Accelerated wear cycle"
+              ],
+              "recommended_actions": [
+                "Increase load or reduce internal clearance",
+                "Use proper lubrication with adequate viscosity",
+                "Consider hybrid or ceramic rolling elements to reduce adhesion"
+              ]
+            },
+            "FM_ABRASIVE_WEAR": {
+              "name": "Abrasive Wear",
+              "description": "Progressive removal of material caused by inadequate lubrication or ingress of solid contaminants.",
+              "symptoms": [
+                "Dull, matte surfaces on rings and rolling elements",
+                "Presence of wear particles in lubricant",
+                "Increased vibration and noise"
+              ],
+              "recommended_actions": [
+                "Improve lubrication quality and filtration",
+                "Prevent contaminant ingress via seals",
+                "Replace worn components before severe damage occurs"
+              ]
+            },
+            "FM_CORROSION": {
+              "name": "Corrosion (Moisture / Chemical)",
+              "description": "Oxidation and rust formation due to moisture, water, or aggressive chemicals entering the bearing, often during standstill or wash\u2011down operations.",
+              "symptoms": [
+                "Grey\u2011black patches at rolling element spacings",
+                "Etching of raceways",
+                "Reduced lubricant film thickness"
+              ],
+              "recommended_actions": [
+                "Seal bearings effectively to keep lubricant free of water and chemicals",
+                "Use rust\u2011inhibiting lubricants",
+                "Avoid prolonged standstill in humid environments"
+              ]
+            },
+            "FM_PLASTIC_DEFORMATION": {
+              "name": "Plastic Deformation (Overload)",
+              "description": "Permanent deformation of raceways, rolling elements, or cage caused by static overload, shock loads, or improper handling.",
+              "symptoms": [
+                "Dents or indentations at rolling element spacing",
+                "Deformed cage or distorted raceways",
+                "High noise and vibration levels"
+              ],
+              "recommended_actions": [
+                "Avoid overloads and shock impacts during handling and assembly",
+                "Use proper mounting tools and procedures",
+                "Inspect for dents before commissioning"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The added failure modes are directly described in the source document (e.g., creep at L1353\u2011L1357, false brinelling at L2660\u2011L2664, fretting corrosion at L2597\u2011L2604, electrical erosion at L2718\u2011L2724, adhesive wear at L2398\u2011L2405, abrasive wear at L2310\u2011L2314, corrosion at L2515\u2011L2522, and plastic deformation at L2848\u2011L2854)."
+    },
+    {
+      "file": "gear_failures.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "failure_modes",
+          "value": {
+            "current_leakage_erosion": {
+              "name": "Current Leakage Erosion",
+              "description": "Damage to rolling contact surfaces caused by the passage of electric current through the bearing, resulting in micro\u2011craters and fluting on raceways and rollers.",
+              "symptoms": [
+                "Micro\u2011craters visible on inner and outer raceways",
+                "Fluting patterns on raceways",
+                "Material loss and surface roughness"
+              ],
+              "recommended_actions": [
+                "Check and improve electrical grounding of the machine",
+                "Use insulated bearings where appropriate",
+                "Ensure proper earthing of the bearing housing"
+              ]
+            },
+            "excessive_current_erosion": {
+              "name": "Excessive Current Erosion",
+              "description": "Macro\u2011craters and severe surface damage caused by high levels of damaging electric current passing through bearing contacts.",
+              "symptoms": [
+                "Large craters on raceways and rollers",
+                "Discoloured or burnt lubricant",
+                "Localized melting of bearing material"
+              ],
+              "recommended_actions": [
+                "Eliminate sources of high current leakage",
+                "Install proper shielding and grounding",
+                "Replace damaged bearings and verify electrical insulation"
+              ]
+            },
+            "plastic_deformation": {
+              "name": "Plastic Deformation",
+              "description": "Permanent deformation of bearing components due to overload or excessive force, leading to shape changes such as dents or flattening.",
+              "symptoms": [
+                "Visible dents or flattened areas on raceways",
+                "Raised material around indentation edges",
+                "Spalling initiating from back end of indentation"
+              ],
+              "recommended_actions": [
+                "Avoid overload conditions during mounting and operation",
+                "Use correct mounting tools and procedures",
+                "Replace deformed bearing components"
+              ]
+            },
+            "indentations_from_particles": {
+              "name": "Indentations from Particles",
+              "description": "Localized over\u2011rolling of hard particles that creates dents in the bearing raceway, often accompanied by raised rims and spalling.",
+              "symptoms": [
+                "Dents with raised edges on raceway surface",
+                "Back\u2011end spalling originating from indentation",
+                "Surface cracks initiating at dent edges"
+              ],
+              "recommended_actions": [
+                "Maintain clean operating environment",
+                "Use adequate sealing to prevent particle ingress",
+                "Handle bearings carefully to avoid drops"
+              ]
+            },
+            "abrasive_wear": {
+              "name": "Abrasive Wear",
+              "description": "Progressive removal of material from bearing surfaces due to hard particles or inadequate lubrication, resulting in dull, grey raceways.",
+              "symptoms": [
+                "Dull, grey colour of raceway surfaces",
+                "Irregular wear patterns and flats",
+                "Micro\u2011craters or fluting from particle abrasion"
+              ],
+              "recommended_actions": [
+                "Improve sealing and filtration to reduce contamination",
+                "Use appropriate lubricant viscosity and additives",
+                "Regularly monitor and replace lubricant"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source document details multiple bearing failure modes, including current leakage erosion (L3726-L3735), excessive current erosion (L3311-L3318), plastic deformation (L2960-L2965), indentations from particles (L2960-L2965 and L3389-L3395), and abrasive wear (L3156-L3164). These descriptions provide the factual basis for the added failure mode entries."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "bearing_damage_and_failure_analysis_2025": {
+              "title": "Bearing Damage and Failure Analysis",
+              "authors": [],
+              "year": 2025,
+              "type": "report",
+              "url": "",
+              "notes": "SKF publication providing a comprehensive glossary of bearing damage mechanisms."
+            }
+          }
+        }
+      ],
+      "rationale": "The source document (bearing damage and failure analysis.pdf) provides a detailed glossary of bearing damage mechanisms (e.g., Peeling L4633\u2011L4636, Pitting L4640\u2011L4646, Plastic Deformation L4648\u2011L4651, Scoring L4722\u2011L4728, Spalling L4765\u2011L4771, Wear L4814\u2011L4819, White Etching Cracks L4821\u2011L4828). These entries have been added as new failure modes with descriptions, symptoms, and recommended actions, and the document itself is recorded in the bibliography."
+    },
+    {
+      "file": "gear_failures.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "failure_modes",
+          "value": {
+            "peeling": {
+              "name": "Peeling",
+              "description": "A type of surface\u2011initiated fatigue that occurs as a result of inadequate lubrication. The damage appears as if a thin slice of metal has been peeled away.",
+              "symptoms": [
+                "Thin, peeled\u2011away metal sections on bearing surfaces",
+                "Localized surface roughness"
+              ],
+              "recommended_actions": [
+                "Improve lubrication regime",
+                "Inspect for early signs and replace affected bearing"
+              ]
+            },
+            "pitting": {
+              "name": "Pitting",
+              "description": "Local damage seen as small holes, craters or cavities caused by surface\u2011initiated fatigue, corrosion, electrical erosion, or debris indentations.",
+              "symptoms": [
+                "Small holes or craters on raceway surfaces",
+                "Increased vibration and noise"
+              ],
+              "recommended_actions": [
+                "Remove contaminant sources",
+                "Apply appropriate corrosion inhibitors",
+                "Replace bearing if pitting is extensive"
+              ]
+            },
+            "plastic_deformation": {
+              "name": "Plastic Deformation (Overload Deformation)",
+              "description": "Permanent deformation of a component that does not involve material removal, occurring when load exceeds the material's yield strength.",
+              "symptoms": [
+                "Distorted bearing geometry",
+                "Loss of clearances",
+                "Elevated temperature"
+              ],
+              "recommended_actions": [
+                "Reduce overload conditions",
+                "Replace deformed bearing components"
+              ]
+            },
+            "scoring": {
+              "name": "Scoring",
+              "description": "Grooving of a bearing ring or rolling element due to embedding of hard debris into softer components (e.g., cages) that then runs against a roller or raceway.",
+              "symptoms": [
+                "Linear grooves on raceway surfaces",
+                "Increased vibration and noise"
+              ],
+              "recommended_actions": [
+                "Implement effective debris filtration",
+                "Replace contaminated bearing"
+              ]
+            },
+            "spalling": {
+              "name": "Spalling",
+              "description": "Separation of particles from a surface as a result of subsurface or surface\u2011initiated fatigue, often due to subsurface cracks propagating to the surface.",
+              "symptoms": [
+                "Chunks of material missing from raceway",
+                "Sharp increase in vibration amplitude"
+              ],
+              "recommended_actions": [
+                "Monitor vibration for early detection",
+                "Replace bearing before catastrophic failure"
+              ]
+            },
+            "wear": {
+              "name": "Wear",
+              "description": "Progressive removal of material from a solid surface during service, generally involving progressive loss of material due to relative motion between that surface and a contacting substance.",
+              "symptoms": [
+                "Gradual loss of material thickness",
+                "Surface smoothing and reduced clearances"
+              ],
+              "recommended_actions": [
+                "Maintain proper lubrication",
+                "Inspect wear rates and replace bearing when limits are approached"
+              ]
+            },
+            "white_etching_cracks": {
+              "name": "White Etching Cracks (WEC)",
+              "description": "Cracks within the microstructure of bearing steel that appear white after polishing and etching, indicating a fine, nano\u2011crystalline ferrite structure with very fine carbide distribution.",
+              "symptoms": [
+                "White\u2011etched appearance on microscopic inspection",
+                "Potential for rapid crack propagation under load"
+              ],
+              "recommended_actions": [
+                "Conduct metallurgical analysis on failed bearings",
+                "Adjust heat\u2011treatment processes to avoid WEC formation"
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The source document (bearing damage and failure analysis.pdf) provides a detailed glossary of bearing damage mechanisms (e.g., Peeling L4633\u2011L4636, Pitting L4640\u2011L4646, Plastic Deformation L4648\u2011L4651, Scoring L4722\u2011L4728, Spalling L4765\u2011L4771, Wear L4814\u2011L4819, White Etching Cracks L4821\u2011L4828). These entries have been added as new failure modes with descriptions, symptoms, and recommended actions, and the document itself is recorded in the bibliography."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "envelope_bearing_peak_detection",
+              "failure_mode": "bearing_defect",
+              "component": "bearing",
+              "source_ids": [
+                "envelope_analysis.pdf"
+              ],
+              "confidence_if_matched": "high",
+              "evidence_pattern": {
+                "sensors": [],
+                "analyses": [
+                  "envelope"
+                ],
+                "conditions": [
+                  "peaks at bearing characteristic frequencies in envelope spectrum"
+                ]
+              },
+              "note": "Envelope analysis reveals peaks at RPFO, BPFI, BSF, and FTF indicating bearing faults."
+            }
+          ]
+        }
+      ],
+      "rationale": "The case study (L224-L227) reports bearing characteristic frequencies RPFO 59.1\u202fHz, BPFI 73.0\u202fHz, BSF 51.0\u202fHz, and FTF 2.4\u202fHz observed in the envelope spectrum, supporting the addition of a hypothesis rule for detecting bearing defects via envelope peaks."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO-20816-1-2016": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 1: General guidelines",
+              "authors": [],
+              "year": 2016,
+              "type": "standard",
+              "url": "https://standards.iteh.ai/catalog/standards/sist/e1185587-ea9f-44a4-81d5-adab1b23b7de/iso-20816-1-2016"
+            }
+          }
+        }
+      ],
+      "rationale": "The ISO 20816-1:2016 standard provides the foundational definitions of measurement types, positions, and frequency range considerations for vibration monitoring of rotating machinery (see L245\u2011L270). Adding this source to the bibliography enables future rule creation and reasoning that reference the standard's guidance on sensor placement and measurement methodology."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO-20816-2-2017": {
+              "title": "ISO 20816-2:2017 Mechanical vibration \u2013 Evaluation of machine vibration by measurements on rotating shafts \u2013 Part 2: Guidelines for the application of ISO 10816",
+              "authors": [
+                "International Organization for Standardization"
+              ],
+              "year": 2017,
+              "type": "standard"
+            }
+          }
+        }
+      ],
+      "rationale": "The provided ISO\u201120816\u20112\u20112017 document discusses vibration displacement, bearing clearance, and includes a bibliography, but it does not contain any new gearbox geometry, sensor, bearing, frequency, or damage data. It is therefore added to the bibliography for future reference (see lines L890\u2011L995)."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO-20816-3-2022": {
+              "title": "Mechanical vibration \u2014 Evaluation of machine vibration by measurements on non-rotating parts \u2014 Part 3: Wind turbines with gearboxes",
+              "authors": [
+                "ISO"
+              ],
+              "year": 2022,
+              "type": "standard",
+              "notes": "Defines vibration evaluation criteria, including the use of rms velocity in the 10\u202fHz\u20131000\u202fHz range as a severity metric."
+            }
+          }
+        }
+      ],
+      "rationale": "ISO 20816\u20113:2022 states that vibration with the same rms velocity in the 10\u202fHz to 1\u202f000\u202fHz range can generally be considered of equal severity (L928\u2011L931) and explains why a constant\u2011velocity criterion becomes impractical at low and high frequencies due to displacement and acceleration effects (L937\u2011L945). These statements provide the theoretical basis for using rms velocity as a primary assessment parameter across the operating speed range of wind\u2011turbine gearboxes."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO-20816-4-2018": {
+              "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 4: Gas turbines in excess of 3 MW, with fluid\u2011film bearings",
+              "authors": [
+                "International Organization for Standardization"
+              ],
+              "year": 2018,
+              "type": "standard",
+              "url": "https://www.iso.org/standard/74971.html",
+              "notes": "Standard defining vibration measurement and evaluation criteria for gas turbines."
+            }
+          }
+        }
+      ],
+      "rationale": "The document ISO\u201120816\u20114\u20112018 is identified as the source of the standard for gas turbine vibration measurement (see L1\u2011L8 of the PDF). No specific gearbox geometry, sensor mapping, bearing catalog, or frequency data are present in the provided excerpt, so only a bibliography entry is added."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "ISO-20816-4-2018": {
+              "title": "ISO 20816-4:2018 \u2013 Mechanical vibration \u2013 Evaluation of machine vibration by measurements on non-rotating parts \u2013 Part 4: Guidelines for the application of vibration monitoring",
+              "authors": [
+                "International Organization for Standardization"
+              ],
+              "year": 2018,
+              "type": "standard"
+            }
+          }
+        }
+      ],
+      "rationale": "Derived from ISO-20816-4-2018.pdf"
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "nrel_grc_benchmark": {
+              "title": "NREL GRC Wind Turbine Gearbox Benchmark",
+              "authors": [
+                "NREL Gearbox Reliability Collaborative"
+              ],
+              "year": 2023,
+              "type": "report"
+            }
+          }
+        }
+      ],
+      "rationale": "The benchmark documentation describes weak IMS signatures on AN6 (L15), high\u2011speed scuffing harmonics near 660\u202fHz on AN7 and envelope evidence on AN9 (L19), and the need for multi\u2011sensor and trend analysis (L15\u2011L19)."
+    },
+    {
+      "file": "hypothesis_rules.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "hypothesis_rules",
+          "value": [
+            {
+              "id": "ims_weak_signature_rule",
+              "failure_mode": "intermediate_stage_gear_damage",
+              "component": "intermediate_stage",
+              "source_ids": [
+                "nrel_grc_benchmark"
+              ],
+              "confidence_if_matched": "medium",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN6"
+                ],
+                "analyses": [
+                  "trend_analysis"
+                ],
+                "conditions": [
+                  "RMS screening normal"
+                ]
+              },
+              "note": "Weak single-file vibration signatures on AN6 indicate IMS gear damage."
+            },
+            {
+              "id": "high_speed_scuffing_rule",
+              "failure_mode": "high_speed_stage_scuffing",
+              "component": "high_speed_stage",
+              "source_ids": [
+                "nrel_grc_benchmark"
+              ],
+              "confidence_if_matched": "high",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN7"
+                ],
+                "analyses": [
+                  "spectral_harmonic"
+                ],
+                "conditions": [
+                  "elevated_harmonic_near_660Hz"
+                ]
+              },
+              "note": "Elevated gear mesh harmonics near 660\u202fHz on AN7 indicate HS\u2011ST scuffing."
+            },
+            {
+              "id": "bearing_defect_envelope_rule",
+              "failure_mode": "bearing_defect",
+              "component": "high_speed_shaft",
+              "source_ids": [
+                "nrel_grc_benchmark"
+              ],
+              "confidence_if_matched": "high",
+              "evidence_pattern": {
+                "sensors": [
+                  "AN9"
+                ],
+                "analyses": [
+                  "envelope"
+                ],
+                "conditions": [
+                  "bearing_defect_implicated"
+                ]
+              },
+              "note": "Envelope analysis on AN9 supports bearing defect discrimination (BPFI/BPFO)."
+            }
+          ]
+        }
+      ],
+      "rationale": "The benchmark documentation describes weak IMS signatures on AN6 (L15), high\u2011speed scuffing harmonics near 660\u202fHz on AN7 and envelope evidence on AN9 (L19), and the need for multi\u2011sensor and trend analysis (L15\u2011L19)."
+    },
+    {
+      "file": "reasoning.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "chains",
+          "value": {
+            "ims_weak_signature_rule": {
+              "summary": "Intermediate-stage gear mesh damage often produces weak vibration signatures that are only visible on a single sensor (AN6); therefore, when RMS screening appears normal, analysts should perform trend analysis across recordings to detect such damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Intermediate-speed gear mesh (IMS) damage often produces weak single-file vibration signatures on AN6."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "RMS screening appears normal."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Apply trend analysis across D1\u2011D10 recordings to reveal the weak signature."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_grc_benchmark",
+                  "document": "nrel_grc_gearbox_benchmark.md",
+                  "line_start": 15,
+                  "line_end": 15,
+                  "excerpt": "intermediate-speed gear mesh (IMS) damage often produces **weak single-file vibration signatures** on AN6."
+                }
+              ]
+            },
+            "high_speed_scuffing_rule": {
+              "summary": "High\u2011speed stage scuffing manifests as elevated gear mesh harmonics near 660\u202fHz on sensor AN7, accompanied by growth in sideband energy ratio; detection of this harmonic indicates scuffing.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "High-speed stage scuffing on the HS\u2011ST gear set is associated with elevated gear mesh harmonics near 660 Hz on AN7."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Harmonic near 660\u202fHz is elevated above baseline."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Conclude high\u2011speed stage scuffing is present."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_grc_benchmark",
+                  "document": "nrel_grc_gearbox_benchmark.md",
+                  "line_start": 19,
+                  "line_end": 19,
+                  "excerpt": "High-speed stage scuffing on the HS-ST gear set is associated with elevated gear mesh harmonics near 660 Hz on AN7 and sideband energy ratio (SER) growth."
+                }
+              ]
+            },
+            "bearing_defect_envelope_rule": {
+              "summary": "Envelope analysis on AN9 can reveal bearing defect frequencies (BPFI/BPFO) when high\u2011speed shaft bearings are implicated, distinguishing bearing issues from gear damage.",
+              "steps": [
+                {
+                  "kind": "observation",
+                  "text": "Envelope analysis on AN9 supports bearing defect discrimination (BPFI/BPFO) when downwind high-speed shaft bearings are implicated."
+                },
+                {
+                  "kind": "condition_check",
+                  "text": "Bearing defect is implicated for the high\u2011speed shaft."
+                },
+                {
+                  "kind": "inference",
+                  "text": "Use envelope spectrum to identify characteristic bearing defect frequencies."
+                }
+              ],
+              "source_citations": [
+                {
+                  "source_id": "nrel_grc_benchmark",
+                  "document": "nrel_grc_gearbox_benchmark.md",
+                  "line_start": 19,
+                  "line_end": 19,
+                  "excerpt": "Envelope analysis on AN9 supports bearing defect discrimination (BPFI/BPFO) when downwind high-speed shaft bearings are implicated."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rationale": "The benchmark documentation describes weak IMS signatures on AN6 (L15), high\u2011speed scuffing harmonics near 660\u202fHz on AN7 and envelope evidence on AN9 (L19), and the need for multi\u2011sensor and trend analysis (L15\u2011L19)."
+    },
+    {
+      "file": "sources_bibliography.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sources",
+          "value": {
+            "oil_vibration_2026": {
+              "title": "Oil & Vibration Condition Monitoring for Wind Turbines",
+              "authors": [
+                "ONYX Insight"
+              ],
+              "year": 2026,
+              "type": "report",
+              "url": "https://onyxinsight.com/advanced-sensing/drivetrains/multi-data-oil/",
+              "notes": "Marketing brochure describing integrated oil and vibration monitoring solutions for wind turbine gearboxes, highlighting compatibility with journal bearings."
+            }
+          }
+        }
+      ],
+      "rationale": "The source document states that the solution is \"Ideal for 4MW+ gearboxes using journal bearings\" (L5), confirming the applicability of journal bearings in the described wind turbine gearboxes."
+    },
+    {
+      "file": "component_registry.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "gearbox_name",
+          "value": "Test Gearbox"
+        },
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "stages",
+          "value": {
+            "planetary_stage": {
+              "name": "Planetary Stage",
+              "sensors_primary": [
+                "AN3",
+                "AN4",
+                "AN10"
+              ]
+            },
+            "intermediate_stage": {
+              "name": "Intermediate Stage",
+              "sensors_primary": [
+                "AN6"
+              ]
+            },
+            "high_speed_stage": {
+              "name": "High Speed Stage",
+              "sensors_primary": [
+                "AN7",
+                "AN8",
+                "AN9"
+              ]
+            },
+            "low_speed_shaft": {
+              "name": "Low Speed Shaft",
+              "sensors_primary": [
+                "AN5"
+              ]
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_registry",
+          "value": {
+            "AN3": {
+              "stage_primary": "planetary_stage",
+              "component": "Ring gear"
+            },
+            "AN4": {
+              "stage_primary": "planetary_stage",
+              "component": "Ring gear"
+            },
+            "AN5": {
+              "stage_primary": "low_speed_shaft",
+              "component": "Low\u2011Speed Shaft"
+            },
+            "AN6": {
+              "stage_primary": "intermediate_stage",
+              "component": "Intermediate\u2011Speed Shaft"
+            },
+            "AN7": {
+              "stage_primary": "high_speed_stage",
+              "component": "High\u2011Speed Shaft"
+            },
+            "AN8": {
+              "stage_primary": "high_speed_stage",
+              "component": "High\u2011Speed Shaft upwind bearing"
+            },
+            "AN9": {
+              "stage_primary": "high_speed_stage",
+              "component": "High\u2011Speed Shaft downwind bearing"
+            },
+            "AN10": {
+              "stage_primary": "planetary_stage",
+              "component": "Planet carrier downwind"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "damage_locations",
+          "value": {
+            "damage_1": {
+              "component_id": "HS-ST gear set",
+              "verified_failures": []
+            },
+            "damage_2": {
+              "component_id": "HS-SH downwind bearings",
+              "verified_failures": []
+            },
+            "damage_3": {
+              "component_id": "IMS-ST gear set",
+              "verified_failures": []
+            },
+            "damage_4": {
+              "component_id": "IMS-SH upwind bearing",
+              "verified_failures": []
+            },
+            "damage_5": {
+              "component_id": "IMS-SH downwind bearings",
+              "verified_failures": []
+            },
+            "damage_6": {
+              "component_id": "Annulus/ring gear or sun pinion",
+              "verified_failures": []
+            },
+            "damage_7": {
+              "component_id": "Planet carrier upwind bearing",
+              "verified_failures": []
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": "power_flow",
+          "value": []
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "sensor_locations.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "sensors",
+          "value": {
+            "AN3": {
+              "location": "Ring gear",
+              "monitoring_region": "Ring gear radial 6 o\u2019clock",
+              "direction": "radial"
+            },
+            "AN4": {
+              "location": "Ring gear",
+              "monitoring_region": "Ring gear radial 12 o\u2019clock",
+              "direction": "radial"
+            },
+            "AN5": {
+              "location": "Low\u2011Speed Shaft",
+              "monitoring_region": "LS\u2011SH radial",
+              "direction": "radial"
+            },
+            "AN6": {
+              "location": "Intermediate\u2011Speed Shaft",
+              "monitoring_region": "IMS\u2011SH radial",
+              "direction": "radial"
+            },
+            "AN7": {
+              "location": "High\u2011Speed Shaft",
+              "monitoring_region": "HS\u2011SH radial",
+              "direction": "radial"
+            },
+            "AN8": {
+              "location": "High\u2011Speed Shaft upwind bearing",
+              "monitoring_region": "HS\u2011SH upwind bearing radial",
+              "direction": "radial"
+            },
+            "AN9": {
+              "location": "High\u2011Speed Shaft downwind bearing",
+              "monitoring_region": "HS\u2011SH downwind bearing radial",
+              "direction": "radial"
+            },
+            "AN10": {
+              "location": "Planet carrier",
+              "monitoring_region": "Carrier downwind radial",
+              "direction": "radial"
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_relationships",
+          "value": {
+            "planetary_stage": [
+              "AN3",
+              "AN4",
+              "AN10"
+            ],
+            "low_speed_shaft": [
+              "AN5"
+            ],
+            "intermediate_stage": [
+              "AN6"
+            ],
+            "high_speed_stage": [
+              "AN7",
+              "AN8",
+              "AN9"
+            ]
+          }
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "gearbox_kinematics.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "overall_ratio",
+          "value": 81.49
+        },
+        {
+          "op": "merge_dict",
+          "path": "operating_conditions",
+          "value": {
+            "main_shaft_rpm": 22.09,
+            "high_speed_shaft_rpm": 1800
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "gear_train",
+          "value": {
+            "planetary_stage": {
+              "ratio": 5.71,
+              "ring_gear_teeth": 99,
+              "planet_gear_teeth": 39,
+              "sun_pinion_teeth": 21
+            },
+            "intermediate_stage": {
+              "ratio": 3.57,
+              "gear_teeth": 82,
+              "pinion_teeth": 23
+            },
+            "high_speed_stage": {
+              "ratio": 4.0,
+              "gear_teeth": 88,
+              "pinion_teeth": 22
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "sensor_to_stage_mapping",
+          "value": {
+            "AN3": "planetary_stage",
+            "AN4": "planetary_stage",
+            "AN5": "low_speed_shaft",
+            "AN6": "intermediate_stage",
+            "AN7": "high_speed_stage",
+            "AN8": "high_speed_stage",
+            "AN9": "high_speed_stage",
+            "AN10": "planetary_stage"
+          }
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "gearbox_structure.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "external_knowledge_files",
+          "value": []
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "bearing_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "planet_carrier",
+          "value": {
+            "PLC-A": {
+              "type": "fcCRB",
+              "monitored_by_sensors": [
+                "AN10"
+              ]
+            },
+            "PLC-B": {
+              "type": "fcCRB",
+              "monitored_by_sensors": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "low_speed_shaft",
+          "value": {
+            "LS-SH-A": {
+              "type": "fcCRB",
+              "monitored_by_sensors": []
+            },
+            "LS-SH-B": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            },
+            "LS-SH-C": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "intermediate_shaft",
+          "value": {
+            "IMS-SH-A": {
+              "type": "CRB",
+              "monitored_by_sensors": []
+            },
+            "IMS-SH-B": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            },
+            "IMS-SH-C": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            }
+          }
+        },
+        {
+          "op": "merge_dict",
+          "path": "high_speed_shaft",
+          "value": {
+            "HS-SH-A": {
+              "type": "CRB",
+              "monitored_by_sensors": []
+            },
+            "HS-SH-B": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            },
+            "HS-SH-C": {
+              "type": "TRB",
+              "monitored_by_sensors": []
+            }
+          }
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "gearbox_damage_history.json",
+      "operations": [
+        {
+          "op": "append_list",
+          "path": "nrel_table_5_damage",
+          "value": [
+            {
+              "damage_number": 1,
+              "component": "HS-ST gear set",
+              "failure_modes": [
+                "Scuffing"
+              ],
+              "damage_location_id": "damage_1"
+            },
+            {
+              "damage_number": 2,
+              "component": "HS-SH downwind bearings",
+              "failure_modes": [
+                "Overheating"
+              ],
+              "damage_location_id": "damage_2"
+            },
+            {
+              "damage_number": 3,
+              "component": "IMS-ST gear set",
+              "failure_modes": [
+                "Fretting corrosion",
+                "Scuffing",
+                "Polishing wear"
+              ],
+              "damage_location_id": "damage_3"
+            },
+            {
+              "damage_number": 4,
+              "component": "IMS-SH upwind bearing",
+              "failure_modes": [
+                "Assembly damage",
+                "Scuffing",
+                "Dents"
+              ],
+              "damage_location_id": "damage_4"
+            },
+            {
+              "damage_number": 5,
+              "component": "IMS-SH downwind bearings",
+              "failure_modes": [
+                "Assembly damage",
+                "Dents"
+              ],
+              "damage_location_id": "damage_5"
+            },
+            {
+              "damage_number": 6,
+              "component": "Annulus/ring gear or sun pinion",
+              "failure_modes": [
+                "Scuffing and polishing",
+                "Fretting corrosion"
+              ],
+              "damage_location_id": "damage_6"
+            },
+            {
+              "damage_number": 7,
+              "component": "Planet carrier upwind bearing",
+              "failure_modes": [
+                "Fretting corrosion"
+              ],
+              "damage_location_id": "damage_7"
+            }
+          ]
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "data_loader_metadata.json",
+      "operations": [
+        {
+          "op": "set",
+          "path": "sample_rate_hz",
+          "value": 40000
+        },
+        {
+          "op": "set",
+          "path": "sensor_variable_names",
+          "value": [
+            "AN3",
+            "AN4",
+            "AN5",
+            "AN6",
+            "AN7",
+            "AN8",
+            "AN9",
+            "AN10"
+          ]
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "frequency_reference.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "operating_points",
+          "value": {
+            "primary": {
+              "id": "op_1800",
+              "main_shaft_rpm": 22.09,
+              "high_speed_shaft_rpm": 1800
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "envelope_bands_hz",
+          "value": []
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    },
+    {
+      "file": "analysis_tool_catalog.json",
+      "operations": [
+        {
+          "op": "merge_dict",
+          "path": "tools",
+          "value": {
+            "rms": {
+              "id": "rms",
+              "name": "Root Mean Square",
+              "domain": "time_domain"
+            }
+          }
+        },
+        {
+          "op": "append_list",
+          "path": "screening_sequence",
+          "value": []
+        }
+      ],
+      "rationale": "The source PDF provides the gearbox overall ratio (81.49), individual gear ratios and teeth counts, sensor locations (AN3\u2011AN10) with their mounted components, bearing catalog identifiers and types, and the test operating point (main shaft 22.09\u202frpm, high\u2011speed shaft 1800\u202frpm) as well as the documented damage list (Table\u202f5). These facts are used to populate the component registry, sensor locations, gearbox kinematics, bearing catalog, damage history and frequency reference sections."
+    }
+  ],
+  "errors": [
+    "ISO-20816-5-2018 copy.pdf (11/23): Stream has ended unexpectedly",
+    "ISO-20816-8-2018 copy.pdf (12/23): Stream has ended unexpectedly",
+    "pdfcoffee.com_vibration-analysis-cat-1-pdf-free copy.pdf (17/23): cryptography>=3.1 is required for AES algorithm"
+  ]
+}

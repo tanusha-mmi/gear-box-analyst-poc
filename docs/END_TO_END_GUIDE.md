@@ -117,7 +117,7 @@ flowchart LR
 | Env (optional LLM) | `copy .env.example .env` | API keys for planner/narrator/compile |
 | Healthy baselines | `py -m src build-baselines` | `knowledge/active/baselines.json` |
 | Verify layout | `py -m src dev scaffold-check` | Folders and knowledge present |
-| Restore frozen kit | `py -m src.gearbox_analyst knowledge golden restore --yes` | Exact v5 knowledge if needed |
+| Rebuild from sources | `py -m src.gearbox_analyst knowledge reset-for-compile --yes` | Prepare clean knowledge for compile |
 
 **Without baselines**, `screen_recording` raises an error — screening cannot compare damaged RMS to healthy norms.
 
@@ -336,7 +336,7 @@ knowledge/active/
 └── baselines.json               ─── from build-baselines (not compile)
 ```
 
-**Golden kit:** `golden_knowledge/v5/` freezes an exact snapshot for `knowledge golden restore --yes`.
+Knowledge is rebuilt through `knowledge reset-for-compile` -> `knowledge compile` -> `knowledge publish`.
 
 ---
 
@@ -504,7 +504,7 @@ flowchart TB
 
     subgraph know [Knowledge]
         ACT[knowledge/active]
-        GOLD[golden_knowledge/v5]
+        VERS[knowledge/versions]
     end
 
     MAT --> APP
@@ -519,7 +519,7 @@ flowchart TB
     LD --> ACT
     KN --> KC
     KC --> ACT
-    GOLD -.->|restore| ACT
+    ACT -.-> VERS
     ORCH --> RP
     RP --> RPT[reports/]
     ORCH --> CS
@@ -573,7 +573,7 @@ src/gearbox_analyst/
 │   ├── app.py               ← routes to agentic | deterministic | knowledge
 │   ├── agentic.py           ← investigate, eval, planner-gate
 │   ├── deterministic.py     ← analyze, build-baselines, dev
-│   └── knowledge.py         ← compile, publish, golden
+│   └── knowledge.py         ← compile, publish, rollback
 │
 ├── agent/                   ← investigation brain
 │   ├── orchestrator.py      ← main loop
@@ -633,7 +633,7 @@ src/gearbox_analyst/
 | **BPFI / BPFO** | Bearing inner/outer race defect frequencies |
 | **CaseState** | Working memory for one investigation |
 | **Evidence ID** | Auditable fact reference (`E001`, …) in reports |
-| **Golden kit** | Frozen `knowledge/` snapshot for reproducible restore |
+| **Version snapshot** | Saved `knowledge/versions/vN` snapshot for rollback |
 
 ---
 

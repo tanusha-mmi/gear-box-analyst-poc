@@ -1,0 +1,9 @@
+{
+  "source": "",
+  "frequency_reference": "frequency_reference.json",
+  "planet_carrier": {},
+  "planet": {},
+  "low_speed_shaft": {},
+  "intermediate_shaft": {},
+  "high_speed_shaft": {}
+}

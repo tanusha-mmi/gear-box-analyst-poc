@@ -1,0 +1,11 @@
+{
+  "gearbox_name": "",
+  "overall_ratio": null,
+  "gearbox_type": "",
+  "source": "",
+  "power_flow": [],
+  "stages": {},
+  "sensor_to_stage_mapping": {},
+  "reasoning_rules": {},
+  "external_knowledge_files": []
+}

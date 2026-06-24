@@ -21,7 +21,11 @@ def detect_condition(path: Path, knowledge: KnowledgeStore | None = None) -> Gea
     Infer healthy vs damaged from file path using data_loader_metadata.json rules.
     """
     knowledge = knowledge or load_knowledge()
-    rules = knowledge.get_data_loader_metadata()["condition_detection"]["by_path_substring"]
+    rules = (
+        knowledge.get_data_loader_metadata()
+        .get("condition_detection", {})
+        .get("by_path_substring", {})
+    )
     path_str = str(path).replace("\\", "/")
 
     for substring, condition in rules.items():

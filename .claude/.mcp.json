@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gearbox-analyst": {
+      "command": "py",
+      "args": ["-m", "mcp_server.gearbox_mcp"],
+      "cwd": "d:/MI/Onyx/POCs/gear_box_analyst_poc",
+      "disabled": false,
+      "description": "Gearbox analyst backend — investigation, case lookup, knowledge queries. Exposes 7 tools: investigate, get_case, list_cases, get_bearing_frequencies, get_gmf, get_failure_mode, get_sensor_screening"
+    }
+  }
+}

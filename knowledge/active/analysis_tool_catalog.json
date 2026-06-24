@@ -5,7 +5,7 @@
   "tools": {
     "rms": {
       "id": "rms",
-      "name": "RMS Analysis",
+      "name": "Root Mean Square",
       "domain": "time_domain",
       "parameters": {
         "window_seconds": 1.0,

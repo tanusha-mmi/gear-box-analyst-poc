@@ -46,7 +46,8 @@
   "operating_condition": {
     "main_shaft_rpm": 22.09,
     "nominal_hss_rpm": 1800,
-    "electric_power_percent": 50
+    "electric_power_percent": 50,
+    "high_speed_shaft_rpm": 1800
   },
   "condition_detection": {
     "by_path_substring": {

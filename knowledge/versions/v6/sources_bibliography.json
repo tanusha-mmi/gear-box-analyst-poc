@@ -1,0 +1,229 @@
+{
+  "version": "1.0",
+  "description": "Canonical references for hypothesis rules and narration provenance.",
+  "sources": {
+    "nrel_grc_benchmark": {
+      "title": "NREL GRC Wind Turbine Gearbox Benchmark",
+      "authors": [
+        "NREL Gearbox Reliability Collaborative"
+      ],
+      "year": 2023,
+      "type": "report",
+      "url": "https://www.nrel.gov/wind/nwtc/gears-datasets.html",
+      "notes": "Healthy (H1\u2013H10) and damaged (D1\u2013D10) dynamometer recordings; Table 5 damage inventory."
+    },
+    "nrel_failure_analysis_sr5000": {
+      "title": "Gearbox Reliability Collaborative Failure Analysis Report",
+      "report_id": "NREL/SR-5000-53062",
+      "authors": [
+        "Sheng, S.",
+        "Link, H.",
+        "LaCava, W.",
+        "van Dam, J.",
+        "McNiff, B.",
+        "Schmidt, M.",
+        "Fingersh, L.J."
+      ],
+      "year": 2011,
+      "type": "report",
+      "url": "https://www.nrel.gov/docs/fy11osti/53062.pdf",
+      "notes": "Teardown findings, failure modes, and vibration detectability for GRC gearbox."
+    },
+    "nrel_round_robin": {
+      "title": "NREL GRC Vibration Analysis Round Robin",
+      "authors": [
+        "National Renewable Energy Laboratory"
+      ],
+      "year": 2013,
+      "type": "study",
+      "notes": "Analyst consensus on weak IMS gear signatures; envelope bearing peaks on AN6 (Figures 4.7\u20134.8); trend analysis guidance."
+    },
+    "internal_hypothesis_rules": {
+      "title": "Gearbox Analyst POC \u2014 Hypothesis Rule Engineering",
+      "authors": [
+        "MI Onyx POC"
+      ],
+      "year": 2024,
+      "type": "internal",
+      "notes": "Rule weights and disambiguation matrix derived from NREL references and signal-processing validation on D1\u2013D10."
+    },
+    "NREL_GRC_2012": {
+      "title": "Gearbox Reliability Collaborative Phase 1 and 2: Testing and Modeling Results",
+      "authors": [
+        "J. Keller",
+        "Y. Guo",
+        "B. McNiff",
+        "W. LaCava",
+        "H. Link"
+      ],
+      "year": 2012,
+      "type": "conference paper",
+      "url": "http://www.osti.gov/bridge",
+      "notes": "Presented at the 2012 Leuven Conference on Noise and Vibration Engineering"
+    },
+    "bearing_damage_analysis_2026": {
+      "title": "Bearing Damage and Failure Analysis",
+      "authors": [
+        "SKF"
+      ],
+      "year": 2020,
+      "type": "report",
+      "url": "",
+      "notes": "Comprehensive SKF publication covering bearing failure mechanisms, inspection, troubleshooting and ISO classification."
+    },
+    "ISO_20816_1_2016": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 1: General guidelines",
+      "authors": [],
+      "year": 2016,
+      "type": "standard",
+      "url": "https://standards.iteh.ai/catalog/standards/sist/e1185587-ea9f-44a4-81d5-adab1b23b7de/iso-20816-1-2016"
+    },
+    "ISO_20816-2_2017": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 2: Land-based gas turbines, steam turbines and generators in excess of 40 MW, with fluid\u2011film bearings and rated speeds of 1\u202f500 r/min, 1\u202f800 r/min, 3\u202f000 r/min and 3\u202f600 r/min",
+      "authors": [
+        "ISO"
+      ],
+      "year": 2017,
+      "type": "standard"
+    },
+    "ISO-20816-3-2022": {
+      "title": "Mechanical vibration \u2014 Evaluation of machine vibration by measurements on non-rotating parts \u2014 Part 3: Wind turbines with gearboxes",
+      "authors": [
+        "ISO"
+      ],
+      "year": 2022,
+      "type": "standard",
+      "notes": "Defines vibration evaluation criteria, including the use of rms velocity in the 10\u202fHz\u20131000\u202fHz range as a severity metric."
+    },
+    "ISO_20816_4_2018": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibrations \u2014 Part 4: Gas turbines in excess of 3\u202fMW, with fluid\u2011film bearings",
+      "authors": [],
+      "year": 2018,
+      "type": "standard",
+      "url": null,
+      "notes": "Provides evaluation zones (A\u2011D) for RMS vibration of non\u2011rotating parts and shaft\u2011relative vibration, defines ALARM/TRIP limits, and introduces the \u201ctrip multiplier\u201d for transient operation."
+    },
+    "ISO_20816-9_2020": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 9: Gear units",
+      "authors": [],
+      "year": 2020,
+      "type": "standard",
+      "notes": "First edition of ISO 20816\u20119:2020, defines measurement methods, frequency ranges, permissible errors, evaluation zones (A\u2011D) and vibration rating tables for gear units."
+    },
+    "spectral_kurtosis_review_2015": {
+      "title": "Spectral Kurtosis Theory: A Review through Simulations",
+      "authors": [
+        "Venkata Krishna Rao M"
+      ],
+      "year": 2015,
+      "type": "journal",
+      "notes": "Provides analytical expressions and Monte\u2011Carlo validation of spectral kurtosis for stationary, non\u2011stationary and mixed signals; shows SK = 0 for stationary Gaussian, SK = \u20131 for constant\u2011amplitude sinusoid, SK = \u20130.2 for uniformly distributed random amplitude, SK = 1 for Gaussian random amplitude, and SK = 0 for Rayleigh random amplitude."
+    },
+    "toaz_vibration_analysis": {
+      "title": "Vibration Analysis: The Heart Beat of Your Equipment",
+      "authors": [
+        "Toaz"
+      ],
+      "year": 2026,
+      "type": "internal",
+      "url": "",
+      "notes": "General reference on vibration fundamentals, modulation effects, and sensor types."
+    },
+    "iso10816_21": {
+      "title": "ISO 10816-21: Onshore Wind Turbines With Gearbox",
+      "authors": [],
+      "year": 2020,
+      "type": "standard",
+      "notes": "Specifies measurement and evaluation of mechanical vibration for onshore wind turbines with gearbox, covering rated generator outputs >100\u202fkW and \u22643\u202fMW."
+    },
+    "src_1048981": {
+      "filename": "1048981.pdf",
+      "title": "Wind Turbine Gearbox Condition Monitoring Round Robin Study \u2013 Vibration Analysis",
+      "authors": [
+        "S. Sheng (Editor)"
+      ],
+      "year": 2012,
+      "publisher": "National Renewable Energy Laboratory"
+    },
+    "1048981.pdf": {
+      "title": "Review and Application of Methods and Algorithms in Wind Turbine Gearbox Fault Detection",
+      "authors": [
+        "David Siegel",
+        "Wenyu Zhao",
+        "Edzel Lapira",
+        "Mohammed AbuAli",
+        "Jay Lee"
+      ],
+      "year": 2020,
+      "type": "report",
+      "url": "",
+      "notes": ""
+    },
+    "53062": {
+      "title": "Gearbox Reliability Collaborative Gearbox 1 Failure Analysis Report",
+      "authors": [
+        "R. Errichello",
+        "J. Muller"
+      ],
+      "year": 2012,
+      "type": "report",
+      "url": null,
+      "notes": null
+    },
+    "GRCPhase1and2_2012": {
+      "title": "Gearbox Reliability Collaborative Phase 1 and 2: Testing and Modeling Results",
+      "authors": [
+        "J. Keller",
+        "Y. Guo",
+        "W. LaCava",
+        "H. Link",
+        "B. McNiff"
+      ],
+      "year": 2012,
+      "type": "conference"
+    },
+    "bearing_damage_and_failure_analysis_2025": {
+      "title": "Bearing Damage and Failure Analysis",
+      "authors": [],
+      "year": 2025,
+      "type": "report",
+      "url": "",
+      "notes": "SKF publication providing a comprehensive glossary of bearing damage mechanisms."
+    },
+    "ISO-20816-1-2016": {
+      "title": "Mechanical vibration \u2014 Measurement and evaluation of machine vibration \u2014 Part 1: General guidelines",
+      "authors": [],
+      "year": 2016,
+      "type": "standard",
+      "url": "https://standards.iteh.ai/catalog/standards/sist/e1185587-ea9f-44a4-81d5-adab1b23b7de/iso-20816-1-2016"
+    },
+    "ISO-20816-2-2017": {
+      "title": "ISO 20816-2:2017 Mechanical vibration \u2013 Evaluation of machine vibration by measurements on rotating shafts \u2013 Part 2: Guidelines for the application of ISO 10816",
+      "authors": [
+        "International Organization for Standardization"
+      ],
+      "year": 2017,
+      "type": "standard"
+    },
+    "ISO-20816-4-2018": {
+      "title": "ISO 20816-4:2018 \u2013 Mechanical vibration \u2013 Evaluation of machine vibration by measurements on non-rotating parts \u2013 Part 4: Guidelines for the application of vibration monitoring",
+      "authors": [
+        "International Organization for Standardization"
+      ],
+      "year": 2018,
+      "type": "standard",
+      "url": "https://www.iso.org/standard/74971.html",
+      "notes": "Standard defining vibration measurement and evaluation criteria for gas turbines."
+    },
+    "oil_vibration_2026": {
+      "title": "Oil & Vibration Condition Monitoring for Wind Turbines",
+      "authors": [
+        "ONYX Insight"
+      ],
+      "year": 2026,
+      "type": "report",
+      "url": "https://onyxinsight.com/advanced-sensing/drivetrains/multi-data-oil/",
+      "notes": "Marketing brochure describing integrated oil and vibration monitoring solutions for wind turbine gearboxes, highlighting compatibility with journal bearings."
+    }
+  }
+}

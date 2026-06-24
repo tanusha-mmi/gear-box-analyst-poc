@@ -1,0 +1,25 @@
+{
+  "proposal_id": "2026-06-23T13-29-52",
+  "created_at": "2026-06-23T13:29:52.124663+00:00",
+  "source_documents": [
+    {
+      "name": "ISO-20816-5-2018 copy.pdf",
+      "content_hash": "d4056b120c374602",
+      "dry_run": true
+    },
+    {
+      "name": "ISO-20816-8-2018 copy.pdf",
+      "content_hash": "a976e218a31bbefd",
+      "dry_run": true
+    },
+    {
+      "name": "pdfcoffee.com_vibration-analysis-cat-1-pdf-free copy.pdf",
+      "content_hash": "b1ba19f80cdf9e32",
+      "dry_run": true
+    }
+  ],
+  "patches": [],
+  "errors": [
+    "Dry run \u2014 no LLM extraction performed"
+  ]
+}

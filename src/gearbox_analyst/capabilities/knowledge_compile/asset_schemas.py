@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.gearbox_analyst.capabilities.knowledge_compile.extraction_contract import (
+    CANONICAL_FORMAT_RULES,
+)
 from src.gearbox_analyst.capabilities.knowledge_compile.proposal import ProposalPatch
 
 # LLM extraction key -> target knowledge file (all except baselines.json)
@@ -34,9 +37,18 @@ ASSET_EXTRACTION_SCHEMA = """
     "stage_hierarchy": {}
   },
   "gearbox_kinematics_additions": {
-    "operating_conditions": {},
-    "gear_train": {},
-    "sensor_to_stage_mapping": { "AN3": "planetary_stage" },
+    "overall_ratio": 81.49,
+    "operating_conditions": { "main_shaft_rpm": 22.09, "high_speed_shaft_rpm": 1800 },
+    "gear_train": {
+      "planetary_stage": { "ratio": 5.71, "ring_gear_teeth": 99, "planet_gear_teeth": 39, "sun_pinion_teeth": 21 },
+      "intermediate_stage": { "ratio": 3.57, "gear_teeth": 82, "pinion_teeth": 23 },
+      "high_speed_stage": { "ratio": 4.0, "gear_teeth": 88, "pinion_teeth": 22 }
+    },
+    "sensor_to_stage_mapping": {
+      "AN3": "planetary_stage", "AN4": "planetary_stage", "AN5": "low_speed_shaft",
+      "AN6": "intermediate_stage", "AN7": "high_speed_stage", "AN8": "high_speed_stage",
+      "AN9": "high_speed_stage", "AN10": "planetary_stage"
+    },
     "derived_kinematics": {},
     "reasoning_priority": {}
   },
@@ -65,10 +77,21 @@ ASSET_EXTRACTION_SCHEMA = """
     "damaged_files": {}
   },
   "frequency_reference_additions": {
-    "operating_points": {},
+    "operating_points": {
+      "primary": { "id": "op_1800", "main_shaft_rpm": 22.09, "high_speed_shaft_rpm": 1800 }
+    },
     "shaft_frequencies": {},
-    "gear_mesh_frequencies": {},
-    "bearing_defect_frequencies": {},
+    "gear_mesh_frequencies": {
+      "planet_to_ring": { "hz_at_1800": 36.45, "hz_at_1200": 24.3 },
+      "sun_shaft_to_intermediate": { "hz_at_1800": 7.5, "hz_at_1200": 5.0 },
+      "intermediate_to_hss": { "hz_at_1800": 660.0, "hz_at_1200": 440.0 }
+    },
+    "bearing_defect_frequencies": {
+      "HS-SH-A": {
+        "hz_at_1800": { "outer_race_bpfo": 8.49, "inner_race_bpfi": 11.51, "cage_ftf": 0.425 },
+        "hz_at_1200": { "outer_race_bpfo": 5.66, "inner_race_bpfi": 7.67, "cage_ftf": 0.283 }
+      }
+    },
     "envelope_bands_hz": []
   },
   "analysis_tool_catalog_additions": {
@@ -76,6 +99,7 @@ ASSET_EXTRACTION_SCHEMA = """
     "screening_sequence": [],
     "deep_dive_triggers": {}
   },
+""" + CANONICAL_FORMAT_RULES + """
 """
 
 
@@ -164,7 +188,12 @@ def empty_data_loader_metadata() -> dict[str, Any]:
         "healthy_files": {},
         "damaged_files": {},
         "operating_condition": {},
-        "condition_detection": {},
+        "condition_detection": {
+            "by_path_substring": {
+                "Healthy": "healthy",
+                "Damaged": "damaged",
+            }
+        },
     }
 
 
@@ -177,7 +206,7 @@ def empty_frequency_reference() -> dict[str, Any]:
         "shaft_frequencies": {},
         "gear_mesh_frequencies": {},
         "bearing_defect_frequencies": {},
-        "envelope_bands_hz": [],
+        "envelope_bands_hz": {},
     }
 
 

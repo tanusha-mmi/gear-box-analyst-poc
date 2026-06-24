@@ -1,0 +1,10 @@
+{
+  "gearbox_name": "",
+  "overall_ratio": null,
+  "sensor_relationships": {},
+  "stage_hierarchy": {
+    "power_flow": [],
+    "components": {}
+  },
+  "sensors": {}
+}

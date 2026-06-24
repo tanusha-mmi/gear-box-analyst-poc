@@ -10,7 +10,14 @@ from src.gearbox_analyst.infrastructure.loaders.knowledge import KnowledgeStore
 
 def get_failure_mode(knowledge: KnowledgeStore, failure_mode_id: str) -> dict[str, Any]:
     """Return failure mode definition from gear_failures.json."""
-    return knowledge.get_failure_mode(failure_mode_id)
+    try:
+        return knowledge.get_failure_mode(failure_mode_id)
+    except KeyError:
+        return {
+            "id": failure_mode_id,
+            "name": failure_mode_id.replace("_", " ").title(),
+            "recommended_actions": [],
+        }
 
 
 def get_component_name(knowledge: KnowledgeStore, component_id: str) -> str:

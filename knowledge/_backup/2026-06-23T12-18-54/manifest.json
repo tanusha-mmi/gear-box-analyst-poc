@@ -1,0 +1,155 @@
+{
+  "active_version": "v1",
+  "history": [
+    {
+      "version": "v1",
+      "created_at": "2026-06-23T11:18:32.956586+00:00",
+      "notes": "Reset for from-scratch compile (backup 2026-06-23T11-18-31)"
+    }
+  ],
+  "compiled_sources": {},
+  "research_inventory": {
+    "1048981.pdf": {
+      "content_hash": "5cb0e25fe3edff66",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:24:38.978620+00:00"
+    },
+    "53062.pdf": {
+      "content_hash": "597b4458b8fc8026",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:25:25.040809+00:00"
+    },
+    "55207-2012-05GRCPhase1and2Overview.pdf": {
+      "content_hash": "864119226c625db8",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:25:47.749232+00:00"
+    },
+    "bearing damage and failure analysis.pdf": {
+      "content_hash": "f9474ccf8b489b81",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:28:17.389887+00:00"
+    },
+    "envelope analysis.pdf": {
+      "content_hash": "36f6f86b3bbba8a6",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:28:52.621234+00:00"
+    },
+    "GridFM Prediction mechanism for WT.pdf": {
+      "content_hash": "a0a12baae9e47744",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:29:24.273144+00:00"
+    },
+    "ISO-20816-1-2016.pdf": {
+      "content_hash": "bc71abc79320615d",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:29:36.633710+00:00"
+    },
+    "ISO-20816-2-2017.pdf": {
+      "content_hash": "a39fa16d8869ace7",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:30:16.258954+00:00"
+    },
+    "ISO-20816-3-2022.pdf": {
+      "content_hash": "8558fe96d000506c",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:30:29.206151+00:00"
+    },
+    "ISO-20816-4-2018.pdf": {
+      "content_hash": "14aec729a205614d",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:31:01.615338+00:00"
+    },
+    "ISO-20816-9-2020.pdf": {
+      "content_hash": "4b4c637f628c6f96",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:31:22.806603+00:00"
+    },
+    "nrel_grc_gearbox_benchmark.md": {
+      "content_hash": "55b72ebbd57d2b56",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:32:02.491883+00:00"
+    },
+    "Oil & Vibration Condition Monitoring for Wind Turbines.pdf": {
+      "content_hash": "719bccf115567a49",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:32:12.473340+00:00"
+    },
+    "order tracking.pdf": {
+      "content_hash": "e87ec399535a3cdc",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:32:40.925406+00:00"
+    },
+    "Physics_Energy_Based_General_Purpose_Transformers.pdf": {
+      "content_hash": "b5cef8ae407f22a8",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:33:02.938558+00:00"
+    },
+    "SpectralKurtosisTheoryAReviewthroughSimulations--GJRE-Vol.XV-Issue.6.pdf": {
+      "content_hash": "e785b1f93894ceca",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:33:10.180971+00:00"
+    },
+    "toaz.info-vibration-analysis-pr_debb469dc6c2491c554d4c9c72b86176.pdf": {
+      "content_hash": "32874588845bc584",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:33:48.676463+00:00"
+    },
+    "Vibration Condition Monitoring Benchmarking Datasets (1).pdf": {
+      "content_hash": "187b2acdeb0dfabc",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:34:40.943556+00:00"
+    },
+    "Vibration.pdf": {
+      "content_hash": "4df57f4eb3e29f92",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:34:49.920003+00:00"
+    },
+    "wind-capabilites-technology-innovation.pdf": {
+      "content_hash": "8160a1899b326ade",
+      "status": "staged",
+      "proposal_id": "2026-06-23T11-19-04",
+      "knowledge_version": null,
+      "updated_at": "2026-06-23T11:35:00.222367+00:00"
+    }
+  },
+  "last_eval_pass_rate": 1.0,
+  "last_compile_id": "2026-06-23T11-19-04"
+}

@@ -79,6 +79,9 @@ def _ensure_path(doc: dict[str, Any], path: str, *, list_path: bool = False) -> 
         cur[leaf] = {}
 
 
+DICT_ONLY_PATHS = frozenset({"envelope_bands_hz"})
+
+
 def apply_operation(doc: dict[str, Any], operation: dict[str, Any]) -> None:
     op = operation["op"]
     path = operation["path"]
@@ -96,6 +99,13 @@ def apply_operation(doc: dict[str, Any], operation: dict[str, Any]) -> None:
         else:
             _merge_dict(target, value)
     elif op == "append_list":
+        if path in DICT_ONLY_PATHS:
+            if isinstance(value, dict):
+                _ensure_path(doc, path)
+                target = _get_path(doc, path)
+                if isinstance(target, dict):
+                    _merge_dict(target, value)
+            return
         _ensure_path(doc, path, list_path=True)
         target = _get_path(doc, path)
         if not isinstance(target, list):

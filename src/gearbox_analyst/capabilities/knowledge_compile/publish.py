@@ -13,6 +13,9 @@ from src.gearbox_analyst.capabilities.knowledge_compile.apply import (
     load_active_json,
     write_patched_active,
 )
+from src.gearbox_analyst.capabilities.knowledge_compile.knowledge_repair import (
+    repair_knowledge_consistency,
+)
 from src.gearbox_analyst.capabilities.knowledge_compile.manifest import (
     ACTIVE_DIR,
     KNOWLEDGE_FILES,
@@ -140,6 +143,7 @@ def run_publish(
 
                 full_docs[filename] = json.loads(path.read_text(encoding="utf-8"))
 
+    repair_notes = repair_knowledge_consistency(full_docs)
     write_patched_active(full_docs)
 
     valid, validate_out = _run_validate(ACTIVE_DIR)
@@ -151,6 +155,8 @@ def run_publish(
             ["Validation failed — rolled back active/", validate_out[-2000:]],
         )
     messages.append("Validation passed")
+    if repair_notes:
+        messages.extend(repair_notes)
 
     if not skip_tests:
         tests_ok, test_out = _run_pytest()

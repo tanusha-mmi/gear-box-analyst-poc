@@ -1,0 +1,259 @@
+{
+  "Claude Code Integration": "Gearbox Analyst - Reliability Engineer System (Phase 4 - Production Ready)",
+  "enabled": true,
+  "version": "1.0.0",
+
+  "agents": {
+    "note": "All agents are now Claude Code native .md subagents in .claude/agents/. Python .py files are legacy reference only.",
+    "reliability-engineer": {
+      "file": ".claude/agents/reliability-engineer.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 20,
+      "tools": ["Bash", "Read", "Glob"]
+    },
+    "question-router": {
+      "file": ".claude/agents/question-router.md",
+      "model": "claude-haiku-4-5-20251001",
+      "maxTurns": 1,
+      "tools": []
+    },
+    "signal-processing-specialist": {
+      "file": ".claude/agents/signal-processing-specialist.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 5,
+      "tools": ["Read"]
+    },
+    "bearing-specialist": {
+      "file": ".claude/agents/bearing-specialist.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 5,
+      "tools": ["Read"]
+    },
+    "gearbox-specialist": {
+      "file": ".claude/agents/gearbox-specialist.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 5,
+      "tools": ["Read"]
+    },
+    "knowledge-specialist": {
+      "file": ".claude/agents/knowledge-specialist.md",
+      "model": "claude-haiku-4-5-20251001",
+      "maxTurns": 3,
+      "tools": ["Read", "Glob"]
+    },
+    "evaluation-specialist": {
+      "file": ".claude/agents/evaluation-specialist.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 8,
+      "tools": ["Bash", "Read", "Glob"]
+    }
+  },
+
+
+  "skills": {
+    "vibration_analyst": {
+      "enabled": true,
+      "entry": ".claude/skills/vibration_analyst/SKILL.md",
+      "references": [
+        ".claude/skills/vibration_analyst/references/domain-fundamentals.md",
+        ".claude/skills/vibration_analyst/references/investigation-workflow.md",
+        ".claude/skills/vibration_analyst/references/evidence-reasoning.md"
+      ],
+      "usage": "Domain knowledge, investigation workflow, evidence reasoning"
+    },
+    "question_taxonomy": {
+      "enabled": true,
+      "entry": ".claude/skills/question_taxonomy/SKILL.md",
+      "levels": 10,
+      "usage": "10-level routing framework, response templates, roleplay personas"
+    }
+  },
+
+  "question_answering": {
+    "enabled": true,
+    "natural_language_routing": true,
+    "auto_classifier": "question_router",
+    "challenge_protocol_enabled": true,
+    "roleplay_enabled": true,
+    "multi_specialist_orchestration": true,
+    "max_parallelism": 3,
+    "workflow_timeout_seconds": 300
+  },
+
+  "investigation_workflow": {
+    "enabled": true,
+    "auto_trigger_on": ["investigate", "analyze", "diagnose", "what.*wrong"],
+    "default_planner": "heuristic",
+    "persist_cases": true,
+    "output_dir": "reports",
+    "narrate": false
+  },
+
+  "response_styles": {
+    "default": "conversational_analyst",
+    "supports": [
+      "conversational_analyst",
+      "executive_summary",
+      "technical_deep_dive",
+      "risk_focused",
+      "skeptical_analyst"
+    ]
+  },
+
+  "evidence_display": {
+    "cite_numbers": true,
+    "show_confidence": true,
+    "rank_alternatives": true,
+    "explain_reasoning": true
+  },
+
+  "specialist_roles": {
+    "reliability_engineer": {
+      "description": "Primary agent; orchestrates investigation, explains findings",
+      "expertise": ["overall_diagnosis", "risk_assessment", "maintenance_planning"],
+      "enabled": true
+    },
+    "signal_processing_specialist": {
+      "description": "Technical DSP expertise",
+      "expertise": ["fft", "envelope", "kurtosis", "sidebands"],
+      "enabled": true
+    },
+    "bearing_specialist": {
+      "description": "Bearing failure diagnosis",
+      "expertise": ["bpfi", "bpfo", "bsf", "ftf", "spalling"],
+      "enabled": true
+    },
+    "gearbox_specialist": {
+      "description": "Gearbox and gear failure diagnosis",
+      "expertise": ["gmf", "sidebands", "scuffing", "tooth_damage"],
+      "enabled": true
+    },
+    "knowledge_specialist": {
+      "description": "Knowledge base queries and standards",
+      "expertise": ["knowledge_base", "nrel", "failure_modes", "physics"],
+      "enabled": true
+    },
+    "evaluation_specialist": {
+      "description": "Benchmark and evaluation metrics",
+      "expertise": ["eval", "benchmark", "regression", "accuracy"],
+      "enabled": true
+    }
+  },
+
+  "python_backend": {
+    "enabled": true,
+    "root_path": "d:/MI/Onyx/POCs/gear_box_analyst_poc",
+    "cli_command": ["python", "-m", "src.gearbox_analyst"],
+    "investigation_tool": "investigate",
+    "benchmark_tool": "eval",
+    "knowledge_tool": "knowledge"
+  },
+
+  "data_locations": {
+    "case_store": "case_store/",
+    "knowledge_active": "knowledge/active/",
+    "reports": "reports/",
+    "data_healthy": "data/Healthy/",
+    "data_damaged": "data/Damaged/"
+  },
+
+  "hooks": {
+    "on_investigate_complete": {
+      "enabled": false,
+      "description": "Auto-display hypotheses after investigation",
+      "action": "show_hypotheses"
+    },
+    "on_multiple_cases": {
+      "enabled": false,
+      "description": "Suggest comparison when 2+ cases loaded",
+      "action": "suggest_comparison"
+    },
+    "on_weak_hypothesis": {
+      "enabled": true,
+      "description": "Alert when hypothesis score < 0.60",
+      "threshold": 0.6,
+      "action": "suggest_deeper_analysis"
+    },
+    "on_knowledge_out_of_date": {
+      "enabled": false,
+      "description": "Warn if using non-latest knowledge version",
+      "action": "show_knowledge_version"
+    }
+  },
+
+  "phase_status": {
+    "note": "Phases 1-4 COMPLETE: Foundation + Specialists + Conversation + Workflows",
+    "current_phase": 4,
+    "production_ready": true,
+    "phase_1_foundation": true,
+    "phase_2_specialists": true,
+    "phase_3_conversation": true,
+    "phase_4_workflows": true,
+    "specialist_agents_available": true,
+    "specialist_agents_deployed": ["signal_processing_specialist", "bearing_specialist", "gearbox_specialist", "knowledge_specialist", "evaluation_specialist"],
+    "conversation_context_available": true,
+    "multi_turn_dialogue_available": true,
+    "workflows_available": true,
+    "workflows_deployed": ["ComparisonWorkflow", "BenchmarkWorkflow"]
+  },
+
+  "commands": {
+    "note": "Slash commands defined in .claude/commands/*.md",
+    "investigate": {
+      "file": ".claude/commands/investigate.md",
+      "enabled": true,
+      "usage": "/investigate D7"
+    },
+    "compare": {
+      "file": ".claude/commands/compare.md",
+      "enabled": true,
+      "usage": "/compare D1 D9"
+    },
+    "evaluate": {
+      "file": ".claude/commands/evaluate.md",
+      "enabled": true,
+      "usage": "/evaluate [D / H / all]"
+    }
+  },
+
+  "confidence_calibration": {
+    "high": 0.75,
+    "medium": 0.5,
+    "low": 0.3
+  },
+
+  "iso_zones": {
+    "zone_a": {"min": 0, "max": 2.3, "description": "Normal operation"},
+    "zone_b": {"min": 2.3, "max": 4.5, "description": "Monitor trend, plan replacement"},
+    "zone_c": {"min": 4.5, "max": 7.1, "description": "Unacceptable, replace soon"},
+    "zone_d": {"min": 7.1, "max": null, "description": "Emergency, shutdown required"}
+  },
+
+  "shutdown_thresholds": {
+    "rms_critical_g": 3.0,
+    "kurtosis_critical": 8.0,
+    "double_failure_modes": true,
+    "rapid_rms_growth": true
+  },
+
+  "logging": {
+    "enabled": true,
+    "log_investigations": true,
+    "log_questions": true,
+    "log_evidence_citations": true,
+    "log_directory": ".claude/logs/"
+  },
+
+  "development": {
+    "current_phase": 4,
+    "phase_1_complete": true,
+    "phase_1_status": "Foundation agents and skills implemented and tested",
+    "phase_2_complete": true,
+    "phase_2_status": "5 specialist agents (signal processing, bearing, gearbox, knowledge, evaluation) deployed",
+    "phase_3_complete": true,
+    "phase_3_status": "Conversation context manager + multi-turn dialogue support implemented",
+    "phase_4_complete": true,
+    "phase_4_status": "ComparisonWorkflow + BenchmarkWorkflow for multi-case analysis",
+    "next_phase_focus": "Phase 5 — Knowledge integration and dynamic rule engine"
+  }
+}

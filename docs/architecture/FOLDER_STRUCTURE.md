@@ -10,7 +10,6 @@ gear_box_analyst_poc/
 │   ├── versions/v1 … v5/         # Immutable snapshots
 │   ├── proposals/                # Compile output awaiting review
 │   └── _validate_consistency.py  # Cross-reference validator
-├── golden_knowledge/v5/          # Frozen kit (export/restore)
 ├── data/
 │   ├── Healthy/                  # H1.mat – H10.mat
 │   └── Damaged/                  # D1.mat – D10.mat
@@ -58,7 +57,7 @@ gear_box_analyst_poc/
 |---------|--------|-------------|
 | `py -m src.gearbox_analyst investigate …` | agentic | Agentic investigation loop |
 | `py -m src.gearbox_analyst eval` | agentic | Benchmark scorecard |
-| `py -m src.gearbox_analyst knowledge …` | knowledge | Compile, publish, golden kit |
+| `py -m src.gearbox_analyst knowledge …` | knowledge | Compile, publish, rollback |
 | `py -m src analyze …` | deterministic | Fixed one-shot pipeline |
 | `py -m src build-baselines` | deterministic | Healthy RMS baselines |
 | `py -m src dev …` | deterministic | Smoke tests |
@@ -75,7 +74,7 @@ gear_box_analyst_poc/
 
 Before investigating damaged recordings:
 
-1. `knowledge/active/` — all 15 JSON files present (use `knowledge golden restore --yes` or ship with repo)
+1. `knowledge/active/` — all 15 JSON files present (publish from compile or rollback a saved version)
 2. `knowledge/active/baselines.json` — run `build-baselines` once
 3. `data/Damaged/*.mat` — benchmark recordings
 

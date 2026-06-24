@@ -2,7 +2,7 @@
 
 Agentic investigation loop over the **NREL GRC** wind-turbine gearbox benchmark — load `.mat` recordings, screen against healthy baselines, run physics-informed analyses, score failure hypotheses from versioned engineering knowledge, and produce explainable analyst-style reports.
 
-**Current state:** active knowledge **v5**, heuristic planner (default), optional LLM planner/narrator, knowledge compile pipeline, golden kit restore, sensor map annotations in reports.
+**Current state:** active knowledge **v5**, heuristic planner (default), optional LLM planner/narrator, knowledge compile pipeline, sensor map annotations in reports.
 
 ## Setup
 

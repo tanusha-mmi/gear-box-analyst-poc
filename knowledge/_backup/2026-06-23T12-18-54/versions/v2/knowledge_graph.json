@@ -1,0 +1,6 @@
+{
+  "version": "1.0",
+  "provenance": "LLM bootstrap or compile patches; nodes link components, sensors, metrics, and failure modes",
+  "nodes": [],
+  "edges": []
+}

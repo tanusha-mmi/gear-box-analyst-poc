@@ -135,7 +135,7 @@ Cross-reference integrity across all 15 files:
 py knowledge/_validate_consistency.py
 ```
 
-Run automatically on `knowledge publish` and `knowledge golden restore`.
+Run automatically on `knowledge publish` and `knowledge rollback`.
 
 ---
 

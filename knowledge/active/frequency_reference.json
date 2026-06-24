@@ -78,7 +78,7 @@
     "planet_to_ring": {
       "order_relative_to_hss": 1.215,
       "hz_at_1800": 36.45,
-      "hz_at_1200": 33.87,
+      "hz_at_1200": 24.3,
       "teeth": 99,
       "stage": "planetary_stage",
       "sensors": [
@@ -206,7 +206,7 @@
         "cage_ftf": 0.283,
         "ball_spin_bsf": 4.156,
         "outer_race_bpfo": 5.66,
-        "inner_race_bpfi": 7.673
+        "inner_race_bpfi": 7.67
       }
     },
     "HS-SH-B": {
@@ -252,6 +252,13 @@
         "ball_spin_bsf": 2.6,
         "outer_race_bpfo": 3.525,
         "inner_race_bpfi": 4.225
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.8687,
+        "cage_ftf": 0.076,
+        "ball_spin_bsf": 1.7333,
+        "outer_race_bpfo": 2.35,
+        "inner_race_bpfi": 2.8167
       }
     },
     "IMS-SH-C": {
@@ -271,6 +278,13 @@
         "ball_spin_bsf": 1.563,
         "outer_race_bpfo": 1.793,
         "inner_race_bpfi": 2.457
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.5213,
+        "cage_ftf": 0.0967,
+        "ball_spin_bsf": 1.042,
+        "outer_race_bpfo": 1.1953,
+        "inner_race_bpfi": 1.638
       }
     },
     "LS-SH-B": {
@@ -286,6 +300,13 @@
         "ball_spin_bsf": 1.017,
         "outer_race_bpfo": 1.346,
         "inner_race_bpfi": 1.529
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.3387,
+        "cage_ftf": 0.022,
+        "ball_spin_bsf": 0.678,
+        "outer_race_bpfo": 0.8973,
+        "inner_race_bpfi": 1.0193
       }
     },
     "LS-SH-C": {
@@ -305,6 +326,13 @@
         "ball_spin_bsf": 1.158,
         "outer_race_bpfo": 1.713,
         "inner_race_bpfi": 1.933
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.386,
+        "cage_ftf": 0.0247,
+        "ball_spin_bsf": 0.772,
+        "outer_race_bpfo": 1.142,
+        "inner_race_bpfi": 1.2887
       }
     },
     "PLC-A": {
@@ -320,6 +348,13 @@
         "ball_spin_bsf": 0.211,
         "outer_race_bpfo": 0.312,
         "inner_race_bpfi": 0.351
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.07,
+        "cage_ftf": 0.004,
+        "ball_spin_bsf": 0.1407,
+        "outer_race_bpfo": 0.208,
+        "inner_race_bpfi": 0.234
       }
     },
     "PLC-B": {
@@ -335,6 +370,13 @@
         "ball_spin_bsf": 0.199,
         "outer_race_bpfo": 0.294,
         "inner_race_bpfi": 0.332
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.0667,
+        "cage_ftf": 0.0047,
+        "ball_spin_bsf": 0.1327,
+        "outer_race_bpfo": 0.196,
+        "inner_race_bpfi": 0.2213
       }
     },
     "PL-A": {
@@ -347,6 +389,13 @@
         "ball_spin_bsf": 0.203,
         "outer_race_bpfo": 0.238,
         "inner_race_bpfi": 0.322
+      },
+      "hz_at_1200": {
+        "roller_rotation": 0.068,
+        "cage_ftf": 0.012,
+        "ball_spin_bsf": 0.1353,
+        "outer_race_bpfo": 0.1587,
+        "inner_race_bpfi": 0.2147
       }
     },
     "PL-B": {

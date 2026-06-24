@@ -207,6 +207,235 @@
         }
       ],
       "source_citations": []
+    },
+    "R1": {
+      "summary": "Sensor AN3 (ring\u2011gear radial) records vibration that, when processed with sideband energy ratio (SER), can reveal scuffing damage on the high\u2011speed gear set.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "AN3 is a ring\u2011gear radial accelerometer (6\u202fo\u2019clock) (L780\u2011L782)."
+        },
+        {
+          "kind": "observation",
+          "text": "Sideband energy ratio is used for gear\u2011damage detection (L888\u2011L890)."
+        },
+        {
+          "kind": "inference",
+          "text": "If SER on AN3 exceeds a threshold, it indicates scuffing on the gear set (R1)."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "src_1048981",
+          "document": "1048981.pdf",
+          "line_start": 780,
+          "line_end": 782,
+          "excerpt": "AN3 Ring gear radial 6 o\u2019clock"
+        },
+        {
+          "source_id": "src_1048981",
+          "document": "1048981.pdf",
+          "line_start": 888,
+          "line_end": 890,
+          "excerpt": "sideband distributions were used to estimate the gear meshing condition and a sideband energy ratio was used to qualitatively evaluate the gear damage."
+        }
+      ]
+    },
+    "R2": {
+      "summary": "Acceleration envelope analysis on AN7 (HSS radial) reveals bearing\u2011related defects such as BPFI peaks, which correspond to fretting corrosion in the HSS down\u2011wind bearing.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "AN7 is a high\u2011speed\u2011shaft radial accelerometer (L784\u2011L787)."
+        },
+        {
+          "kind": "observation",
+          "text": "Acceleration enveloping detection is applied for early bearing damage (L889\u2011L891)."
+        },
+        {
+          "kind": "inference",
+          "text": "Envelope peaks (BPFI) on AN7 indicate fretting corrosion in the HSS down\u2011wind bearing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "src_1048981",
+          "document": "1048981.pdf",
+          "line_start": 784,
+          "line_end": 787,
+          "excerpt": "AN7 HSS radial"
+        },
+        {
+          "source_id": "src_1048981",
+          "document": "1048981.pdf",
+          "line_start": 889,
+          "line_end": 891,
+          "excerpt": "acceleration enveloping detection technique was used."
+        }
+      ]
+    },
+    "R3": {
+      "summary": "Sensor AN6 (ISS radial) together with envelope analysis can detect overheating and fretting corrosion in the intermediate\u2011speed down\u2011wind bearing.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "AN6 is an intermediate\u2011speed\u2011shaft radial accelerometer (L783\u2011L787)."
+        },
+        {
+          "kind": "observation",
+          "text": "Table\u202f2.5 lists overheating of HSS down\u2011wind bearings and fretting corrosion of ISS gear set (L832\u2011L839)."
+        },
+        {
+          "kind": "inference",
+          "text": "Envelope peaks on AN6 that match bearing defect frequencies point to overheating/fretting corrosion in the ISS down\u2011wind bearing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "src_1048981",
+          "document": "1048981.pdf",
+          "line_start": 783,
+          "line_end": 787,
+          "excerpt": "AN6 ISS radial"
+        },
+        {
+          "source_id": "src_1048981",
+          "document": "1048981.pdf",
+          "line_start": 832,
+          "line_end": 839,
+          "excerpt": "ISS Gear Set Fretting Corrosion ... ISS Upwind Bearing Assembly damage ... Plastic deformation, Scuffing, False brinelling, Debris dents, Contact Corrosion"
+        }
+      ]
+    },
+    "bearing_inner_race_peak_ims_upwind_1800": {
+      "summary": "The envelope analysis of sensor AN6 reveals a distinct spectral peak at 73\u202fHz, which matches the theoretical inner\u2011race ball pass frequency for the intermediate speed shaft up\u2011wind bearing, indicating an inner\u2011race spall fault.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Envelope spectrum for AN6 shows a peak at 73\u202fHz (L2400\u2011L2404)."
+        },
+        {
+          "kind": "condition_check",
+          "text": "73\u202fHz corresponds to the BPFI of the intermediate shaft up\u2011wind bearing at 1800\u202frpm."
+        },
+        {
+          "kind": "inference",
+          "text": "Presence of BPFI peak signifies inner\u2011race damage (spall) in that bearing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "1048981.pdf",
+          "document": "1048981.pdf",
+          "line_start": 2399,
+          "line_end": 2404,
+          "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. The peak at 73\u202fHz corresponds to the ball pass frequency inner race (BPFI) for the intermediate shaft upwind bearing."
+        }
+      ]
+    },
+    "bearing_inner_race_peak_hss_downwind_1800": {
+      "summary": "Envelope spectra from sensors AN6 and AN7 contain a peak near 345\u202fHz, matching the calculated inner\u2011race ball pass frequency of the high\u2011speed shaft down\u2011wind bearing, indicating inner\u2011race spall damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Envelope spectra for AN6 and AN7 display peaks at ~345\u202fHz (L2400\u2011L2405)."
+        },
+        {
+          "kind": "condition_check",
+          "text": "345\u202fHz aligns with the BPFI of the high\u2011speed shaft down\u2011wind bearing at the test operating speed."
+        },
+        {
+          "kind": "inference",
+          "text": "Detection of the BPFI peak points to inner\u2011race spall in that bearing."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "1048981.pdf",
+          "document": "1048981.pdf",
+          "line_start": 2399,
+          "line_end": 2405,
+          "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. ... The peak at 345\u202fHz is very close to the calculated BPFI frequency (336\u202fHz) for the high speed shaft downwind bearing; the failure report confirms that this bearing had inner race damage."
+        }
+      ]
+    },
+    "ims_weak_signature_rule": {
+      "summary": "Intermediate-stage gear mesh damage often produces weak vibration signatures that are only visible on a single sensor (AN6); therefore, when RMS screening appears normal, analysts should perform trend analysis across recordings to detect such damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Intermediate-speed gear mesh (IMS) damage often produces weak single-file vibration signatures on AN6."
+        },
+        {
+          "kind": "condition_check",
+          "text": "RMS screening appears normal."
+        },
+        {
+          "kind": "inference",
+          "text": "Apply trend analysis across D1\u2011D10 recordings to reveal the weak signature."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": "nrel_grc_gearbox_benchmark.md",
+          "line_start": 15,
+          "line_end": 15,
+          "excerpt": "intermediate-speed gear mesh (IMS) damage often produces **weak single-file vibration signatures** on AN6."
+        }
+      ]
+    },
+    "high_speed_scuffing_rule": {
+      "summary": "High\u2011speed stage scuffing manifests as elevated gear mesh harmonics near 660\u202fHz on sensor AN7, accompanied by growth in sideband energy ratio; detection of this harmonic indicates scuffing.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "High-speed stage scuffing on the HS\u2011ST gear set is associated with elevated gear mesh harmonics near 660 Hz on AN7."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Harmonic near 660\u202fHz is elevated above baseline."
+        },
+        {
+          "kind": "inference",
+          "text": "Conclude high\u2011speed stage scuffing is present."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": "nrel_grc_gearbox_benchmark.md",
+          "line_start": 19,
+          "line_end": 19,
+          "excerpt": "High-speed stage scuffing on the HS-ST gear set is associated with elevated gear mesh harmonics near 660 Hz on AN7 and sideband energy ratio (SER) growth."
+        }
+      ]
+    },
+    "bearing_defect_envelope_rule": {
+      "summary": "Envelope analysis on AN9 can reveal bearing defect frequencies (BPFI/BPFO) when high\u2011speed shaft bearings are implicated, distinguishing bearing issues from gear damage.",
+      "steps": [
+        {
+          "kind": "observation",
+          "text": "Envelope analysis on AN9 supports bearing defect discrimination (BPFI/BPFO) when downwind high-speed shaft bearings are implicated."
+        },
+        {
+          "kind": "condition_check",
+          "text": "Bearing defect is implicated for the high\u2011speed shaft."
+        },
+        {
+          "kind": "inference",
+          "text": "Use envelope spectrum to identify characteristic bearing defect frequencies."
+        }
+      ],
+      "source_citations": [
+        {
+          "source_id": "nrel_grc_benchmark",
+          "document": "nrel_grc_gearbox_benchmark.md",
+          "line_start": 19,
+          "line_end": 19,
+          "excerpt": "Envelope analysis on AN9 supports bearing defect discrimination (BPFI/BPFO) when downwind high-speed shaft bearings are implicated."
+        }
+      ]
     }
   }
 }

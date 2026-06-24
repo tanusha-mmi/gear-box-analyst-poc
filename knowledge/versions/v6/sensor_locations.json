@@ -1,0 +1,430 @@
+{
+  "gearbox_name": "NREL GRC Wind Turbine Gearbox",
+  "overall_ratio": 81.49,
+  "sensor_relationships": {
+    "planetary_stage": [
+      "AN3",
+      "AN4",
+      "AN10"
+    ],
+    "low_speed_shaft": [
+      "AN5"
+    ],
+    "intermediate_stage": [
+      "AN6"
+    ],
+    "high_speed_stage": [
+      "AN7",
+      "AN8",
+      "AN9"
+    ],
+    "ring_gear_monitoring": [
+      "AN3",
+      "AN4"
+    ],
+    "bearing_monitoring": [
+      "AN6",
+      "AN8",
+      "AN9"
+    ],
+    "ims_bearing_monitoring": [
+      "AN6"
+    ],
+    "shaft_monitoring": [
+      "AN5",
+      "AN6",
+      "AN7"
+    ]
+  },
+  "stage_hierarchy": {
+    "power_flow": [
+      "Low-Speed Planetary Stage",
+      "Low-Speed Shaft",
+      "Intermediate-Speed Stage",
+      "High-Speed Stage"
+    ],
+    "components": {
+      "Low-Speed Planetary Stage": [
+        "Ring Gear",
+        "Planetary Carrier",
+        "Sun Gear",
+        "Planet Gears"
+      ],
+      "Low-Speed Shaft": [
+        "Low-Speed Shaft"
+      ],
+      "Intermediate-Speed Stage": [
+        "Intermediate-Speed Shaft"
+      ],
+      "High-Speed Stage": [
+        "High-Speed Shaft",
+        "High-Speed Shaft Upwind Bearing",
+        "High-Speed Shaft Downwind Bearing"
+      ]
+    }
+  },
+  "confidence_definitions": {
+    "verified_from_nrel_dataset": "Directly documented in the NREL dataset documentation.",
+    "inferred_from_sensor_location": "Derived from documented sensor placement and gearbox layout.",
+    "engineering_inference": "Domain knowledge and analyst reasoning; not directly documented in the dataset."
+  },
+  "sensors": {
+    "AN3": {
+      "sensor_id": "AN3",
+      "monitoring_region": "Ring gear radial 6 o\u2019clock",
+      "groups": [
+        "planetary_stage",
+        "ring_gear_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "Low-Speed Planetary Stage",
+        "component": "Ring Gear",
+        "sensor": "AN3"
+      },
+      "name": "Ring Gear Radial 6 O'Clock",
+      "component": "Ring Gear",
+      "stage": "Low-Speed Planetary Stage",
+      "mounting_orientation": "Radial",
+      "physical_position": "6 o'clock",
+      "sensor_model": "IMI 626B02",
+      "units": "m/s^2",
+      "criticality": "High",
+      "purpose": [
+        "Monitor ring gear vibration",
+        "Detect planetary stage abnormalities",
+        "Detect gear mesh related anomalies",
+        "Detect load transfer abnormalities"
+      ],
+      "related_failures": [
+        "Scuffing",
+        "Fretting Corrosion",
+        "Polishing Wear",
+        "Gear Wear"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "Ring gear",
+      "direction": "radial"
+    },
+    "AN4": {
+      "sensor_id": "AN4",
+      "monitoring_region": "Ring gear radial 12 o\u2019clock",
+      "groups": [
+        "planetary_stage",
+        "ring_gear_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "Low-Speed Planetary Stage",
+        "component": "Ring Gear",
+        "sensor": "AN4"
+      },
+      "name": "Ring Gear Radial 12 O'Clock",
+      "component": "Ring Gear",
+      "stage": "Low-Speed Planetary Stage",
+      "mounting_orientation": "Radial",
+      "physical_position": "12 o'clock",
+      "sensor_model": "IMI 626B02",
+      "units": "m/s^2",
+      "criticality": "High",
+      "purpose": [
+        "Monitor ring gear vibration",
+        "Cross-check AN3 observations",
+        "Detect planetary stage abnormalities"
+      ],
+      "related_failures": [
+        "Scuffing",
+        "Fretting Corrosion",
+        "Polishing Wear",
+        "Gear Wear"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "Ring gear",
+      "direction": "radial"
+    },
+    "AN5": {
+      "sensor_id": "AN5",
+      "monitoring_region": "LS\u2011SH radial",
+      "groups": [
+        "low_speed_shaft",
+        "shaft_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "Low-Speed Shaft",
+        "component": "Low-Speed Shaft",
+        "sensor": "AN5"
+      },
+      "name": "LS-SH Radial",
+      "component": "Low-Speed Shaft",
+      "stage": "Low-Speed Shaft",
+      "mounting_orientation": "Radial",
+      "sensor_model": "IMI 622B01",
+      "units": "m/s^2",
+      "criticality": "Medium",
+      "purpose": [
+        "Monitor low-speed shaft dynamics",
+        "Detect imbalance",
+        "Detect misalignment",
+        "Monitor planetary stage influence"
+      ],
+      "related_failures": [
+        "Misalignment",
+        "Imbalance",
+        "Scuffing",
+        "Fretting Corrosion",
+        "Polishing Wear"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "Low\u2011Speed Shaft",
+      "direction": "radial"
+    },
+    "AN6": {
+      "sensor_id": "AN6",
+      "monitoring_region": "IMS\u2011SH radial",
+      "groups": [
+        "intermediate_stage",
+        "shaft_monitoring",
+        "ims_bearing_monitoring",
+        "bearing_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "Intermediate-Speed Stage",
+        "component": "Intermediate-Speed Shaft",
+        "sensor": "AN6"
+      },
+      "name": "Intermediate-Speed Shaft Radial",
+      "component": "Intermediate-Speed Shaft",
+      "stage": "Intermediate-Speed Stage",
+      "mounting_orientation": "Radial",
+      "sensor_model": "IMI 622B01",
+      "units": "m/s^2",
+      "criticality": "Very High",
+      "purpose": [
+        "Monitor IMS stage behavior",
+        "Monitor gear mesh interactions",
+        "Detect IMS bearing degradation",
+        "Detect shaft-related abnormalities"
+      ],
+      "related_failures": [
+        "Scuffing",
+        "Fretting Corrosion",
+        "Polishing Wear",
+        "Bearing Damage",
+        "Assembly Damage",
+        "Dents"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "Intermediate\u2011Speed Shaft",
+      "direction": "radial"
+    },
+    "AN7": {
+      "sensor_id": "AN7",
+      "monitoring_region": "HS\u2011SH radial",
+      "groups": [
+        "high_speed_stage",
+        "shaft_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "High-Speed Stage",
+        "component": "High-Speed Shaft",
+        "sensor": "AN7"
+      },
+      "name": "High-Speed Shaft Radial",
+      "component": "High-Speed Shaft",
+      "stage": "High-Speed Stage",
+      "mounting_orientation": "Radial",
+      "sensor_model": "IMI 622B01",
+      "units": "m/s^2",
+      "criticality": "Critical",
+      "purpose": [
+        "Monitor high-speed stage",
+        "Monitor gear mesh behavior",
+        "Monitor shaft dynamics"
+      ],
+      "related_failures": [
+        "Scuffing",
+        "Gear Wear",
+        "Surface Fatigue",
+        "Misalignment"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "High\u2011Speed Shaft",
+      "direction": "radial"
+    },
+    "AN8": {
+      "sensor_id": "AN8",
+      "monitoring_region": "HS\u2011SH upwind bearing radial",
+      "groups": [
+        "high_speed_stage",
+        "bearing_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "High-Speed Stage",
+        "component": "High-Speed Shaft Upwind Bearing",
+        "sensor": "AN8"
+      },
+      "name": "High-Speed Shaft Upwind Bearing Radial",
+      "component": "High-Speed Shaft Upwind Bearing",
+      "stage": "High-Speed Stage",
+      "mounting_orientation": "Radial",
+      "sensor_model": "IMI 622B01",
+      "units": "m/s^2",
+      "criticality": "Critical",
+      "purpose": [
+        "Monitor HS bearing condition",
+        "Detect bearing degradation",
+        "Detect lubrication-related damage"
+      ],
+      "related_failures": [
+        "Bearing Damage",
+        "Dents"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "High\u2011Speed Shaft upwind bearing",
+      "direction": "radial"
+    },
+    "AN9": {
+      "sensor_id": "AN9",
+      "monitoring_region": "HS\u2011SH downwind bearing radial",
+      "groups": [
+        "high_speed_stage",
+        "bearing_monitoring"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "High-Speed Stage",
+        "component": "High-Speed Shaft Downwind Bearing",
+        "sensor": "AN9"
+      },
+      "name": "High-Speed Shaft Downwind Bearing Radial",
+      "component": "High-Speed Shaft Downwind Bearing",
+      "stage": "High-Speed Stage",
+      "mounting_orientation": "Radial",
+      "sensor_model": "IMI 622B01",
+      "units": "m/s^2",
+      "criticality": "Critical",
+      "purpose": [
+        "Monitor HS bearing condition",
+        "Validate AN8 findings",
+        "Detect localized bearing faults"
+      ],
+      "related_failures": [
+        "Bearing Damage",
+        "Overheating",
+        "Dents"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "High\u2011Speed Shaft downwind bearing",
+      "direction": "radial"
+    },
+    "AN10": {
+      "sensor_id": "AN10",
+      "monitoring_region": "Carrier downwind radial",
+      "groups": [
+        "planetary_stage"
+      ],
+      "hierarchy": {
+        "asset": "Gearbox",
+        "stage": "Low-Speed Planetary Stage",
+        "component": "Planetary Carrier",
+        "sensor": "AN10"
+      },
+      "name": "Carrier Downwind Radial",
+      "component": "Planetary Carrier",
+      "stage": "Low-Speed Planetary Stage",
+      "mounting_orientation": "Radial",
+      "sensor_model": "IMI 626B02",
+      "units": "m/s^2",
+      "criticality": "High",
+      "purpose": [
+        "Monitor planetary carrier behavior",
+        "Detect planetary stage abnormalities",
+        "Monitor load distribution"
+      ],
+      "related_failures": [
+        "Fretting Corrosion",
+        "Scuffing",
+        "Bearing Damage"
+      ],
+      "confidence": {
+        "location": "verified_from_nrel_dataset",
+        "sensor_model": "verified_from_nrel_dataset",
+        "units": "verified_from_nrel_dataset",
+        "stage": "inferred_from_sensor_location",
+        "component": "inferred_from_sensor_location",
+        "criticality": "engineering_inference",
+        "purpose": "engineering_inference",
+        "related_failures": "engineering_inference"
+      },
+      "location": "Planet carrier",
+      "direction": "radial"
+    }
+  }
+}

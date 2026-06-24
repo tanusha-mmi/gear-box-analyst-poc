@@ -71,7 +71,7 @@
   "sensors": {
     "AN3": {
       "sensor_id": "AN3",
-      "monitoring_region": "PLANETARY_STAGE",
+      "monitoring_region": "Ring gear radial 6 o\u2019clock",
       "groups": [
         "planetary_stage",
         "ring_gear_monitoring"
@@ -111,11 +111,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "Ring gear",
+      "direction": "radial"
     },
     "AN4": {
       "sensor_id": "AN4",
-      "monitoring_region": "PLANETARY_STAGE",
+      "monitoring_region": "Ring gear radial 12 o\u2019clock",
       "groups": [
         "planetary_stage",
         "ring_gear_monitoring"
@@ -154,11 +156,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "Ring gear",
+      "direction": "radial"
     },
     "AN5": {
       "sensor_id": "AN5",
-      "monitoring_region": "LS_SH",
+      "monitoring_region": "LS\u2011SH radial",
       "groups": [
         "low_speed_shaft",
         "shaft_monitoring"
@@ -198,11 +202,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "Low\u2011Speed Shaft",
+      "direction": "radial"
     },
     "AN6": {
       "sensor_id": "AN6",
-      "monitoring_region": "IMS_ST",
+      "monitoring_region": "IMS\u2011SH radial",
       "groups": [
         "intermediate_stage",
         "shaft_monitoring",
@@ -245,11 +251,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "Intermediate\u2011Speed Shaft",
+      "direction": "radial"
     },
     "AN7": {
       "sensor_id": "AN7",
-      "monitoring_region": "HS_ST",
+      "monitoring_region": "HS\u2011SH radial",
       "groups": [
         "high_speed_stage",
         "shaft_monitoring"
@@ -287,11 +295,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "High\u2011Speed Shaft",
+      "direction": "radial"
     },
     "AN8": {
       "sensor_id": "AN8",
-      "monitoring_region": "HS_ST",
+      "monitoring_region": "HS\u2011SH upwind bearing radial",
       "groups": [
         "high_speed_stage",
         "bearing_monitoring"
@@ -327,11 +337,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "High\u2011Speed Shaft upwind bearing",
+      "direction": "radial"
     },
     "AN9": {
       "sensor_id": "AN9",
-      "monitoring_region": "HS_ST",
+      "monitoring_region": "HS\u2011SH downwind bearing radial",
       "groups": [
         "high_speed_stage",
         "bearing_monitoring"
@@ -368,11 +380,13 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "High\u2011Speed Shaft downwind bearing",
+      "direction": "radial"
     },
     "AN10": {
       "sensor_id": "AN10",
-      "monitoring_region": "PLANETARY_STAGE",
+      "monitoring_region": "Carrier downwind radial",
       "groups": [
         "planetary_stage"
       ],
@@ -408,7 +422,9 @@
         "criticality": "engineering_inference",
         "purpose": "engineering_inference",
         "related_failures": "engineering_inference"
-      }
+      },
+      "location": "Planet carrier",
+      "direction": "radial"
     }
   }
 }

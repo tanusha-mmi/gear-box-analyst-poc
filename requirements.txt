@@ -3,3 +3,4 @@ scipy>=1.10
 openai>=1.0.0
 python-dotenv>=1.0.0
 pypdf>=4.0
+cryptography>=3.1

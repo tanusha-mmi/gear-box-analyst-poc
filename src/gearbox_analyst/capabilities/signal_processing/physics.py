@@ -153,7 +153,9 @@ def get_envelope_band_for_sensor(
     knowledge: KnowledgeStore,
 ) -> tuple[float, float] | None:
     """Return (low_hz, high_hz) envelope band for a sensor, if configured."""
-    envelope_bands = knowledge.raw("frequency_reference.json")["envelope_bands_hz"]
+    envelope_bands = knowledge.raw("frequency_reference.json").get("envelope_bands_hz")
+    if not isinstance(envelope_bands, dict) or not envelope_bands:
+        return None
     tool = knowledge.get_tool_config("envelope_analysis")
     band_name = tool.get("sensor_bands", {}).get(sensor_id)
     if not band_name:

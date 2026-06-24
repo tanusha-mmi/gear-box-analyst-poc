@@ -1,0 +1,811 @@
+{
+  "version": "1.0",
+  "source": "NREL Benchmarking Datasets Table 5; NREL Round Robin diagnostic guidance (OSTI 1048981)",
+  "failure_mode_aliases": {
+    "Scuffing": "scuffing",
+    "Fretting Corrosion": "fretting_corrosion",
+    "Polishing Wear": "polishing_wear",
+    "Surface Fatigue": "surface_fatigue",
+    "Gear Wear": "gear_wear",
+    "Bearing Damage": "bearing_damage",
+    "Overheating": "overheating",
+    "Dents": "dents",
+    "Assembly Damage": "assembly_damage",
+    "Misalignment": "misalignment",
+    "Imbalance": "imbalance",
+    "Looseness": "looseness"
+  },
+  "failure_modes": {
+    "scuffing": {
+      "id": "scuffing",
+      "name": "Scuffing",
+      "category": "gear",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_1",
+        "damage_3",
+        "damage_4",
+        "damage_6"
+      ],
+      "description": "Adhesive wear from metal-to-metal contact under insufficient lubrication film; severe scuffing observed on HSS pinion per NREL round robin.",
+      "causes": [
+        "Oil starvation",
+        "High contact stress",
+        "Assembly damage",
+        "Loss-of-oil events"
+      ],
+      "progression": "Localized scoring \u2192 widespread scuffing \u2192 elevated GMF harmonics and sidebands \u2192 secondary bearing damage",
+      "vibration_indicators": {
+        "time_domain": [
+          "Elevated RMS at affected stage sensors",
+          "Increased crest factor"
+        ],
+        "frequency_domain": [
+          "GMF harmonics (1x, 2x, 3x) elevated",
+          "Sidebands around GMF spaced at shaft frequency",
+          "SER > 1.0; severe scuffing SER > 3.0 at HSS GMF (NREL Ch.3)"
+        ],
+        "features": [
+          "FM0 elevated",
+          "Sideband Index elevated",
+          "Sideband Level Factor elevated"
+        ]
+      },
+      "gmf_targets": {
+        "planetary_stage": {
+          "hz_at_1800": 36.45,
+          "harmonics": [
+            72.9,
+            109.35
+          ]
+        },
+        "intermediate_stage": {
+          "hz_at_1800": 172.5
+        },
+        "high_speed_stage": {
+          "hz_at_1800": 660.0,
+          "harmonics": [
+            1320,
+            1980
+          ]
+        }
+      },
+      "recommended_analyses": [
+        "fft",
+        "gear_mesh_frequency",
+        "sideband_analysis",
+        "band_energy",
+        "baseline_comparison"
+      ],
+      "primary_sensors": {
+        "high_speed_stage": [
+          "AN7"
+        ],
+        "intermediate_stage": [
+          "AN6"
+        ],
+        "planetary_stage": [
+          "AN3",
+          "AN4",
+          "AN10"
+        ]
+      },
+      "recommended_actions": [
+        "Inspect lubrication system",
+        "Schedule borescope or teardown of affected stage",
+        "Compare trend to healthy baseline"
+      ]
+    },
+    "fretting_corrosion": {
+      "id": "fretting_corrosion",
+      "name": "Fretting Corrosion",
+      "category": "gear",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_3",
+        "damage_6",
+        "damage_7"
+      ],
+      "description": "Micro-welding and oxidation at contacting surfaces under low amplitude oscillation; confirmed on IMS gear set, ring/sun, and planet carrier bearing.",
+      "causes": [
+        "Micro-motion at fits",
+        "Vibration-induced fretting",
+        "Assembly tolerances"
+      ],
+      "progression": "Gradual surface degradation \u2192 rising broadband energy \u2192 subtle GMF sideband growth over time",
+      "vibration_indicators": {
+        "time_domain": [
+          "Gradual RMS increase",
+          "Kurtosis may remain near normal early"
+        ],
+        "frequency_domain": [
+          "Subtle GMF sideband growth",
+          "Trending band energy increase",
+          "Planetary: elevated kurtosis on filtered 8-18 kHz band (AN3/AN4) in some test cases"
+        ]
+      },
+      "recommended_analyses": [
+        "trend_analysis",
+        "baseline_comparison",
+        "fft",
+        "band_energy",
+        "envelope_analysis"
+      ],
+      "primary_sensors": {
+        "intermediate_stage": [
+          "AN6"
+        ],
+        "planetary_stage": [
+          "AN3",
+          "AN4"
+        ],
+        "planet_carrier": [
+          "AN10"
+        ]
+      },
+      "recommended_actions": [
+        "Monitor trend over multiple recordings",
+        "Inspect planet carrier and ring gear interfaces"
+      ]
+    },
+    "polishing_wear": {
+      "id": "polishing_wear",
+      "name": "Polishing Wear",
+      "category": "gear",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_3",
+        "damage_6"
+      ],
+      "description": "Smooth wear of tooth surfaces; associated with distributed gear wear rather than discrete tooth faults.",
+      "causes": [
+        "Normal wear under load",
+        "Contaminated lubricant",
+        "Extended operation"
+      ],
+      "progression": "Gradual surface smoothing \u2192 slow RMS and spectral energy drift",
+      "vibration_indicators": {
+        "time_domain": [
+          "Slow RMS drift upward",
+          "Crest factor relatively stable"
+        ],
+        "frequency_domain": [
+          "Broadband energy increase around GMF",
+          "Distributed sideband energy without sharp tooth fault peaks"
+        ]
+      },
+      "recommended_analyses": [
+        "trend_analysis",
+        "baseline_comparison",
+        "band_energy"
+      ],
+      "primary_sensors": {
+        "intermediate_stage": [
+          "AN6"
+        ],
+        "planetary_stage": [
+          "AN3",
+          "AN4"
+        ]
+      },
+      "recommended_actions": [
+        "Oil analysis",
+        "Trend monitoring against healthy baseline"
+      ]
+    },
+    "surface_fatigue": {
+      "id": "surface_fatigue",
+      "name": "Surface Fatigue",
+      "category": "gear",
+      "verified_in_dataset": false,
+      "description": "Pitting or spalling from Hertzian contact fatigue; not confirmed in NREL damaged gearbox teardown but common wind gearbox failure mode.",
+      "causes": [
+        "Contact stress cycles",
+        "Material defects",
+        "Overloading"
+      ],
+      "progression": "Micro-pitting \u2192 macro-pitting \u2192 discrete tooth fault frequency emergence",
+      "vibration_indicators": {
+        "frequency_domain": [
+          "Emerging gear tooth fault frequency",
+          "Sidebands around GMF at tooth pass frequency",
+          "Amplitude/phase modulation on TSA signal"
+        ]
+      },
+      "recommended_analyses": [
+        "fft",
+        "peak_detection",
+        "gear_mesh_frequency",
+        "sideband_analysis",
+        "envelope_analysis"
+      ],
+      "confidence": "engineering_inference"
+    },
+    "gear_wear": {
+      "id": "gear_wear",
+      "name": "Gear Wear",
+      "category": "gear",
+      "verified_in_dataset": false,
+      "description": "Generalized gear tooth wear; umbrella term for polishing, scuffing precursors, and contact fatigue.",
+      "vibration_indicators": {
+        "time_domain": [
+          "RMS trend increase"
+        ],
+        "frequency_domain": [
+          "GMF energy increase",
+          "Sideband growth"
+        ]
+      },
+      "recommended_analyses": [
+        "trend_analysis",
+        "baseline_comparison",
+        "fft",
+        "band_energy"
+      ],
+      "confidence": "engineering_inference"
+    },
+    "bearing_damage": {
+      "id": "bearing_damage",
+      "name": "Bearing Damage",
+      "category": "bearing",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_2",
+        "damage_4",
+        "damage_5",
+        "damage_7"
+      ],
+      "description": "General bearing degradation including raceway and roller damage; early faults often require envelope demodulation.",
+      "causes": [
+        "Oil starvation",
+        "Assembly damage",
+        "Overloading",
+        "Contamination"
+      ],
+      "progression": "Incipient BPFO/BPFI impulses \u2192 envelope peaks \u2192 elevated broadband energy",
+      "vibration_indicators": {
+        "time_domain": [
+          "RMS and kurtosis often insensitive to early bearing faults per NREL round robin"
+        ],
+        "frequency_domain": [
+          "BPFO, BPFI, BSF, FTF peaks in envelope spectrum",
+          "Harmonics of bearing defect frequencies (2x BPFO common)"
+        ]
+      },
+      "recommended_analyses": [
+        "envelope_analysis",
+        "bearing_frequencies",
+        "fft",
+        "peak_detection"
+      ],
+      "primary_sensors": [
+        "AN6",
+        "AN8",
+        "AN9",
+        "AN10"
+      ],
+      "frequency_reference": "bearing_defect_frequencies in frequency_reference.json",
+      "recommended_actions": [
+        "Envelope analysis at bearing-specific bands",
+        "Cross-check multiple sensors on same shaft"
+      ]
+    },
+    "overheating": {
+      "id": "overheating",
+      "name": "Bearing Overheating",
+      "category": "bearing",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_2"
+      ],
+      "description": "Thermal damage to bearing from oil loss; physical finding, not directly measured by accelerometers.",
+      "vibration_indicators": {
+        "note": "Overheating is a teardown finding; vibration proxy is secondary bearing damage signatures",
+        "frequency_domain": [
+          "BPFI/BPFO elevation on AN9 after severe damage"
+        ]
+      },
+      "recommended_analyses": [
+        "envelope_analysis",
+        "bearing_frequencies",
+        "trend_analysis"
+      ],
+      "primary_sensors": [
+        "AN9"
+      ],
+      "recommended_actions": [
+        "Verify lubrication",
+        "Inspect HS downwind bearing pair"
+      ]
+    },
+    "dents": {
+      "id": "dents",
+      "name": "Bearing Dents / Indentations",
+      "category": "bearing",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_4",
+        "damage_5"
+      ],
+      "description": "Mechanical indentations from assembly or debris; produces impulsive bearing defect signatures.",
+      "vibration_indicators": {
+        "frequency_domain": [
+          "BPFI or BPFO peaks",
+          "Impulsive content in envelope spectrum"
+        ]
+      },
+      "recommended_analyses": [
+        "envelope_analysis",
+        "bearing_frequencies",
+        "kurtosis"
+      ],
+      "primary_sensors": [
+        "AN6",
+        "AN9"
+      ]
+    },
+    "assembly_damage": {
+      "id": "assembly_damage",
+      "name": "Assembly Damage",
+      "category": "bearing",
+      "verified_in_dataset": true,
+      "damage_locations": [
+        "damage_4",
+        "damage_5"
+      ],
+      "description": "Installation-related bearing damage; root cause category per NREL failure analysis.",
+      "vibration_indicators": {
+        "frequency_domain": [
+          "Broadband increase",
+          "Bearing defect frequencies",
+          "Possible scuffing on adjacent components"
+        ]
+      },
+      "recommended_analyses": [
+        "envelope_analysis",
+        "bearing_frequencies",
+        "fft"
+      ],
+      "primary_sensors": [
+        "AN6"
+      ]
+    },
+    "misalignment": {
+      "id": "misalignment",
+      "name": "Misalignment",
+      "category": "shaft",
+      "verified_in_dataset": false,
+      "description": "Shaft or gear misalignment; NREL round robin noted 2x HSS GMF as potential misalignment indicator on HSS.",
+      "vibration_indicators": {
+        "frequency_domain": [
+          "2x shaft running speed (2x order)",
+          "2x GMF prominence",
+          "Axial vibration elevation (no axial sensors in benchmark dataset)"
+        ]
+      },
+      "recommended_analyses": [
+        "fft",
+        "harmonic_analysis",
+        "shaft_frequency",
+        "gear_mesh_frequency"
+      ],
+      "primary_sensors": [
+        "AN5",
+        "AN6",
+        "AN7"
+      ],
+      "confidence": "engineering_inference"
+    },
+    "imbalance": {
+      "id": "imbalance",
+      "name": "Imbalance",
+      "category": "shaft",
+      "verified_in_dataset": false,
+      "vibration_indicators": {
+        "frequency_domain": [
+          "1x shaft running speed dominant",
+          "Radial elevation at shaft sensors"
+        ]
+      },
+      "recommended_analyses": [
+        "fft",
+        "shaft_frequency",
+        "rms"
+      ],
+      "primary_sensors": [
+        "AN5",
+        "AN6",
+        "AN7"
+      ],
+      "confidence": "engineering_inference"
+    },
+    "looseness": {
+      "id": "looseness",
+      "name": "Looseness",
+      "category": "structural",
+      "verified_in_dataset": false,
+      "vibration_indicators": {
+        "frequency_domain": [
+          "Multiple harmonics of running speed",
+          "Non-linear modulation",
+          "Elevated broadband"
+        ]
+      },
+      "recommended_analyses": [
+        "fft",
+        "harmonic_analysis",
+        "kurtosis"
+      ],
+      "confidence": "engineering_inference"
+    },
+    "bearing_damage_due_to_non_torque_loads": {
+      "name": "Bearing Damage due to Non-Torque Loads",
+      "description": "Bearing damage caused by non-torque loads such as shaft bending and thrust",
+      "symptoms": [
+        "increased vibration",
+        "bearing temperature rise"
+      ],
+      "recommended_actions": [
+        "check for non-torque loads",
+        "perform bearing inspection"
+      ]
+    },
+    "false_brinnelling": {
+      "name": "False Brinelling",
+      "description": "Localized depressions on raceways caused by static vibration when the bearing is not rotating, leading to wear marks at the rolling\u2011element spacing.",
+      "symptoms": [
+        "low\u2011frequency vibration spikes",
+        "periodic impact sounds when machine is idle",
+        "visible depressions on raceway after inspection"
+      ],
+      "recommended_actions": [
+        "periodically rotate idle shafts",
+        "reduce external vibration sources",
+        "install vibration isolation",
+        "inspect and replace affected bearings"
+      ]
+    },
+    "electrical_erosion": {
+      "name": "Electrical Erosion (Current Leakage)",
+      "description": "Damage to raceways and rolling elements caused by stray electrical currents passing through the bearing, producing micro\u2011spalls, craters or fluting.",
+      "symptoms": [
+        "BPFO/BPFI components in envelope spectrum",
+        "non\u2011synchronous spikes to gear mesh frequency",
+        "increased noise and vibration without load change"
+      ],
+      "recommended_actions": [
+        "verify proper grounding of equipment",
+        "install insulated sleeves or INSOCOAT bearings",
+        "use hybrid or ceramic rolling elements",
+        "eliminate high\u2011frequency inverter leakage paths"
+      ]
+    },
+    "spalling": {
+      "name": "Spalling",
+      "description": "Separation of particles from a surface as a result of subsurface or surface\u2011initiated fatigue, often due to subsurface cracks propagating to the surface.",
+      "symptoms": [
+        "Chunks of material missing from raceway",
+        "Sharp increase in vibration amplitude"
+      ],
+      "recommended_actions": [
+        "Monitor vibration for early detection",
+        "Replace bearing before catastrophic failure"
+      ]
+    },
+    "bearing_clearance_exceeded": {
+      "name": "Bearing Clearance Exceeded",
+      "description": "The clearance between bearing races is reduced below design limits, causing excessive contact forces and elevated vibration.",
+      "symptoms": [
+        "increased radial vibration of bearing housings",
+        "possible temperature rise",
+        "early wear of bearing surfaces"
+      ],
+      "recommended_actions": [
+        "inspect bearing clearance",
+        "adjust preload or replace bearing",
+        "verify bearing support stiffness"
+      ]
+    },
+    "fm_1": {
+      "name": "HSS pinion gear tooth failure",
+      "description": "Gear tooth failure on the high\u2011speed\u2011shaft (HSS) pinion identified as a high\u2011severity defect.",
+      "symptoms": [
+        "High severity vibration amplitude at the HSS pinion gear mesh frequency",
+        "Prominent sidebands around the gear mesh frequency"
+      ],
+      "recommended_actions": [
+        "Inspect the HSS pinion gear for pitting or cracking",
+        "Replace or re\u2011machine the damaged gear as required"
+      ]
+    },
+    "fm_2": {
+      "name": "HSS downwind bearing outer\u2011race failure and misalignment",
+      "description": "Outer\u2011race defect and possible misalignment in the downwind bearing of the high\u2011speed shaft.",
+      "symptoms": [
+        "High severity bearing\u2011related frequency peaks (BPFO, BPFI) and asymmetric sidebands",
+        "Amplitude of the second harmonic of BPFO (\u2248172\u202fHz) markedly higher than the fundamental"
+      ],
+      "recommended_actions": [
+        "Perform bearing vibration analysis to confirm outer\u2011race damage",
+        "Replace the downwind bearing and verify proper alignment"
+      ]
+    },
+    "fm_3": {
+      "name": "ISS gear early\u2011stage failure",
+      "description": "Early\u2011stage fault on the intermediate\u2011speed (ISS) gear, observed as a low\u2011severity defect.",
+      "symptoms": [
+        "Low\u2011level increase in gear mesh frequency amplitude for the ISS gear",
+        "Presence of sidebands with low severity rating"
+      ],
+      "recommended_actions": [
+        "Monitor the ISS gear for progression of the defect",
+        "Consider targeted inspection or re\u2011conditioning if severity increases"
+      ]
+    },
+    "fm_4": {
+      "name": "ISS upwind bearing inner\u2011race failure and misalignment",
+      "description": "Inner\u2011race defect and possible misalignment in the upwind bearing of the intermediate\u2011speed shaft.",
+      "symptoms": [
+        "Medium severity bearing\u2011related frequency peaks (BPFO/BPFI) with uneven sideband amplitudes",
+        "Detected sideband asymmetry indicating misalignment"
+      ],
+      "recommended_actions": [
+        "Inspect the upwind bearing for inner\u2011race damage",
+        "Replace the bearing and correct any shaft misalignment"
+      ]
+    },
+    "fm_5": {
+      "name": "ISS downwind bearing outer\u2011race failure",
+      "description": "Outer\u2011race defect in the downwind bearing of the intermediate\u2011speed shaft, identified as a high\u2011severity fault.",
+      "symptoms": [
+        "High severity BPFO/BPFI peaks with strong sideband activity",
+        "Significant amplitude increase in bearing defect frequencies"
+      ],
+      "recommended_actions": [
+        "Replace the downwind bearing on the ISS shaft",
+        "Verify proper bearing preload and alignment after replacement"
+      ]
+    },
+    "FM_CREEP": {
+      "name": "Creep",
+      "description": "Outer ring creep caused by unbalanced loads on the shaft, leading to distortion of bearing rings and increased noise and heat.",
+      "symptoms": [
+        "Increased noise levels",
+        "Elevated temperature",
+        "Poor positioning of the bearing"
+      ],
+      "recommended_actions": [
+        "Eliminate the source of the unbalance",
+        "Rebalance the machine"
+      ]
+    },
+    "FM_FALSE_BRINNELLING": {
+      "name": "False Brinelling",
+      "description": "Shallow depressions at rolling element spacing caused by micromovements, vibrations, or standstill conditions, often accompanied by rust at the bottom of the depressions.",
+      "symptoms": [
+        "Depressions at rolling element spacing",
+        "Possible rust at the bottom of depressions",
+        "Surface appears reddish\u2011brown (grease lubricated) or shiny (oil lubricated)"
+      ],
+      "recommended_actions": [
+        "Reduce vibration and avoid prolonged standstill",
+        "Ensure proper mounting and perpendicularity of shaft/housing shoulders",
+        "Improve sealing to limit moisture ingress"
+      ]
+    },
+    "FM_FRETTING_CORROSION": {
+      "name": "Fretting Corrosion",
+      "description": "Corrosion caused by relative micro\u2011movement between a bearing ring and its seat, leading to oxide formation and surface damage.",
+      "symptoms": [
+        "Rust on the outer ring or inner bore",
+        "Heavily marked raceway path patterns at corresponding positions",
+        "Red (hematite) or black (magnetite) oxide patches"
+      ],
+      "recommended_actions": [
+        "Adjust tolerances (fit) to eliminate relative movement",
+        "Apply anti\u2011fretting paste or coating",
+        "Improve sealing and prevent moisture ingress"
+      ]
+    },
+    "FM_ELECTRICAL_EROSION": {
+      "name": "Electrical Erosion",
+      "description": "Damage from excessive electrical currents passing through the bearing, producing localized heating, melting, and cratering similar to electric arc welding.",
+      "symptoms": [
+        "Craters up to 0.5\u202fmm in size on raceways or rolling elements",
+        "Discoloration, melted or reheated material",
+        "Zig\u2011zag burn patterns"
+      ],
+      "recommended_actions": [
+        "Ensure proper grounding and eliminate stray currents",
+        "Use insulated bearings or protective coatings where necessary",
+        "Monitor for abnormal current leakage"
+      ]
+    },
+    "FM_ADHESIVE_WEAR": {
+      "name": "Adhesive Wear (Smearing)",
+      "description": "Material transfer between mating surfaces due to high sliding speed, frictional heat, and low lubrication, resulting in smearing and possible galling.",
+      "symptoms": [
+        "Smearing marks on raceways or rolling elements",
+        "Increased frictional heat and temperature",
+        "Accelerated wear cycle"
+      ],
+      "recommended_actions": [
+        "Increase load or reduce internal clearance",
+        "Use proper lubrication with adequate viscosity",
+        "Consider hybrid or ceramic rolling elements to reduce adhesion"
+      ]
+    },
+    "FM_ABRASIVE_WEAR": {
+      "name": "Abrasive Wear",
+      "description": "Progressive removal of material caused by inadequate lubrication or ingress of solid contaminants.",
+      "symptoms": [
+        "Dull, matte surfaces on rings and rolling elements",
+        "Presence of wear particles in lubricant",
+        "Increased vibration and noise"
+      ],
+      "recommended_actions": [
+        "Improve lubrication quality and filtration",
+        "Prevent contaminant ingress via seals",
+        "Replace worn components before severe damage occurs"
+      ]
+    },
+    "FM_CORROSION": {
+      "name": "Corrosion (Moisture / Chemical)",
+      "description": "Oxidation and rust formation due to moisture, water, or aggressive chemicals entering the bearing, often during standstill or wash\u2011down operations.",
+      "symptoms": [
+        "Grey\u2011black patches at rolling element spacings",
+        "Etching of raceways",
+        "Reduced lubricant film thickness"
+      ],
+      "recommended_actions": [
+        "Seal bearings effectively to keep lubricant free of water and chemicals",
+        "Use rust\u2011inhibiting lubricants",
+        "Avoid prolonged standstill in humid environments"
+      ]
+    },
+    "FM_PLASTIC_DEFORMATION": {
+      "name": "Plastic Deformation (Overload)",
+      "description": "Permanent deformation of raceways, rolling elements, or cage caused by static overload, shock loads, or improper handling.",
+      "symptoms": [
+        "Dents or indentations at rolling element spacing",
+        "Deformed cage or distorted raceways",
+        "High noise and vibration levels"
+      ],
+      "recommended_actions": [
+        "Avoid overloads and shock impacts during handling and assembly",
+        "Use proper mounting tools and procedures",
+        "Inspect for dents before commissioning"
+      ]
+    },
+    "current_leakage_erosion": {
+      "name": "Current Leakage Erosion",
+      "description": "Damage to rolling contact surfaces caused by the passage of electric current through the bearing, resulting in micro\u2011craters and fluting on raceways and rollers.",
+      "symptoms": [
+        "Micro\u2011craters visible on inner and outer raceways",
+        "Fluting patterns on raceways",
+        "Material loss and surface roughness"
+      ],
+      "recommended_actions": [
+        "Check and improve electrical grounding of the machine",
+        "Use insulated bearings where appropriate",
+        "Ensure proper earthing of the bearing housing"
+      ]
+    },
+    "excessive_current_erosion": {
+      "name": "Excessive Current Erosion",
+      "description": "Macro\u2011craters and severe surface damage caused by high levels of damaging electric current passing through bearing contacts.",
+      "symptoms": [
+        "Large craters on raceways and rollers",
+        "Discoloured or burnt lubricant",
+        "Localized melting of bearing material"
+      ],
+      "recommended_actions": [
+        "Eliminate sources of high current leakage",
+        "Install proper shielding and grounding",
+        "Replace damaged bearings and verify electrical insulation"
+      ]
+    },
+    "plastic_deformation": {
+      "name": "Plastic Deformation (Overload Deformation)",
+      "description": "Permanent deformation of a component that does not involve material removal, occurring when load exceeds the material's yield strength.",
+      "symptoms": [
+        "Distorted bearing geometry",
+        "Loss of clearances",
+        "Elevated temperature"
+      ],
+      "recommended_actions": [
+        "Reduce overload conditions",
+        "Replace deformed bearing components"
+      ]
+    },
+    "indentations_from_particles": {
+      "name": "Indentations from Particles",
+      "description": "Localized over\u2011rolling of hard particles that creates dents in the bearing raceway, often accompanied by raised rims and spalling.",
+      "symptoms": [
+        "Dents with raised edges on raceway surface",
+        "Back\u2011end spalling originating from indentation",
+        "Surface cracks initiating at dent edges"
+      ],
+      "recommended_actions": [
+        "Maintain clean operating environment",
+        "Use adequate sealing to prevent particle ingress",
+        "Handle bearings carefully to avoid drops"
+      ]
+    },
+    "abrasive_wear": {
+      "name": "Abrasive Wear",
+      "description": "Progressive removal of material from bearing surfaces due to hard particles or inadequate lubrication, resulting in dull, grey raceways.",
+      "symptoms": [
+        "Dull, grey colour of raceway surfaces",
+        "Irregular wear patterns and flats",
+        "Micro\u2011craters or fluting from particle abrasion"
+      ],
+      "recommended_actions": [
+        "Improve sealing and filtration to reduce contamination",
+        "Use appropriate lubricant viscosity and additives",
+        "Regularly monitor and replace lubricant"
+      ]
+    },
+    "peeling": {
+      "name": "Peeling",
+      "description": "A type of surface\u2011initiated fatigue that occurs as a result of inadequate lubrication. The damage appears as if a thin slice of metal has been peeled away.",
+      "symptoms": [
+        "Thin, peeled\u2011away metal sections on bearing surfaces",
+        "Localized surface roughness"
+      ],
+      "recommended_actions": [
+        "Improve lubrication regime",
+        "Inspect for early signs and replace affected bearing"
+      ]
+    },
+    "pitting": {
+      "name": "Pitting",
+      "description": "Local damage seen as small holes, craters or cavities caused by surface\u2011initiated fatigue, corrosion, electrical erosion, or debris indentations.",
+      "symptoms": [
+        "Small holes or craters on raceway surfaces",
+        "Increased vibration and noise"
+      ],
+      "recommended_actions": [
+        "Remove contaminant sources",
+        "Apply appropriate corrosion inhibitors",
+        "Replace bearing if pitting is extensive"
+      ]
+    },
+    "scoring": {
+      "name": "Scoring",
+      "description": "Grooving of a bearing ring or rolling element due to embedding of hard debris into softer components (e.g., cages) that then runs against a roller or raceway.",
+      "symptoms": [
+        "Linear grooves on raceway surfaces",
+        "Increased vibration and noise"
+      ],
+      "recommended_actions": [
+        "Implement effective debris filtration",
+        "Replace contaminated bearing"
+      ]
+    },
+    "wear": {
+      "name": "Wear",
+      "description": "Progressive removal of material from a solid surface during service, generally involving progressive loss of material due to relative motion between that surface and a contacting substance.",
+      "symptoms": [
+        "Gradual loss of material thickness",
+        "Surface smoothing and reduced clearances"
+      ],
+      "recommended_actions": [
+        "Maintain proper lubrication",
+        "Inspect wear rates and replace bearing when limits are approached"
+      ]
+    },
+    "white_etching_cracks": {
+      "name": "White Etching Cracks (WEC)",
+      "description": "Cracks within the microstructure of bearing steel that appear white after polishing and etching, indicating a fine, nano\u2011crystalline ferrite structure with very fine carbide distribution.",
+      "symptoms": [
+        "White\u2011etched appearance on microscopic inspection",
+        "Potential for rapid crack propagation under load"
+      ],
+      "recommended_actions": [
+        "Conduct metallurgical analysis on failed bearings",
+        "Adjust heat\u2011treatment processes to avoid WEC formation"
+      ]
+    }
+  }
+}

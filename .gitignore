@@ -5,7 +5,7 @@ data/
 
 # Agent investigation cases
 
-# Local knowledge restore backups (golden kit keeps canonical copy)
+# Local knowledge backup workspace
 knowledge_backups/
 
 # Python

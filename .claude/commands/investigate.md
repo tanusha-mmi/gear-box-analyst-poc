@@ -16,12 +16,12 @@ Run a complete investigation on the specified recording.
 
 2. **Run investigation:**
    ```bash
-   py -m src.gearbox_analyst investigate data/Damaged/$ARGUMENTS.mat --output reports/
+   python -m src.gearbox_analyst investigate data/Damaged/$ARGUMENTS.mat --output reports/
    ```
 
 3. **Load results** — find the latest case_store entry:
    ```bash
-   py -m src.gearbox_analyst case-store --latest
+   python -m src.gearbox_analyst case-store --latest
    ```
    Or use Glob to find the most recent JSON: `case_store/*.json`
 

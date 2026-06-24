@@ -80,6 +80,9 @@ class Evidence:
     status: EvidenceStatus = EvidenceStatus.NOT_AVAILABLE
     tool_id: str = ""
     notes: str = ""
+    source_id: str = ""  # Which document validates this metric
+    line_start: int | None = None  # Document line number where metric is defined
+    line_end: int | None = None  # Document line end (if range)
 
 
 @dataclass

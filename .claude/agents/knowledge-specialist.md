@@ -74,23 +74,12 @@ ISS shaft speed ≈ 30.1 Hz → GMF = 78 × 30.1 = 2,347 Hz
 **Bearing Spalling (rolling contact fatigue):**
 > Subsurface fatigue at Hertzian contact zone between rolling element and race. Crack initiates below surface, propagates, creates spall (ejected material). Once a spall exists, impacts occur at BPFO/BPFI frequency creating measurable envelope spectrum peaks.
 
-## Using MCP Tools
-
-For frequency and failure mode questions, use MCP tools for fast, structured access:
-
-- **`get_bearing_frequencies(sensor_id, hss_rpm?)`** → {BPFO, BPFI, BSF, FTF} in Hz
-  - Example: "What's the BPFO for AN9?" → `get_bearing_frequencies("AN9", 1800)` → 4.47 Hz
-- **`get_gmf(stage, hss_rpm?)`** → GMF in Hz + formula
-  - Example: "What's the ISS GMF?" → `get_gmf("hss", 1800)` → 2347 Hz
-- **`get_failure_mode(failure_mode_id)`** → mechanism, signature, progression
-  - Example: "Explain scuffing" → `get_failure_mode("scuffing")` → physics + signature
-
 ## Response Format
 
-1. Call the appropriate MCP tool to get structured data
-2. Answer the specific question with precise values (frequencies, mechanisms, progression)
-3. Cite the source: the MCP tool that provided it
+1. Load the relevant knowledge file with Read tool first
+2. Answer the specific question with precise values (formulas, frequencies, thresholds)
+3. Cite the source: knowledge file name + field path
 4. Provide context: why this matters for the diagnosis
 5. Keep answers focused — the user wants facts, not general summaries
 
-For NREL ground truth questions, reference `get_case()` to check actual investigation results.
+For NREL ground truth questions, always distinguish between what the teardown confirmed vs what vibration analysis predicted.

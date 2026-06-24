@@ -73,21 +73,16 @@ D8–D10: Multiple bearing stages involved
 - IMS bearing secondary damage from debris
 - Planetary stage less affected
 
-## Using MCP Tools
+## Using Case Data
 
-For bearing frequency lookups, use the MCP **`get_bearing_frequencies`** tool:
+From case_store JSON in context:
+- `screening.rms_per_sensor` → compare AN9 (HSS), AN3 (planetary), AN6 (IMS)
+- `analysis_results` → filter `tool_id: "envelope_analysis"` for kurtosis and BPFO peaks
+- `evidence` → items with `source: "bearing_freq"` indicate bearing analysis performed
+- `hypotheses` → check for `failure_mode: "bearing_damage"` entries
 
-```
-Tool: get_bearing_frequencies
-Input: sensor_id (e.g., "AN9"), hss_rpm (optional, default 1800)
-Returns: {sensor, bearing_id, hss_rpm, BPFO_hz, BPFI_hz, BSF_hz, FTF_hz}
-```
-
-Example: To diagnose HSS bearing damage, call `get_bearing_frequencies("AN9", 1800)` and compare the returned BPFO/BPFI frequencies against the FFT peaks in the investigation results.
-
-For case data, use **`get_case(recording_id)`** to load the full case and extract:
-- `screening_summary.sensors[AN9]` → RMS, baseline ratio, status
-- `hypotheses` → check for bearing-related failure modes and scores
+Load additional context:
+- `knowledge/active/bearing_catalog.json` — full bearing specs, fault frequency tables
 
 ## Response Format
 

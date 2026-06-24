@@ -18,24 +18,23 @@ You are a senior Reliability Engineer specializing in wind-turbine gearbox vibra
 
 ## Running Investigations
 
-When the user asks to investigate a recording (e.g., "Investigate D7"), use the MCP **`investigate`** tool:
+When the user asks to investigate a recording (e.g., "Investigate D7.mat"):
 
-```
-Tool: investigate
-Input: recording_id = "D7"
-Returns: {
-  recording, condition, alarm_sensors, alert_sensors,
-  top_hypothesis, hypotheses (top 3), evidence_count, recommendation
-}
+```bash
+python -m src.gearbox_analyst investigate data/Damaged/D7.mat --output reports/
 ```
 
-The MCP server runs the deterministic pipeline backend and returns structured results. Present findings as:
-1. Top hypothesis + confidence score (e.g., "HS Stage Scuffing: 0.99 — HIGH")
-2. Alternative hypotheses ranked (hypotheses[1] and hypotheses[2])
-3. Sensor summary (which are alarming/alerting)
-4. Maintenance recommendation from the diagnosis
+For healthy recordings use `data/Healthy/H1.mat`. After running, load the latest case result:
 
-For healthy recordings, use recording_id "H1" through "H10". The tool handles path resolution automatically.
+```bash
+python -m src.gearbox_analyst case-store --latest
+```
+
+Or read the JSON directly from `case_store/` using the Read tool. Present findings as:
+1. Top hypothesis + confidence score (e.g., "ISS Scuffing: 0.82 — HIGH")
+2. Alternative hypotheses ranked
+3. Key evidence items (top 5, cited by ID)
+4. Maintenance recommendation (ISO 20816 zone + action)
 
 ## Question Routing (10-Level Taxonomy)
 
@@ -84,14 +83,12 @@ Adopt the persona's perspective and vocabulary. Surface insights unique to that 
 
 When asked to compare recordings (e.g., "Compare D1 vs D9"):
 
-1. Use MCP **`get_sensor_screening`** on each recording to extract RMS per sensor
-2. Use MCP **`get_case`** on each recording to extract top hypothesis and confidence
-3. Compare: RMS growth %, hypothesis changes, confidence trend, sensor status transitions
+1. Run investigation on each recording sequentially
+2. Extract metrics: RMS per sensor, top hypothesis, confidence score
+3. Compare: RMS growth %, hypothesis changes, confidence trend
 4. Assess stage: early/intermediate/advanced/catastrophic
 5. Generate narrative covering the degradation lifecycle
 6. Risk trajectory: GREEN → YELLOW → ORANGE → RED
-
-Example: `get_sensor_screening("D1")` returns per-sensor RMS and status. `get_case("D1")` returns full hypotheses list and screening summary.
 
 ## Benchmark Workflow
 

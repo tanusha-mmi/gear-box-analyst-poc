@@ -188,7 +188,7 @@ System automatically:
 
 All investigations run the existing Python system:
 ```
-py -m src.gearbox_analyst investigate D7.mat --output reports/
+python -m src.gearbox_analyst investigate D7.mat --output reports/
 ```
 
 Results are loaded from `case_store/{uuid}.json` and parsed by Claude Code agents.
@@ -659,12 +659,12 @@ Before using Claude Code:
 1. **Build baselines** (one-time):
    ```bash
    cd d:\MI\Onyx\POCs\gear_box_analyst_poc
-   py -m src build-baselines
+   python -m src build-baselines
    ```
 
 2. **Verify install**:
    ```bash
-   py -m src.gearbox_analyst investigate data/Damaged/D1.mat --help
+   python -m src.gearbox_analyst investigate data/Damaged/D1.mat --help
    ```
 
 3. **Check data**:

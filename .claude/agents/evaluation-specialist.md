@@ -26,34 +26,23 @@ You are an Evaluation Specialist for the gearbox diagnostic system. You run benc
 
 ## Running Evaluations
 
-Use the MCP **`investigate`** tool to run investigations, and **`get_case`** to load results for scoring.
-
 ### Single Case
-```
-Tool: investigate
-Input: recording_id = "D7"
-Returns: structured result with top_hypothesis, hypotheses, evidence_count
+```bash
+python -m src.gearbox_analyst investigate data/Damaged/D7.mat --output reports/
 ```
 
 ### D-Series Batch
-Loop D1 through D10:
-```
-For each i in 1..10:
-  1. investigate("D" + i) → collect top_hypothesis.score
-  2. Compare against ground truth: D1–D7 should be scuffing (≥0.50), D8–D10 fracture (≥0.80)
-  3. Accumulate accuracy, false positives, confidence metrics
+Run D1 through D10 sequentially, collect results from case_store/:
+```bash
+for /L %i in (1,1,10) do python -m src.gearbox_analyst investigate data/Damaged/D%i.mat --output reports/
 ```
 
 ### H-Series Batch
-Loop H1 through H10:
-```
-For each i in 1..10:
-  1. investigate("H" + i) → should return no significant failures
-  2. All hypotheses should score < 0.50
-  3. Accumulate true negatives
+```bash
+for /L %i in (1,1,10) do python -m src.gearbox_analyst investigate data/Healthy/H%i.mat --output reports/
 ```
 
-The MCP tools handle parallel calls safely. Load full case details via `get_case(recording_id)` only if you need detailed evidence or hypothesis lists.
+After running, load results from `reports/` directory or `case_store/` to score.
 
 ## Scoring Methodology
 

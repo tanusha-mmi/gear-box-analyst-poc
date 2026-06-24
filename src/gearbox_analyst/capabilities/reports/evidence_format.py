@@ -8,7 +8,7 @@ from src.gearbox_analyst.domain.models import Hypothesis
 from src.gearbox_analyst.infrastructure.loaders.knowledge import KnowledgeStore
 
 
-def describe_evidence_measurement(item: EvidenceItem) -> str:
+def describe_evidence_measurement(item: EvidenceItem, knowledge: KnowledgeStore | None = None) -> str:
     """Human-readable measurement line for a numbered evidence item."""
     ev = item.evidence
     val = f"{ev.value:.4f}" if ev.value is not None else "n/a"
@@ -21,6 +21,15 @@ def describe_evidence_measurement(item: EvidenceItem) -> str:
         parts.append(f"tool `{ev.tool_id}`")
     if ev.notes:
         parts.append(ev.notes)
+    if ev.source_id and knowledge:
+        from src.gearbox_analyst.capabilities.knowledge_compile.line_numbered_text import (
+            format_line_ref,
+        )
+        line_part = format_line_ref(ev.line_start, ev.line_end)
+        if line_part:
+            parts.append(f"source `{ev.source_id}` {line_part}")
+    elif ev.source_id:
+        parts.append(f"source `{ev.source_id}`")
     return "; ".join(parts)
 
 
@@ -86,7 +95,7 @@ def evaluation_proof_lines(
     if cited:
         lines.append("- **Supporting measurements:**")
         for eid in cited:
-            detail = describe_evidence_measurement(evidence_by_id[eid])
+            detail = describe_evidence_measurement(evidence_by_id[eid], knowledge)
             lines.append(f"  - {eid}: {detail}")
 
     if hyp.source_citations and not hyp.reasoning_block:

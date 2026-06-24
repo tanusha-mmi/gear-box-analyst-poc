@@ -62,7 +62,7 @@ def build_disambiguation_notes(
             )
 
             summaries = [
-                f"{item.evidence_id} ({describe_evidence_measurement(item)})"
+                f"{item.evidence_id} ({describe_evidence_measurement(item, knowledge)})"
                 for item in bearing_evidence[:4]
             ]
             notes.append(
@@ -76,7 +76,7 @@ def build_disambiguation_notes(
             )
 
             summaries = [
-                f"{item.evidence_id} ({describe_evidence_measurement(item)})"
+                f"{item.evidence_id} ({describe_evidence_measurement(item, knowledge)})"
                 for item in ser_evidence[:2]
             ]
             notes.append(

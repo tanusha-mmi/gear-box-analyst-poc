@@ -212,6 +212,33 @@ class KnowledgeStore:
         chain = chains.get(rule_id)
         return chain if isinstance(chain, dict) else None
 
+    def get_source_for_metric(self, metric: str, tool_id: str = "") -> dict[str, Any] | None:
+        """Get source citation info for a measurement metric (from reasoning.json chains)."""
+        # Map metrics to their primary reasoning rule and specific line references
+        metric_to_rule = {
+            "ser_at_hss_gmf": ("high_speed_scuffing_rule", None),
+            "hss_gmf_660_hz": ("high_speed_scuffing_rule", None),
+            "ims_gmf_172_5_hz": ("ims_weak_signature_rule", None),
+            "planetary_gmf_36_45_hz": ("planetary_ring_sun", None),
+            "HS-SH-B_BPFI": ("bearing_defect_envelope_rule", None),
+            "HS-SH-B_BPFO": ("bearing_defect_envelope_rule", None),
+            "IMS-SH-A_BPFI": ("bearing_defect_envelope_rule", None),
+            "rms": ("high_speed_scuffing_rule", None),  # Generic baseline for RMS
+        }
+        if metric not in metric_to_rule:
+            return None
+
+        rule_id, override_lines = metric_to_rule[metric]
+        chain = self.get_reasoning_chain(rule_id)
+        if chain and "source_citations" in chain:
+            citations = chain.get("source_citations", [])
+            if citations:
+                result = dict(citations[0])  # Return first (primary) citation as copy
+                if override_lines:
+                    result["line_start"], result["line_end"] = override_lines
+                return result
+        return None
+
     def knowledge_graph_nodes(self, *, node_type: str | None = None) -> list[dict[str, Any]]:
         nodes = self.raw("knowledge_graph.json").get("nodes", [])
         if node_type is None:

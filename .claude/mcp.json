@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "gearbox-analyst": {
+      "command": "py",
+      "args": ["-m", "mcp_server.gearbox_mcp"],
+      "env": {
+        "PYTHONPATH": "."
+      },
+      "disabled": false,
+      "alwaysAllow": [
+        "investigate",
+        "get_case",
+        "list_cases",
+        "get_bearing_frequencies",
+        "get_gmf",
+        "get_failure_mode",
+        "get_sensor_screening"
+      ]
+    }
+  }
+}

@@ -3,13 +3,23 @@
   "enabled": true,
   "version": "1.0.0",
 
+  "mcp_servers": {
+    "enabled": true,
+    "config_file": ".claude/mcp.json",
+    "auto_start": true,
+    "gearbox_analyst": {
+      "status": "configured",
+      "tools": ["investigate", "get_case", "list_cases", "get_bearing_frequencies", "get_gmf", "get_failure_mode", "get_sensor_screening"]
+    }
+  },
+
   "agents": {
     "note": "All agents are now Claude Code native .md subagents in .claude/agents/. Python .py files are legacy reference only.",
     "reliability-engineer": {
       "file": ".claude/agents/reliability-engineer.md",
       "model": "claude-sonnet-4-6",
       "maxTurns": 20,
-      "tools": ["Bash", "Read", "Glob"]
+      "tools": ["investigate", "get_case", "list_cases", "Bash", "Read", "Glob"]
     },
     "question-router": {
       "file": ".claude/agents/question-router.md",
@@ -66,6 +76,30 @@
       "entry": ".claude/skills/question_taxonomy/SKILL.md",
       "levels": 10,
       "usage": "10-level routing framework, response templates, roleplay personas"
+    },
+    "investigate": {
+      "enabled": true,
+      "entry": ".claude/skills/investigate/SKILL.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 10,
+      "tools": ["investigate", "get_case", "get_sensor_screening", "get_bearing_frequencies", "get_gmf", "get_failure_mode", "Read", "Glob"],
+      "usage": "Full investigation on a gearbox recording with MCP backend"
+    },
+    "compare": {
+      "enabled": true,
+      "entry": ".claude/skills/compare/SKILL.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 15,
+      "tools": ["investigate", "get_case", "get_sensor_screening", "get_bearing_frequencies", "get_gmf", "get_failure_mode", "Read", "Glob"],
+      "usage": "Compare two recordings and analyze degradation progression"
+    },
+    "evaluate": {
+      "enabled": true,
+      "entry": ".claude/skills/evaluate/SKILL.md",
+      "model": "claude-sonnet-4-6",
+      "maxTurns": 20,
+      "tools": ["investigate", "get_case", "list_cases", "get_sensor_screening", "get_bearing_frequencies", "get_gmf", "get_failure_mode", "Read", "Glob"],
+      "usage": "Benchmark evaluation across D1–D10 and H1–H10 with MCP tools"
     }
   },
 
@@ -198,21 +232,11 @@
   },
 
   "commands": {
-    "note": "Slash commands defined in .claude/commands/*.md",
-    "investigate": {
-      "file": ".claude/commands/investigate.md",
-      "enabled": true,
-      "usage": "/investigate D7"
-    },
-    "compare": {
-      "file": ".claude/commands/compare.md",
-      "enabled": true,
-      "usage": "/compare D1 D9"
-    },
-    "evaluate": {
-      "file": ".claude/commands/evaluate.md",
-      "enabled": true,
-      "usage": "/evaluate [D / H / all]"
+    "note": "Commands have been migrated to skills in .claude/skills/. Use 'investigate', 'compare', 'evaluate' directly.",
+    "usage_examples": {
+      "investigate": "Use via skill: 'investigate D7'",
+      "compare": "Use via skill: 'compare D4 D6'",
+      "evaluate": "Use via skill: 'evaluate all'"
     }
   },
 

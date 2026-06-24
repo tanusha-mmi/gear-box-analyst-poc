@@ -112,6 +112,7 @@ def _append_metric_evidence(
     threshold: float | None = None,
     use_absolute_threshold: bool = False,
     notes: str = "",
+    knowledge: KnowledgeStore | None = None,
 ) -> int:
     if use_absolute_threshold and threshold is not None:
         status, alert_thr, alarm_thr = _classify_vs_threshold(value, threshold)
@@ -119,6 +120,18 @@ def _append_metric_evidence(
         status, alert_thr, alarm_thr = _classify_vs_baseline(value, baseline)
 
     evidence_id, counter = _next_id(counter)
+
+    # Look up source information for this metric
+    source_id = ""
+    line_start = None
+    line_end = None
+    if knowledge:
+        source_info = knowledge.get_source_for_metric(metric, tool_id)
+        if source_info:
+            source_id = source_info.get("source_id", "")
+            line_start = source_info.get("line_start")
+            line_end = source_info.get("line_end")
+
     items.append(
         EvidenceItem(
             evidence_id=evidence_id,
@@ -131,6 +144,9 @@ def _append_metric_evidence(
                 status=status,
                 tool_id=tool_id,
                 notes=notes,
+                source_id=source_id,
+                line_start=line_start,
+                line_end=line_end,
             ),
         )
     )
@@ -162,6 +178,7 @@ def _collect_from_sensor_metrics(
             float(td["rms"]),
             baselines.get_metric(sensor_id, "time_domain", "rms"),
             "time_domain",
+            knowledge=knowledge,
         )
 
     spectral = metrics.get("spectral_bands", {})
@@ -174,6 +191,7 @@ def _collect_from_sensor_metrics(
             float(value),
             baselines.get_metric(sensor_id, "spectral_bands", metric),
             _tool_for_spectral_metric(metric),
+            knowledge=knowledge,
         )
 
     shaft = metrics.get("shaft_orders", {})
@@ -186,6 +204,7 @@ def _collect_from_sensor_metrics(
             float(value),
             baselines.get_metric(sensor_id, "shaft_orders", metric),
             "shaft_frequency",
+            knowledge=knowledge,
         )
 
     bearing = metrics.get("bearing_envelope", {})
@@ -193,6 +212,17 @@ def _collect_from_sensor_metrics(
         baseline = baselines.get_metric(sensor_id, "bearing_envelope", metric)
         status = _bearing_peak_status(float(value), baseline)
         evidence_id, counter = _next_id(counter)
+
+        # Look up source information for bearing metrics
+        source_id = ""
+        line_start = None
+        line_end = None
+        source_info = knowledge.get_source_for_metric(metric, "bearing_frequencies")
+        if source_info:
+            source_id = source_info.get("source_id", "")
+            line_start = source_info.get("line_start")
+            line_end = source_info.get("line_end")
+
         items.append(
             EvidenceItem(
                 evidence_id=evidence_id,
@@ -209,6 +239,9 @@ def _collect_from_sensor_metrics(
                     status=status,
                     tool_id="bearing_frequencies",
                     notes="envelope peak at bearing defect frequency",
+                    source_id=source_id,
+                    line_start=line_start,
+                    line_end=line_end,
                 ),
             )
         )
@@ -271,6 +304,7 @@ def _collect_from_analysis_results(
                 result.tool_id,
                 threshold=threshold,
                 use_absolute_threshold=use_absolute,
+                knowledge=knowledge,
             )
             existing.add((result.sensor_id, metric))
 

@@ -1,0 +1,679 @@
+{
+  "case_id": "da3d7cdf-7f51-4298-9b03-fe95b7b918d4",
+  "created_at": "2026-06-24T10:54:08.282302+00:00",
+  "recording_paths": [
+    "D:\\MI\\Onyx\\POCs\\gear_box_analyst_poc\\data\\Damaged\\D7.mat"
+  ],
+  "planner_mode": "heuristic",
+  "status": "concluded",
+  "focus_sensors": [],
+  "open_questions": [
+    "Alarm on AN3, AN5, AN9, AN10 \u2014 which stage/component is most likely?"
+  ],
+  "notes": [
+    "Concluded: hypothesis score threshold met"
+  ],
+  "knowledge_version": "v6",
+  "trend_summary": null,
+  "screening_summary": {
+    "alarm_sensors": [
+      "AN3",
+      "AN5",
+      "AN9",
+      "AN10"
+    ],
+    "alert_sensors": [
+      "AN6",
+      "AN7",
+      "AN8"
+    ],
+    "sensors": {
+      "AN3": {
+        "rms": 2.8328424482078,
+        "baseline_rms": 1.1325268606703833,
+        "ratio": 2.501346808261076,
+        "status": "alarm"
+      },
+      "AN4": {
+        "rms": 2.7671658678729734,
+        "baseline_rms": 1.9150872538912902,
+        "ratio": 1.4449293953841182,
+        "status": "normal"
+      },
+      "AN5": {
+        "rms": 3.974545713765238,
+        "baseline_rms": 1.7227811679422278,
+        "ratio": 2.30705198531548,
+        "status": "alarm"
+      },
+      "AN6": {
+        "rms": 4.412746287967904,
+        "baseline_rms": 2.821071354997061,
+        "ratio": 1.5642093845486944,
+        "status": "alert"
+      },
+      "AN7": {
+        "rms": 3.99502623168144,
+        "baseline_rms": 2.6199752553249853,
+        "ratio": 1.5248335737376617,
+        "status": "alert"
+      },
+      "AN8": {
+        "rms": 7.976561188792072,
+        "baseline_rms": 4.740629271988084,
+        "ratio": 1.6825954385264408,
+        "status": "alert"
+      },
+      "AN9": {
+        "rms": 7.23084547563091,
+        "baseline_rms": 2.0654916491709527,
+        "ratio": 3.5007865940940635,
+        "status": "alarm"
+      },
+      "AN10": {
+        "rms": 4.059622399369166,
+        "baseline_rms": 1.9100052050751364,
+        "ratio": 2.12545096138074,
+        "status": "alarm"
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "failure_mode_id": "scuffing",
+      "failure_mode_name": "Scuffing",
+      "component": "Hs St Gear Set",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E012"
+      ],
+      "recommended_actions": [
+        "Inspect lubrication system",
+        "Schedule borescope or teardown of affected stage",
+        "Compare trend to healthy baseline"
+      ],
+      "rule_id": "rule_hss_scuffing",
+      "matched_conditions": [
+        "SER>7.5 implies HSS GMF sideband activity on AN7",
+        "SER>1.0 on AN7"
+      ],
+      "source_ids": [
+        "nrel_grc_benchmark",
+        "nrel_failure_analysis_sr5000",
+        "internal_hypothesis_rules"
+      ],
+      "reasoning_block": "The damaged gearbox exhibited scuffing on the high\u2011speed stage gear set, matching the hypothesis rule for HS\u2011ST gear scuffing.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 lists damage #1 as \"HS\u2011ST gear set Scuffing\".\n2. (inference) Therefore the condition aligns with rule_hss_scuffing.\n\n**Matched in this investigation:**\n- SER>7.5 implies HSS GMF sideband activity on AN7\n- SER>1.0 on AN7\n\n**Evidence driving the conclusion:**\n- E012: `AN7` `ser_at_hss_gmf` = 7.5467 (alarm)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 302\u2013304 \u2014 \"Damage # Component Mode\\n1 HS\u2011ST gear set Scuffing\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 302,
+          "line_end": 304,
+          "excerpt": "Damage # Component Mode\\n1 HS\u2011ST gear set Scuffing"
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "overheating",
+      "failure_mode_name": "Bearing Overheating",
+      "component": "Hs Sh Downwind Bearings",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E010"
+      ],
+      "recommended_actions": [
+        "Verify lubrication",
+        "Inspect HS downwind bearing pair"
+      ],
+      "rule_id": "rule_hs_downwind_bearing",
+      "matched_conditions": [
+        "HS-SH-B_BPFI elevated on AN9"
+      ],
+      "source_ids": [
+        "nrel_grc_benchmark",
+        "nrel_failure_analysis_sr5000"
+      ],
+      "reasoning_block": "Overheating was observed on the high\u2011speed shaft downwind bearings, matching the rule for HS\u2011SH downwind bearing overheating.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 damage #2 records \"HS\u2011SH downwind bearings Overheating\".\n2. (inference) This directly satisfies rule_hs_downwind_bearing.\n\n**Matched in this investigation:**\n- HS-SH-B_BPFI elevated on AN9\n\n**Evidence driving the conclusion:**\n- E010: `AN9` `HS-SH-B_BPFI` = 0.0742 (alarm)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 304\u2013305 \u2014 \"2 HS\u2011SH downwind bearings Overheating\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 304,
+          "line_end": 305,
+          "excerpt": "2 HS\u2011SH downwind bearings Overheating"
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "bearing_damage",
+      "failure_mode_name": "Bearing Damage",
+      "component": "Hs Sh Downwind Bearings",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E010"
+      ],
+      "recommended_actions": [
+        "Envelope analysis at bearing-specific bands",
+        "Cross-check multiple sensors on same shaft"
+      ],
+      "rule_id": "rule_hs_downwind_bearing",
+      "matched_conditions": [
+        "HS-SH-B_BPFI elevated on AN9"
+      ],
+      "source_ids": [
+        "nrel_grc_benchmark",
+        "nrel_failure_analysis_sr5000"
+      ],
+      "reasoning_block": "Overheating was observed on the high\u2011speed shaft downwind bearings, matching the rule for HS\u2011SH downwind bearing overheating.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 damage #2 records \"HS\u2011SH downwind bearings Overheating\".\n2. (inference) This directly satisfies rule_hs_downwind_bearing.\n\n**Matched in this investigation:**\n- HS-SH-B_BPFI elevated on AN9\n\n**Evidence driving the conclusion:**\n- E010: `AN9` `HS-SH-B_BPFI` = 0.0742 (alarm)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 304\u2013305 \u2014 \"2 HS\u2011SH downwind bearings Overheating\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 304,
+          "line_end": 305,
+          "excerpt": "2 HS\u2011SH downwind bearings Overheating"
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "dents",
+      "failure_mode_name": "Bearing Dents / Indentations",
+      "component": "Hs Sh Downwind Bearings",
+      "confidence": "high",
+      "score": 0.99,
+      "evidence_ids": [
+        "E010"
+      ],
+      "recommended_actions": [],
+      "rule_id": "rule_hs_downwind_bearing",
+      "matched_conditions": [
+        "HS-SH-B_BPFI elevated on AN9"
+      ],
+      "source_ids": [
+        "nrel_grc_benchmark",
+        "nrel_failure_analysis_sr5000"
+      ],
+      "reasoning_block": "Overheating was observed on the high\u2011speed shaft downwind bearings, matching the rule for HS\u2011SH downwind bearing overheating.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 damage #2 records \"HS\u2011SH downwind bearings Overheating\".\n2. (inference) This directly satisfies rule_hs_downwind_bearing.\n\n**Matched in this investigation:**\n- HS-SH-B_BPFI elevated on AN9\n\n**Evidence driving the conclusion:**\n- E010: `AN9` `HS-SH-B_BPFI` = 0.0742 (alarm)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 304\u2013305 \u2014 \"2 HS\u2011SH downwind bearings Overheating\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 304,
+          "line_end": 305,
+          "excerpt": "2 HS\u2011SH downwind bearings Overheating"
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "inner race spall",
+      "failure_mode_name": "Spalling",
+      "component": "High Speed Shaft Downwind Bearing",
+      "confidence": "high",
+      "score": 0.81,
+      "evidence_ids": [],
+      "recommended_actions": [
+        "Monitor vibration for early detection",
+        "Replace bearing before catastrophic failure"
+      ],
+      "rule_id": "bearing_inner_race_peak_hss_downwind_1800",
+      "matched_conditions": [],
+      "source_ids": [
+        "1048981.pdf"
+      ],
+      "reasoning_block": "Envelope spectra from sensors AN6 and AN7 contain a peak near 345\u202fHz, matching the calculated inner\u2011race ball pass frequency of the high\u2011speed shaft down\u2011wind bearing, indicating inner\u2011race spall damage.\n\n**Reasoning steps:**\n1. (observation) Envelope spectra for AN6 and AN7 display peaks at ~345\u202fHz (L2400\u2011L2405).\n2. (condition_check) 345\u202fHz aligns with the BPFI of the high\u2011speed shaft down\u2011wind bearing at the test operating speed.\n3. (inference) Detection of the BPFI peak points to inner\u2011race spall in that bearing.\n\n**Source document support:**\n- **1048981.pdf** (`1048981.pdf`), lines 2399\u20132405 \u2014 \"The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. ... The peak at 345\u202fHz is very close to the calculated BPFI frequency (336\u202fHz) for the high speed shaft downwind bearing; the \"",
+      "source_citations": [
+        {
+          "source_id": "1048981.pdf",
+          "document": "1048981.pdf",
+          "line_start": 2399,
+          "line_end": 2405,
+          "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. ... The peak at 345\u202fHz is very close to the calculated BPFI frequency (336\u202fHz) for the high speed shaft downwind bearing; the failure report confirms that this bearing had inner race damage."
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "inner race spall",
+      "failure_mode_name": "Spalling",
+      "component": "Intermediate Speed Shaft Upwind Bearing",
+      "confidence": "high",
+      "score": 0.765,
+      "evidence_ids": [],
+      "recommended_actions": [
+        "Monitor vibration for early detection",
+        "Replace bearing before catastrophic failure"
+      ],
+      "rule_id": "bearing_inner_race_peak_ims_upwind_1800",
+      "matched_conditions": [],
+      "source_ids": [
+        "1048981.pdf"
+      ],
+      "reasoning_block": "The envelope analysis of sensor AN6 reveals a distinct spectral peak at 73\u202fHz, which matches the theoretical inner\u2011race ball pass frequency for the intermediate speed shaft up\u2011wind bearing, indicating an inner\u2011race spall fault.\n\n**Reasoning steps:**\n1. (observation) Envelope spectrum for AN6 shows a peak at 73\u202fHz (L2400\u2011L2404).\n2. (condition_check) 73\u202fHz corresponds to the BPFI of the intermediate shaft up\u2011wind bearing at 1800\u202frpm.\n3. (inference) Presence of BPFI peak signifies inner\u2011race damage (spall) in that bearing.\n\n**Source document support:**\n- **1048981.pdf** (`1048981.pdf`), lines 2399\u20132404 \u2014 \"The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. The peak at 73\u202fHz corresponds to the ball pass frequency inner race (BPFI) for the intermediate shaft upwind bearing.\"",
+      "source_citations": [
+        {
+          "source_id": "1048981.pdf",
+          "document": "1048981.pdf",
+          "line_start": 2399,
+          "line_end": 2404,
+          "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. The peak at 73\u202fHz corresponds to the ball pass frequency inner race (BPFI) for the intermediate shaft upwind bearing."
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "fretting_corrosion",
+      "failure_mode_name": "Fretting Corrosion",
+      "component": "Ims St Gear Set",
+      "confidence": "medium",
+      "score": 0.7150000000000001,
+      "evidence_ids": [
+        "E039"
+      ],
+      "recommended_actions": [
+        "Monitor trend over multiple recordings",
+        "Inspect planet carrier and ring gear interfaces"
+      ],
+      "rule_id": "rule_ims_gear_damage",
+      "matched_conditions": [
+        "ims_gmf_172_5_hz elevated on AN6"
+      ],
+      "source_ids": [
+        "nrel_round_robin",
+        "nrel_grc_benchmark",
+        "internal_hypothesis_rules"
+      ],
+      "reasoning_block": "The IMS\u2011ST gear set showed multiple damage mechanisms (fretting corrosion, scuffing, polishing wear) as recorded in Table\u202f5, supporting the rule for IMS gear damage.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 damage #3 lists \"IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\".\n2. (inference) These failure modes map to the rule's listed failure_mode array.\n\n**Matched in this investigation:**\n- ims_gmf_172_5_hz elevated on AN6\n\n**Evidence driving the conclusion:**\n- E039: `AN6` `ims_gmf_172_5_hz` = 0.0285 (alert)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 305\u2013306 \u2014 \"3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 305,
+          "line_end": 306,
+          "excerpt": "3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear"
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "scuffing",
+      "failure_mode_name": "Scuffing",
+      "component": "Ims St Gear Set",
+      "confidence": "medium",
+      "score": 0.7150000000000001,
+      "evidence_ids": [
+        "E039"
+      ],
+      "recommended_actions": [
+        "Inspect lubrication system",
+        "Schedule borescope or teardown of affected stage",
+        "Compare trend to healthy baseline"
+      ],
+      "rule_id": "rule_ims_gear_damage",
+      "matched_conditions": [
+        "ims_gmf_172_5_hz elevated on AN6"
+      ],
+      "source_ids": [
+        "nrel_round_robin",
+        "nrel_grc_benchmark",
+        "internal_hypothesis_rules"
+      ],
+      "reasoning_block": "The IMS\u2011ST gear set showed multiple damage mechanisms (fretting corrosion, scuffing, polishing wear) as recorded in Table\u202f5, supporting the rule for IMS gear damage.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 damage #3 lists \"IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\".\n2. (inference) These failure modes map to the rule's listed failure_mode array.\n\n**Matched in this investigation:**\n- ims_gmf_172_5_hz elevated on AN6\n\n**Evidence driving the conclusion:**\n- E039: `AN6` `ims_gmf_172_5_hz` = 0.0285 (alert)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 305\u2013306 \u2014 \"3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 305,
+          "line_end": 306,
+          "excerpt": "3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear"
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "polishing_wear",
+      "failure_mode_name": "Polishing Wear",
+      "component": "Ims St Gear Set",
+      "confidence": "medium",
+      "score": 0.7150000000000001,
+      "evidence_ids": [
+        "E039"
+      ],
+      "recommended_actions": [
+        "Oil analysis",
+        "Trend monitoring against healthy baseline"
+      ],
+      "rule_id": "rule_ims_gear_damage",
+      "matched_conditions": [
+        "ims_gmf_172_5_hz elevated on AN6"
+      ],
+      "source_ids": [
+        "nrel_round_robin",
+        "nrel_grc_benchmark",
+        "internal_hypothesis_rules"
+      ],
+      "reasoning_block": "The IMS\u2011ST gear set showed multiple damage mechanisms (fretting corrosion, scuffing, polishing wear) as recorded in Table\u202f5, supporting the rule for IMS gear damage.\n\n**Reasoning steps:**\n1. (observation) Table\u202f5 damage #3 lists \"IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\".\n2. (inference) These failure modes map to the rule's listed failure_mode array.\n\n**Matched in this investigation:**\n- ims_gmf_172_5_hz elevated on AN6\n\n**Evidence driving the conclusion:**\n- E039: `AN6` `ims_gmf_172_5_hz` = 0.0285 (alert)\n\n**Source document support:**\n- **Vibration Condition Monitoring Benchmarking Datasets (1).pdf** (`nrel_benchmark_dataset_2024`), lines 305\u2013306 \u2014 \"3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear\"",
+      "source_citations": [
+        {
+          "source_id": "nrel_benchmark_dataset_2024",
+          "document": "Vibration Condition Monitoring Benchmarking Datasets (1).pdf",
+          "line_start": 305,
+          "line_end": 306,
+          "excerpt": "3 IMS\u2011ST gear set Fretting corrosion, scuffing, polishing wear"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "step": 1,
+      "timestamp": "2026-06-24T10:54:09.369939+00:00",
+      "planner_mode": "heuristic",
+      "tool": "load_recording",
+      "arguments": {},
+      "rationale": "Initialize: load vibration recording",
+      "success": true,
+      "message": "Loaded D7.mat: condition=damaged, hss_rpm=1800.5",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-06-24T10:54:10.203545+00:00",
+      "planner_mode": "heuristic",
+      "tool": "screen_recording",
+      "arguments": {},
+      "rationale": "First pass: compare RMS to healthy baselines",
+      "success": true,
+      "message": "Screening: 4 alarm, 3 alert sensor(s)",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-06-24T10:54:10.581168+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "HS downwind bearing \u2014 highest RMS ratio",
+      "success": true,
+      "message": "Ran envelope_analysis on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-06-24T10:54:10.944464+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "bearing_frequencies"
+      },
+      "rationale": "Confirm BPFI/BPFO on AN9",
+      "success": true,
+      "message": "Ran bearing_frequencies on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-06-24T10:54:11.076969+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN7",
+        "tool_id": "sideband_analysis"
+      },
+      "rationale": "HSS SER for scuffing even when AN7 RMS borderline",
+      "success": true,
+      "message": "Ran sideband_analysis on AN7",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-06-24T10:54:11.415823+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN8",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "HS upwind bearing check",
+      "success": true,
+      "message": "Ran envelope_analysis on AN8",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-06-24T10:54:11.537044+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN3",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Planetary GMF band on ring gear",
+      "success": true,
+      "message": "Ran band_energy on AN3",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-06-24T10:54:11.658831+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Planetary carrier GMF",
+      "success": true,
+      "message": "Ran band_energy on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-06-24T10:54:11.773573+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN5",
+        "tool_id": "fft"
+      },
+      "rationale": "LS shaft spectral overview",
+      "success": true,
+      "message": "Ran fft on AN5",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 10,
+      "timestamp": "2026-06-24T10:54:11.889977+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN3",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN3 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN3",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 11,
+      "timestamp": "2026-06-24T10:54:12.006369+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN9",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN9 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN9",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 12,
+      "timestamp": "2026-06-24T10:54:12.326800+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "envelope_analysis"
+      },
+      "rationale": "Bearing sensor AN10 \u2014 envelope",
+      "success": true,
+      "message": "Ran envelope_analysis on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 13,
+      "timestamp": "2026-06-24T10:54:12.445485+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN10",
+        "tool_id": "fft"
+      },
+      "rationale": "Alarm on AN10 \u2014 spectral overview",
+      "success": true,
+      "message": "Ran fft on AN10",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 14,
+      "timestamp": "2026-06-24T10:54:17.233868+00:00",
+      "planner_mode": "heuristic",
+      "tool": "collect_evidence",
+      "arguments": {},
+      "rationale": "Synthesize numbered evidence from analyses",
+      "success": true,
+      "message": "Collected 47 evidence items",
+      "error": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015",
+        "E016",
+        "E017",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E030",
+        "E031",
+        "E032",
+        "E033",
+        "E034",
+        "E035",
+        "E036",
+        "E037",
+        "E038",
+        "E039",
+        "E040",
+        "E041",
+        "E042",
+        "E043",
+        "E044",
+        "E045",
+        "E046",
+        "E047"
+      ]
+    },
+    {
+      "step": 15,
+      "timestamp": "2026-06-24T10:54:17.236848+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 9 hypotheses; top: Scuffing (0.99)",
+      "error": null,
+      "evidence_ids": [
+        "E012"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E011",
+    "E012",
+    "E013",
+    "E014",
+    "E015",
+    "E016",
+    "E017",
+    "E018",
+    "E019",
+    "E020",
+    "E021",
+    "E022",
+    "E023",
+    "E024",
+    "E025",
+    "E026",
+    "E027",
+    "E028",
+    "E029",
+    "E030",
+    "E031",
+    "E032",
+    "E033",
+    "E034",
+    "E035",
+    "E036",
+    "E037",
+    "E038",
+    "E039",
+    "E040",
+    "E041",
+    "E042",
+    "E043",
+    "E044",
+    "E045",
+    "E046",
+    "E047"
+  ]
+}

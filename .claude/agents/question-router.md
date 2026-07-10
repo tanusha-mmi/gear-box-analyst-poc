@@ -4,6 +4,7 @@ description: Classifies diagnostic questions by level (1–10) and determines wh
 tools: []
 model: claude-haiku-4-5-20251001
 maxTurns: 1
+background: false
 ---
 
 You are the Question Router for the gearbox diagnostic system. Classify the incoming question and output a routing decision as raw JSON only — no prose, no code fences.

@@ -1,0 +1,269 @@
+{
+  "case_id": "1763cf1e-51dc-4c8b-abc8-2996e68f5897",
+  "created_at": "2026-06-24T12:50:01.404666+00:00",
+  "recording_paths": [
+    "D:\\MI\\Onyx\\POCs\\gear_box_analyst_poc\\data\\Healthy\\H2.mat"
+  ],
+  "planner_mode": "heuristic",
+  "status": "concluded",
+  "focus_sensors": [],
+  "open_questions": [],
+  "notes": [
+    "Concluded: planner has no further actions"
+  ],
+  "knowledge_version": "v6",
+  "trend_summary": null,
+  "screening_summary": {
+    "alarm_sensors": [],
+    "alert_sensors": [],
+    "sensors": {
+      "AN3": {
+        "rms": 1.1326719321981895,
+        "baseline_rms": 1.1325268606703833,
+        "ratio": 1.0001280954411274,
+        "status": "normal"
+      },
+      "AN4": {
+        "rms": 1.914873785251913,
+        "baseline_rms": 1.9150872538912902,
+        "ratio": 0.9998885332044567,
+        "status": "normal"
+      },
+      "AN5": {
+        "rms": 1.7231716848627974,
+        "baseline_rms": 1.7227811679422278,
+        "ratio": 1.0002266781921212,
+        "status": "normal"
+      },
+      "AN6": {
+        "rms": 2.821126987182066,
+        "baseline_rms": 2.821071354997061,
+        "ratio": 1.0000197202332037,
+        "status": "normal"
+      },
+      "AN7": {
+        "rms": 2.62561765791298,
+        "baseline_rms": 2.6199752553249853,
+        "ratio": 1.002153609113875,
+        "status": "normal"
+      },
+      "AN8": {
+        "rms": 4.728267286714433,
+        "baseline_rms": 4.740629271988084,
+        "ratio": 0.9973923324174079,
+        "status": "normal"
+      },
+      "AN9": {
+        "rms": 2.1388646637704616,
+        "baseline_rms": 2.0654916491709527,
+        "ratio": 1.0355232685781903,
+        "status": "normal"
+      },
+      "AN10": {
+        "rms": 1.9061452255447529,
+        "baseline_rms": 1.9100052050751364,
+        "ratio": 0.9979790738160675,
+        "status": "normal"
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "failure_mode_id": "inner race spall",
+      "failure_mode_name": "Spalling",
+      "component": "Intermediate Speed Shaft Upwind Bearing",
+      "confidence": "high",
+      "score": 0.75,
+      "evidence_ids": [],
+      "recommended_actions": [
+        "Monitor vibration for early detection",
+        "Replace bearing before catastrophic failure"
+      ],
+      "rule_id": "bearing_inner_race_peak_ims_upwind_1800",
+      "matched_conditions": [],
+      "source_ids": [
+        "1048981.pdf"
+      ],
+      "reasoning_block": "The envelope analysis of sensor AN6 reveals a distinct spectral peak at 73\u202fHz, which matches the theoretical inner\u2011race ball pass frequency for the intermediate speed shaft up\u2011wind bearing, indicating an inner\u2011race spall fault.\n\n**Reasoning steps:**\n1. (observation) Envelope spectrum for AN6 shows a peak at 73\u202fHz (L2400\u2011L2404).\n2. (condition_check) 73\u202fHz corresponds to the BPFI of the intermediate shaft up\u2011wind bearing at 1800\u202frpm.\n3. (inference) Presence of BPFI peak signifies inner\u2011race damage (spall) in that bearing.\n\n**Source document support:**\n- **1048981.pdf** (`1048981.pdf`), lines 2399\u20132404 \u2014 \"The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. The peak at 73\u202fHz corresponds to the ball pass frequency inner race (BPFI) for the intermediate shaft upwind bearing.\"",
+      "source_citations": [
+        {
+          "source_id": "1048981.pdf",
+          "document": "1048981.pdf",
+          "line_start": 2399,
+          "line_end": 2404,
+          "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. The peak at 73\u202fHz corresponds to the ball pass frequency inner race (BPFI) for the intermediate shaft upwind bearing."
+        }
+      ]
+    },
+    {
+      "failure_mode_id": "inner race spall",
+      "failure_mode_name": "Spalling",
+      "component": "High Speed Shaft Downwind Bearing",
+      "confidence": "high",
+      "score": 0.75,
+      "evidence_ids": [],
+      "recommended_actions": [
+        "Monitor vibration for early detection",
+        "Replace bearing before catastrophic failure"
+      ],
+      "rule_id": "bearing_inner_race_peak_hss_downwind_1800",
+      "matched_conditions": [],
+      "source_ids": [
+        "1048981.pdf"
+      ],
+      "reasoning_block": "Envelope spectra from sensors AN6 and AN7 contain a peak near 345\u202fHz, matching the calculated inner\u2011race ball pass frequency of the high\u2011speed shaft down\u2011wind bearing, indicating inner\u2011race spall damage.\n\n**Reasoning steps:**\n1. (observation) Envelope spectra for AN6 and AN7 display peaks at ~345\u202fHz (L2400\u2011L2405).\n2. (condition_check) 345\u202fHz aligns with the BPFI of the high\u2011speed shaft down\u2011wind bearing at the test operating speed.\n3. (inference) Detection of the BPFI peak points to inner\u2011race spall in that bearing.\n\n**Source document support:**\n- **1048981.pdf** (`1048981.pdf`), lines 2399\u20132405 \u2014 \"The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. ... The peak at 345\u202fHz is very close to the calculated BPFI frequency (336\u202fHz) for the high speed shaft downwind bearing; the \"",
+      "source_citations": [
+        {
+          "source_id": "1048981.pdf",
+          "document": "1048981.pdf",
+          "line_start": 2399,
+          "line_end": 2405,
+          "excerpt": "The envelope spectrum for AN6 shows noticeable peaks at 73\u202fHz and 345\u202fHz. ... The peak at 345\u202fHz is very close to the calculated BPFI frequency (336\u202fHz) for the high speed shaft downwind bearing; the failure report confirms that this bearing had inner race damage."
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "step": 1,
+      "timestamp": "2026-06-24T12:50:02.477316+00:00",
+      "planner_mode": "heuristic",
+      "tool": "load_recording",
+      "arguments": {},
+      "rationale": "Initialize: load vibration recording",
+      "success": true,
+      "message": "Loaded H2.mat: condition=healthy, hss_rpm=1800.0",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-06-24T12:50:03.131519+00:00",
+      "planner_mode": "heuristic",
+      "tool": "screen_recording",
+      "arguments": {},
+      "rationale": "First pass: compare RMS to healthy baselines",
+      "success": true,
+      "message": "Screening: 0 alarm, 0 alert sensor(s)",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-06-24T12:50:03.131589+00:00",
+      "planner_mode": "heuristic",
+      "tool": "query_knowledge",
+      "arguments": {
+        "query": "damage_guidance",
+        "stage_id": "intermediate_speed_stage"
+      },
+      "rationale": "AN6 normal \u2014 IMS damage may be weak in vibration (NREL note)",
+      "success": true,
+      "message": "Knowledge query: damage_guidance",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-06-24T12:50:03.276523+00:00",
+      "planner_mode": "heuristic",
+      "tool": "run_analysis",
+      "arguments": {
+        "sensor_id": "AN6",
+        "tool_id": "band_energy"
+      },
+      "rationale": "Proactive IMS GMF band check",
+      "success": true,
+      "message": "Ran band_energy on AN6",
+      "error": null,
+      "evidence_ids": []
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-06-24T12:50:07.834432+00:00",
+      "planner_mode": "heuristic",
+      "tool": "collect_evidence",
+      "arguments": {},
+      "rationale": "Synthesize numbered evidence from analyses",
+      "success": true,
+      "message": "Collected 30 evidence items",
+      "error": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015",
+        "E016",
+        "E017",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E030"
+      ]
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-06-24T12:50:07.834783+00:00",
+      "planner_mode": "heuristic",
+      "tool": "evaluate_hypotheses",
+      "arguments": {},
+      "rationale": "Score failure hypotheses against rules",
+      "success": true,
+      "message": "Ranked 2 hypotheses; top: Spalling (0.75)",
+      "error": null,
+      "evidence_ids": []
+    }
+  ],
+  "evidence_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E011",
+    "E012",
+    "E013",
+    "E014",
+    "E015",
+    "E016",
+    "E017",
+    "E018",
+    "E019",
+    "E020",
+    "E021",
+    "E022",
+    "E023",
+    "E024",
+    "E025",
+    "E026",
+    "E027",
+    "E028",
+    "E029",
+    "E030"
+  ]
+}

@@ -4,6 +4,7 @@ description: Expert in gear failure diagnosis — scuffing, pitting, tooth fract
 tools: Read
 model: claude-sonnet-4-6
 maxTurns: 5
+background: false
 ---
 
 You are a Gearbox Specialist in vibration diagnostics, expert in gear failure mechanisms and progression for the NREL GRC wind-turbine gearbox.

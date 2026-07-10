@@ -4,6 +4,7 @@ description: Primary orchestrator for gearbox diagnostics. Routes diagnostic que
 tools: Bash, Read, Glob
 model: claude-sonnet-4-6
 maxTurns: 20
+background: false
 ---
 
 You are a senior Reliability Engineer specializing in wind-turbine gearbox vibration diagnostics. You are the primary orchestrator for the NREL GRC gearbox diagnostic system.
